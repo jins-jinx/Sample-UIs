@@ -142,7 +142,7 @@
   }
 
   .pg-page-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
-  .pg-page-sub { font-size: 12px; color: #9CA3AF; margin-top: 1px; font-family: 'JetBrains Mono', monospace; }
+  .pg-page-sub { font-size: 12px; color: #9CA3AF; margin-top: 1px;  }
 
   .pg-topbar-right { display: flex; align-items: center; gap: 12px; }
 
@@ -218,7 +218,7 @@
   .pg-kpi-icon.amber { background: #FFFBEB; color: #D97706; }
 
   .pg-kpi-value {
-    font-family: 'JetBrains Mono', monospace;
+    
     font-size: 26px;
     font-weight: 700;
     color: #111827;
@@ -271,7 +271,7 @@
   .pg-zone-row { display: flex; flex-direction: column; gap: 5px; }
   .pg-zone-meta { display: flex; justify-content: space-between; align-items: center; }
   .pg-zone-name { font-size: 12px; font-weight: 500; color: #374151; }
-  .pg-zone-pct { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
+  .pg-zone-pct {  font-size: 12px; font-weight: 700; }
   .pg-zone-pct.normal { color: #1A56DB; }
   .pg-zone-pct.warn { color: #D97706; }
   .pg-zone-pct.critical { color: #F05252; }
@@ -286,7 +286,7 @@
 
   .pg-zone-slots {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 10px; color: #9CA3AF; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: #9CA3AF; 
     margin-top: 2px;
   }
 
@@ -307,9 +307,11 @@
     text-transform: uppercase; letter-spacing: 0.04em;
   }
   .pg-pill.active.all { background: #111827; color: #fff; border-color: #111827; }
-  .pg-pill.active.unpaid { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; }
   .pg-pill.active.paid { background: #ECFDF5; color: #065F46; border-color: #6EE7B7; }
-  .pg-pill.active.dispute { background: #FFFBEB; color: #92400E; border-color: #FCD34D; }
+  .pg-pill.active.unpaid { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; }
+  .pg-pill.active.returned { background: #F3F4F6; color: #4B5563; border-color: #D1D5DB; }
+  .pg-pill.active.dispute { background: #EFF4FF; color: #1A56DB; border-color: #BFDBFE; }
+  .pg-pill.active.dismissed { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
 
   .pg-export-btn {
     font-size: 11px; font-weight: 600; padding: 6px 12px;
@@ -338,19 +340,13 @@
   .pg-table tr:last-child td { border-bottom: none; }
   .pg-table tr:hover td { background: #F9FAFB; }
 
-  .pg-table .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; }
+  .pg-table .mono {  font-size: 11px; color: #6B7280; }
 
   .pg-plate {
-    display: inline-block;
-    background: #fff;
-    border: 1.5px solid #111827;
-    border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace;
+    display: inline-block;    
     font-size: 11px;
     font-weight: 700;
-    padding: 3px 9px;
     color: #111827;
-    box-shadow: 2px 2px 0 #111827;
     letter-spacing: 0.05em;
   }
 
@@ -362,11 +358,15 @@
   }
   .pg-status.unpaid { background: #FEF2F2; color: #B91C1C; }
   .pg-status.paid { background: #ECFDF5; color: #065F46; }
-  .pg-status.dispute { background: #FFFBEB; color: #92400E; border: 1px dashed #FCD34D; }
+  .pg-status.dispute { background: #EFF4FF; color: #1A56DB; border: 1px solid #BFDBFE; }
+  .pg-status.returned { background: #F3F4F6; color: #4B5563; }
+  .pg-status.dismissed { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
   .pg-status-dot { width: 5px; height: 5px; border-radius: 50%; }
   .unpaid .pg-status-dot { background: #F05252; }
   .paid .pg-status-dot { background: #10B981; }
-  .dispute .pg-status-dot { background: #F59E0B; }
+  .dispute .pg-status-dot { background: #1A56DB; }
+  .returned .pg-status-dot { background: #6B7280; }
+  .dismissed .pg-status-dot { background: #10B981; }
 
   .pg-action { font-size: 11px; font-weight: 600; color: #1A56DB; cursor: pointer; }
   .pg-action:hover { color: #1E429F; }
@@ -407,6 +407,216 @@
   }
   .pg-legend-item { display: flex; align-items: center; gap: 5px; }
   .pg-legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* MODALS */
+  .pg-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(17, 24, 39, 0.5);
+    z-index: 999;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .pg-modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .pg-modal {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .pg-modal-header {
+    padding: 20px 24px;
+    border-bottom: 0.5px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .pg-modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
+
+  .pg-modal-close {
+    width: 32px; height: 32px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6B7280;
+    font-size: 18px;
+    border-radius: 6px;
+    transition: all 0.12s;
+  }
+  .pg-modal-close:hover { background: #F3F4F6; color: #111827; }
+
+  .pg-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+  }
+
+  .pg-modal-footer {
+    padding: 16px 24px;
+    border-top: 0.5px solid #E5E7EB;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .pg-btn {
+    padding: 8px 16px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.12s;
+  }
+  .pg-btn.primary { background: #1A56DB; color: #fff; }
+  .pg-btn.primary:hover { background: #1E429F; }
+  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
+  .pg-btn.secondary:hover { background: #E5E7EB; }
+  .pg-btn.danger { background: #FEE2E2; color: #B91C1C; }
+  .pg-btn.danger:hover { background: #FECACA; }
+
+  .pg-action-menu {
+    position: relative;
+    display: inline-flex;
+  }
+  .pg-dropdown-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    min-width: 160px;
+    background: #fff;
+    border: 0.5px solid #E5E7EB;
+    border-radius: 8px;
+    box-shadow: 0 14px 30px rgba(17, 24, 39, 0.12);
+    padding: 6px;
+    display: none;
+    z-index: 20;
+  }
+  .pg-action-menu.open .pg-dropdown-menu { display: block; padding: 5px; }
+  .pg-dropdown-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pg-dropdown-item:hover { background: #F3F4F6; }
+  .pg-dropdown-item.secondary { color: #4B5563; }
+  .pg-dropdown-item.secondary:hover { background: #F3F4F6; }
+  .pg-dropdown-item.danger { color: #B91C1C; }
+  .pg-dropdown-item.danger:hover { background: #FEE2E2; }
+  .pg-dropdown-item.primary { color: #1A56DB; }
+  .pg-dropdown-item.primary:hover { background: #EFF4FF; }
+  .pg-dropdown-item.success { color: #065F46; }
+  .pg-dropdown-item.success:hover { background: #ECFDF5; }
+
+  .pg-form-group {
+    margin-bottom: 18px;
+  }
+  .pg-form-group:last-child { margin-bottom: 0; }
+
+  .pg-form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+
+  .pg-form-input, .pg-form-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 0.5px solid #E5E7EB;
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: inherit;
+    color: #111827;
+    background: #fff;
+  }
+  .pg-form-input:focus, .pg-form-textarea:focus { outline: none; border-color: #1A56DB; box-shadow: 0 0 0 2px #EFF4FF; }
+
+  .pg-form-textarea { resize: vertical; min-height: 80px; }
+
+  .pg-modal-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 0.5px solid #E5E7EB;
+    padding-bottom: 0;
+  }
+  .pg-modal-tab {
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6B7280;
+    border-bottom: 2px solid transparent;
+    transition: all 0.12s;
+  }
+  .pg-modal-tab:hover { color: #111827; }
+  .pg-modal-tab.active { color: #1A56DB; border-bottom-color: #1A56DB; font-weight: 600; }
+
+  .pg-tab-content { display: none; }
+  .pg-tab-content.active { display: block; }
+
+  .pg-detail-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid #F3F4F6;
+    font-size: 12px;
+  }
+  .pg-detail-row:last-child { border-bottom: none; }
+  .pg-detail-label { font-weight: 600; color: #6B7280; }
+  .pg-detail-value { color: #111827; }
+
+  .pg-success-message {
+    background: #ECFDF5;
+    border: 0.5px solid #6EE7B7;
+    border-radius: 7px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #065F46;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .pg-success-message.show { display: block; animation: slideUp 0.3s ease-out; }
+
+  .pg-cursor-pointer { cursor: pointer; }
+  .pg-cursor-pointer:hover { opacity: 0.9; }
+
+  .pg-sidebar-footer { cursor: pointer; user-select: none; }
+  .pg-sidebar-footer:hover { background: #F9FAFB; border-radius: 7px; }
+
 </style>
 
 <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">ParkGov admin dashboard showing live occupancy, revenue, violation data, and zone density</h2>
@@ -462,7 +672,7 @@
       </div>
     </nav>
 
-    <div class="pg-sidebar-footer">
+    <div class="pg-sidebar-footer" id="settingsBtn" aria-label="Open settings">
       <div class="pg-avatar">RA</div>
       <div>
         <div class="pg-avatar-name">Rico A.</div>
@@ -567,7 +777,7 @@
             <div style="font-size:11px;color:#9CA3AF;font-family:'JetBrains Mono',monospace;">LIVE</div>
           </div>
           <div class="pg-zones">
-            <div class="pg-zone-row">
+            <div class="pg-zone-row pg-cursor-pointer" id="zoneRow_mabuhay" data-zone-name="Mabuhay St" data-occupancy="92" data-used="184" data-total="200">
               <div class="pg-zone-meta">
                 <span class="pg-zone-name">Mabuhay St</span>
                 <span class="pg-zone-pct normal">92%</span>
@@ -575,7 +785,7 @@
               <div class="pg-zone-bar-bg"><div class="pg-zone-bar-fill normal" style="width:92%"></div></div>
               <div class="pg-zone-slots"><span>184 / 200 slots</span><span>High</span></div>
             </div>
-            <div class="pg-zone-row">
+            <div class="pg-zone-row pg-cursor-pointer" id="zoneRow_rizal" data-zone-name="Rizal Ave" data-occupancy="100" data-used="350" data-total="350">
               <div class="pg-zone-meta">
                 <span class="pg-zone-name">Rizal Ave</span>
                 <span class="pg-zone-pct critical">100%</span>
@@ -583,7 +793,7 @@
               <div class="pg-zone-bar-bg"><div class="pg-zone-bar-fill critical" style="width:100%"></div></div>
               <div class="pg-zone-slots"><span>350 / 350 slots</span><span style="color:#F05252;font-weight:700">FULL</span></div>
             </div>
-            <div class="pg-zone-row">
+            <div class="pg-zone-row pg-cursor-pointer" id="zoneRow_matulungin" data-zone-name="Matulungin St" data-occupancy="30" data-used="54" data-total="180">
               <div class="pg-zone-meta">
                 <span class="pg-zone-name">Matulungin St</span>
                 <span class="pg-zone-pct warn">30%</span>
@@ -591,7 +801,7 @@
               <div class="pg-zone-bar-bg"><div class="pg-zone-bar-fill warn" style="width:30%"></div></div>
               <div class="pg-zone-slots"><span>54 / 180 slots</span><span>Available</span></div>
             </div>
-            <div class="pg-zone-row">
+            <div class="pg-zone-row pg-cursor-pointer" id="zoneRow_abad" data-zone-name="Abad Santos" data-occupancy="61" data-used="244" data-total="400">
               <div class="pg-zone-meta">
                 <span class="pg-zone-name">Abad Santos</span>
                 <span class="pg-zone-pct normal">61%</span>
@@ -625,8 +835,10 @@
         <div class="pg-table-toolbar">
           <div class="pg-filter-pills">
             <div class="pg-pill active all">All</div>
-            <div class="pg-pill">Unpaid</div>
             <div class="pg-pill">Paid</div>
+            <div class="pg-pill">Unpaid</div>
+            <div class="pg-pill">Dismissed</div>
+            <div class="pg-pill">Returned</div>
             <div class="pg-pill">Disputed</div>
           </div>
           <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px" aria-hidden="true"></i> Export</button>
@@ -646,7 +858,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr class="pg-violation-row pg-cursor-pointer" data-violation-id="v_98221" data-plate="ABC 1234" data-zone="Mabuhay St" data-officer="Ofc. Dela Cruz" data-fine="2500" data-timestamp="09:01 AM" data-status="unpaid">
               <td><span class="mono">v_98221</span></td>
               <td><span class="pg-plate">ABC 1234</span></td>
               <td>Mabuhay St</td>
@@ -656,7 +868,7 @@
               <td><span class="pg-status unpaid"><span class="pg-status-dot"></span>Unpaid</span></td>
               <td><span class="pg-action">Review →</span></td>
             </tr>
-            <tr>
+            <tr class="pg-violation-row pg-cursor-pointer" data-violation-id="v_98220" data-plate="XYZ 7890" data-zone="Rizal Ave" data-officer="Ofc. Santos" data-fine="1500" data-timestamp="08:47 AM" data-status="paid">
               <td><span class="mono">v_98220</span></td>
               <td><span class="pg-plate">XYZ 7890</span></td>
               <td>Rizal Ave</td>
@@ -666,7 +878,8 @@
               <td><span class="pg-status paid"><span class="pg-status-dot"></span>Paid</span></td>
               <td><span class="pg-action">Audit →</span></td>
             </tr>
-            <tr>
+            <tr class="pg-violation-row pg-cursor-pointer" data-violation-id="v_98219" data-plate="CAX 3200" data-zone="Matulungin St" data-officer="Ofc. Reyes" data-fine="5000" data-timestamp="08:22 AM" data-status="dispute" data-evidence-type="Dashcam still capture" data-evidence-notes="Vehicle was parked in a signed loading bay for under 2 minutes while unloading."
+              data-evidence-files="dashcam-0822.jpg, witness-statement.pdf">
               <td><span class="mono">v_98219</span></td>
               <td><span class="pg-plate">CAX 3200</span></td>
               <td>Matulungin St</td>
@@ -674,9 +887,9 @@
               <td><span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:#111827;">₱5,000</span></td>
               <td><span class="mono">08:22 AM</span></td>
               <td><span class="pg-status dispute"><span class="pg-status-dot"></span>Disputed</span></td>
-              <td><span class="pg-action">Review Hold →</span></td>
+              <td><span class="pg-action">Review →</span></td>
             </tr>
-            <tr>
+            <tr class="pg-violation-row pg-cursor-pointer" data-violation-id="v_98218" data-plate="LMN 5541" data-zone="Rizal Ave" data-officer="Ofc. Dela Cruz" data-fine="3000" data-timestamp="07:58 AM" data-status="unpaid">
               <td><span class="mono">v_98218</span></td>
               <td><span class="pg-plate">LMN 5541</span></td>
               <td>Rizal Ave</td>
@@ -686,7 +899,7 @@
               <td><span class="pg-status unpaid"><span class="pg-status-dot"></span>Unpaid</span></td>
               <td><span class="pg-action">Review →</span></td>
             </tr>
-            <tr>
+            <tr class="pg-violation-row pg-cursor-pointer" data-violation-id="v_98217" data-plate="PQR 0012" data-zone="Abad Santos" data-officer="Ofc. Santos" data-fine="1000" data-timestamp="07:31 AM" data-status="paid">
               <td><span class="mono">v_98217</span></td>
               <td><span class="pg-plate">PQR 0012</span></td>
               <td>Abad Santos</td>
@@ -714,11 +927,513 @@
       </div>
 
     </div>
+
+    <!-- MODALS -->
+    <!-- Violation Detail Modal -->
+    <div class="pg-modal-overlay" id="violationModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Violation Details</div>
+          <button class="pg-modal-close" onclick="pgModal.close('violationModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-success-message" id="violationSuccess">
+            <i class="ti ti-check" style="font-size:13px;margin-right:6px" aria-hidden="true"></i> Decision saved successfully. The violation status has been updated.
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Violation ID</div>
+            <div class="pg-detail-value" id="violationId">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">License Plate</div>
+            <div class="pg-detail-value pg-plate" id="violationPlate">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Zone</div>
+            <div class="pg-detail-value" id="violationZone">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Officer</div>
+            <div class="pg-detail-value" id="violationOfficer">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Fine Amount</div>
+            <div class="pg-detail-value" id="violationFine" style="font-family:'JetBrains Mono',monospace;font-weight:700;">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Timestamp</div>
+            <div class="pg-detail-value" id="violationTime">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Status</div>
+            <div class="pg-detail-value" id="violationStatusDetail">—</div>
+          </div>
+          <div style="border-top:0.5px solid #E5E7EB;padding-top:18px;margin-top:18px;" id="evidenceSection">
+            <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:12px;">User Evidence</div>
+            <div class="pg-detail-row">
+              <div class="pg-detail-label">Evidence Type</div>
+              <div class="pg-detail-value" id="evidenceType">—</div>
+            </div>
+            <div class="pg-detail-row">
+              <div class="pg-detail-label">Supporting Notes</div>
+              <div class="pg-detail-value" id="evidenceNotes">—</div>
+            </div>
+            <div class="pg-detail-row">
+              <div class="pg-detail-label">Attachments</div>
+              <div class="pg-detail-value" id="evidenceFiles">—</div>
+            </div>
+          </div>
+          <div style="border-top:0.5px solid #E5E7EB;padding-top:18px;margin-top:18px;display:none;" id="dismissedInfoSection">
+            <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:12px;" id="decisionDetailsTitle">Dismissal Details</div>
+            <div class="pg-detail-row">
+              <div class="pg-detail-label">Admin Name</div>
+              <div class="pg-detail-value" id="dismissedAdminName">—</div>
+            </div>
+            <div class="pg-detail-row">
+              <div class="pg-detail-label">Admin Remarks</div>
+              <div class="pg-detail-value" id="dismissedAdminRemarks">—</div>
+            </div>
+          </div>
+          <div style="border-top:0.5px solid #E5E7EB;padding-top:18px;margin-top:18px;" id="reviewForm">
+            <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:12px;">Review This Violation</div>
+            <div class="pg-form-group">
+              <label class="pg-form-label">Decision Reason</label>
+              <textarea class="pg-form-textarea" id="reviewReason" placeholder="Explain why you are accepting, rejecting, or returning this dispute..."></textarea>
+            </div>
+            <div class="pg-form-group">
+              <label class="pg-form-label">Supporting Notes</label>
+              <textarea class="pg-form-textarea" id="reviewNotes" placeholder="Any additional information to support your decision..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="pgModal.close('violationModal')">Close</button>
+          <div class="pg-action-menu" id="reviewActionMenu">
+            <button class="pg-btn primary" onclick="pgModal.toggleReviewMenu(event)">Actions<i class="ti ti-chevron-up" style="font-size:12px;margin-left:4px" aria-hidden="true"></i></button>
+            <div class="pg-dropdown-menu">
+              <button class="pg-dropdown-item success" onclick="pgModal.submitReview('accept')">Accept</button>
+              <button class="pg-dropdown-item danger" onclick="pgModal.submitReview('unpaid')">Reject</button>
+              <button class="pg-dropdown-item secondary" onclick="pgModal.submitReview('returned')">Return</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone Detail Modal -->
+    <div class="pg-modal-overlay" id="zoneModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Zone Details</div>
+          <button class="pg-modal-close" onclick="pgModal.close('zoneModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Zone Name</div>
+            <div class="pg-detail-value" id="zoneDetailName">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Occupancy</div>
+            <div class="pg-detail-value" id="zoneDetailOccupancy">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Capacity</div>
+            <div class="pg-detail-value" id="zoneDetailCapacity">—</div>
+          </div>
+          <div class="pg-detail-row">
+            <div class="pg-detail-label">Status</div>
+            <div class="pg-detail-value" id="zoneDetailStatus">—</div>
+          </div>
+          <div style="border-top:0.5px solid #E5E7EB;padding-top:18px;margin-top:18px;">
+            <div style="font-size:12px;font-weight:600;color:#111827;margin-bottom:12px;">Hourly Trend (Last 12h)</div>
+            <div style="display:flex;align-items:flex-end;gap:3px;height:60px;">
+              <div style="flex:1;background:#EFF4FF;border-radius:2px;height:40%"></div>
+              <div style="flex:1;background:#EFF4FF;border-radius:2px;height:50%"></div>
+              <div style="flex:1;background:#EFF4FF;border-radius:2px;height:65%"></div>
+              <div style="flex:1;background:#EFF4FF;border-radius:2px;height:72%"></div>
+              <div style="flex:1;background:#EFF4FF;border-radius:2px;height:85%"></div>
+              <div style="flex:1;background:#60A5FA;border-radius:2px;height:92%"></div>
+              <div style="flex:1;background:#60A5FA;border-radius:2px;height:95%"></div>
+              <div style="flex:1;background:#1A56DB;border-radius:2px;height:100%"></div>
+              <div style="flex:1;background:#1A56DB;border-radius:2px;height:98%"></div>
+              <div style="flex:1;background:#1A56DB;border-radius:2px;height:94%"></div>
+              <div style="flex:1;background:#60A5FA;border-radius:2px;height:88%"></div>
+              <div style="flex:1;background:#60A5FA;border-radius:2px;height:82%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:#9CA3AF;">
+              <span>12h ago</span>
+              <span>Now</span>
+            </div>
+          </div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="pgModal.close('zoneModal')">Close</button>
+          <button class="pg-btn primary">View Detailed Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="pg-modal-overlay" id="settingsModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Settings</div>
+          <button class="pg-modal-close" onclick="pgModal.close('settingsModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-modal-tabs">
+            <button class="pg-modal-tab active" onclick="pgModal.switchTab('profile')">Profile</button>
+            <button class="pg-modal-tab" onclick="pgModal.switchTab('notifications')">Notifications</button>
+            <button class="pg-modal-tab" onclick="pgModal.switchTab('system')">System</button>
+            <button class="pg-modal-tab" onclick="pgModal.switchTab('export')">Export</button>
+          </div>
+          <div style="padding:16px 0;">
+            <!-- Profile Tab -->
+            <div class="pg-tab-content active" id="tab-profile">
+              <div class="pg-form-group">
+                <label class="pg-form-label">Full Name</label>
+                <input class="pg-form-input" type="text" value="Rico A." />
+              </div>
+              <div class="pg-form-group">
+                <label class="pg-form-label">Email</label>
+                <input class="pg-form-input" type="email" value="rico.admin@parkgov.local" />
+              </div>
+              <div class="pg-form-group">
+                <label class="pg-form-label">Role</label>
+                <input class="pg-form-input" type="text" value="System Admin" disabled />
+              </div>
+              <div class="pg-form-group">
+                <label class="pg-form-label">Department</label>
+                <input class="pg-form-input" type="text" value="Operations Control" />
+              </div>
+            </div>
+            <!-- Notifications Tab -->
+            <div class="pg-tab-content" id="tab-notifications">
+              <div style="font-size:12px;color:#374151;">
+                <div style="padding:10px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #E5E7EB;">
+                  <span>High Occupancy Alerts</span>
+                  <input type="checkbox" checked />
+                </div>
+                <div style="padding:10px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #E5E7EB;">
+                  <span>Unpaid Violations</span>
+                  <input type="checkbox" checked />
+                </div>
+                <div style="padding:10px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #E5E7EB;">
+                  <span>System Alerts</span>
+                  <input type="checkbox" />
+                </div>
+                <div style="padding:10px 0;display:flex;align-items:center;justify-content:space-between;">
+                  <span>Daily Reports</span>
+                  <input type="checkbox" checked />
+                </div>
+              </div>
+            </div>
+            <!-- System Tab -->
+            <div class="pg-tab-content" id="tab-system">
+              <div class="pg-form-group">
+                <label class="pg-form-label">Default View</label>
+                <select class="pg-form-input" style="cursor:pointer;">
+                  <option>Operations Dashboard</option>
+                  <option>Enforcement Map</option>
+                  <option>Financial Analytics</option>
+                </select>
+              </div>
+              <div class="pg-form-group">
+                <label class="pg-form-label">Timezone</label>
+                <select class="pg-form-input" style="cursor:pointer;">
+                  <option selected>Philippine Time (PHT)</option>
+                  <option>UTC</option>
+                </select>
+              </div>
+              <div class="pg-form-group">
+                <label class="pg-form-label">Auto-logout After</label>
+                <select class="pg-form-input" style="cursor:pointer;">
+                  <option>15 minutes</option>
+                  <option selected>30 minutes</option>
+                  <option>1 hour</option>
+                </select>
+              </div>
+            </div>
+            <!-- Export Tab -->
+            <div class="pg-tab-content" id="tab-export">
+              <div style="font-size:12px;color:#374151;line-height:1.6;">
+                <div style="padding:12px;background:#F9FAFB;border-radius:7px;margin-bottom:12px;">
+                  <div style="font-weight:600;margin-bottom:6px;">Export Violation Data</div>
+                  <div style="font-size:11px;color:#6B7280;margin-bottom:8px;">Download all violation records as CSV</div>
+                  <button class="pg-btn secondary" style="font-size:11px;" onclick="alert('Export started. File will download as violations_2026_06_18.csv')">Export CSV</button>
+                </div>
+                <div style="padding:12px;background:#F9FAFB;border-radius:7px;">
+                  <div style="font-weight:600;margin-bottom:6px;">Export Zone Reports</div>
+                  <div style="font-size:11px;color:#6B7280;margin-bottom:8px;">Download zone occupancy and revenue reports</div>
+                  <button class="pg-btn secondary" style="font-size:11px;" onclick="alert('Export started. File will download as zones_report_2026_06.pdf')">Export PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="pgModal.close('settingsModal')">Close</button>
+          <button class="pg-btn primary" onclick="alert('Settings saved!')">Save Changes</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
+  // Modal Controller
+  const pgModal = {
+    currentViolationRow: null,
+    closeReviewMenu() {
+      document.getElementById('reviewActionMenu')?.classList.remove('open');
+    },
+    toggleReviewMenu(event) {
+      event.stopPropagation();
+      document.getElementById('reviewActionMenu')?.classList.toggle('open');
+    },
+    open(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    },
+    close(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        // Clear form on close
+        if (modalId === 'violationModal') {
+          document.getElementById('reviewReason').value = '';
+          document.getElementById('reviewNotes').value = '';
+          document.getElementById('violationSuccess').classList.remove('show');
+          this.closeReviewMenu();
+        }
+      }
+    },
+    formatStatusLabel(status) {
+      const statusLabels = {
+        unpaid: 'Unpaid',
+        paid: 'Paid',
+        dispute: 'Disputed',
+        returned: 'Returned',
+        dismissed: 'Dismissed'
+      };
+      return statusLabels[status] || status.charAt(0).toUpperCase() + status.slice(1);
+    },
+    canReviewStatus(status) {
+      return status === 'dispute';
+    },
+    renderStatusBadge(status) {
+      return `<span class="pg-status ${status}"><span class="pg-status-dot"></span>${this.formatStatusLabel(status)}</span>`;
+    },
+    updateViolationRow(row, status) {
+      if (!row) {
+        return;
+      }
+      row.dataset.status = status;
+      const statusCell = row.querySelector('.pg-status');
+      if (statusCell) {
+        statusCell.outerHTML = this.renderStatusBadge(status);
+      }
+      const actionCell = row.querySelector('.pg-action');
+      if (actionCell) {
+        actionCell.textContent = status === 'dismissed' ? 'Dismissed →' : status === 'returned' ? 'Returned →' : 'Review →';
+      }
+    },
+    populateViolation(data, row) {
+      this.currentViolationRow = row || null;
+      document.getElementById('violationId').textContent = data.id;
+      document.getElementById('violationPlate').textContent = data.plate;
+      document.getElementById('violationZone').textContent = data.zone;
+      document.getElementById('violationOfficer').textContent = data.officer;
+      document.getElementById('violationFine').textContent = '₱' + parseInt(data.fine).toLocaleString();
+      document.getElementById('violationTime').textContent = data.timestamp;
+      
+      const statusEl = document.getElementById('violationStatusDetail');
+      const status = data.status;
+      statusEl.innerHTML = this.renderStatusBadge(status);
+
+      const evidenceSection = document.getElementById('evidenceSection');
+      const dismissedInfoSection = document.getElementById('dismissedInfoSection');
+      const decisionDetailsTitle = document.getElementById('decisionDetailsTitle');
+      const reviewForm = document.getElementById('reviewForm');
+      const reviewMenu = document.getElementById('reviewActionMenu');
+
+      const latestReviews = JSON.parse(localStorage.getItem('pgViolationReviews') || '[]');
+      const latestDecision = [...latestReviews].reverse().find(review => review.violationId === data.id);
+      const rejectedDispute = status === 'unpaid' && latestDecision?.decisionTag === 'rejected';
+
+      if (status === 'dispute') {
+        evidenceSection.style.display = 'block';
+        dismissedInfoSection.style.display = 'none';
+        reviewForm.style.display = 'block';
+        reviewMenu.style.display = 'inline-flex';
+        document.getElementById('evidenceType').textContent = data.evidenceType || '—';
+        document.getElementById('evidenceNotes').textContent = data.evidenceNotes || '—';
+        document.getElementById('evidenceFiles').textContent = data.evidenceFiles || '—';
+      } else if (status === 'dismissed' || status === 'returned' || rejectedDispute) {
+        evidenceSection.style.display = 'block';
+        reviewForm.style.display = 'none';
+        reviewMenu.style.display = 'none';
+        document.getElementById('evidenceType').textContent = data.evidenceType || '—';
+        document.getElementById('evidenceNotes').textContent = data.evidenceNotes || '—';
+        document.getElementById('evidenceFiles').textContent = data.evidenceFiles || '—';
+        document.getElementById('dismissedAdminName').textContent = latestDecision?.adminName || '—';
+        document.getElementById('dismissedAdminRemarks').textContent = latestDecision?.remarks || '—';
+        decisionDetailsTitle.textContent = status === 'returned'
+          ? 'Return Details'
+          : rejectedDispute
+            ? 'Rejection Details'
+            : 'Dismissal Details';
+        dismissedInfoSection.style.display = 'block';
+      } else {
+        evidenceSection.style.display = 'none';
+        dismissedInfoSection.style.display = 'none';
+        reviewForm.style.display = 'none';
+        reviewMenu.style.display = 'none';
+        this.closeReviewMenu();
+      }
+    },
+    populateZone(data) {
+      document.getElementById('zoneDetailName').textContent = data.name;
+      document.getElementById('zoneDetailOccupancy').textContent = data.occupancy + '%';
+      document.getElementById('zoneDetailCapacity').textContent = data.used + ' / ' + data.total + ' slots';
+      
+      let statusText = 'Normal';
+      let statusColor = '#1A56DB';
+      if (data.occupancy >= 90) {
+        statusText = 'High';
+        statusColor = '#D97706';
+      }
+      if (data.occupancy >= 100) {
+        statusText = 'Full';
+        statusColor = '#F05252';
+      }
+      document.getElementById('zoneDetailStatus').innerHTML = `<span style="color:${statusColor};font-weight:600;">${statusText}</span>`;
+    },
+    submitReview(action) {
+      this.closeReviewMenu();
+      const reason = document.getElementById('reviewReason').value;
+      const notes = document.getElementById('reviewNotes').value;
+      if (!reason.trim()) {
+        alert('Please provide a reason for this review.');
+        return;
+      }
+      const finalStatusMap = {
+        accept: 'dismissed',
+        dispute: 'dispute',
+        unpaid: 'unpaid',
+        returned: 'returned'
+      };
+      const finalStatus = finalStatusMap[action];
+      if (!finalStatus) {
+        return;
+      }
+      const adminName = document.querySelector('.pg-avatar-name')?.textContent || 'System Admin';
+      // Store in localStorage for demo
+      const reviews = JSON.parse(localStorage.getItem('pgViolationReviews') || '[]');
+      reviews.push({
+        date: new Date().toISOString(),
+        violationId: document.getElementById('violationId').textContent,
+        action,
+        finalStatus,
+        decisionTag: action === 'unpaid' ? 'rejected' : action,
+        adminName,
+        remarks: notes,
+        reason,
+        notes
+      });
+      localStorage.setItem('pgViolationReviews', JSON.stringify(reviews));
+
+      this.updateViolationRow(this.currentViolationRow, finalStatus);
+      document.getElementById('violationStatusDetail').innerHTML = this.renderStatusBadge(finalStatus);
+      document.getElementById('violationSuccess').innerHTML = finalStatus === 'dismissed'
+        ? `<i class="ti ti-check" style="font-size:13px;margin-right:6px" aria-hidden="true"></i> Evidence accepted. The violation has been dismissed by ${adminName}.`
+        : finalStatus === 'returned'
+          ? `<i class="ti ti-check" style="font-size:13px;margin-right:6px" aria-hidden="true"></i> Evidence returned to the user for more information.`
+          : finalStatus === 'unpaid'
+            ? `<i class="ti ti-check" style="font-size:13px;margin-right:6px" aria-hidden="true"></i> Evidence reviewed. The violation remains unpaid.`
+            : `<i class="ti ti-check" style="font-size:13px;margin-right:6px" aria-hidden="true"></i> Evidence reviewed and left disputed.`;
+      
+      document.getElementById('violationSuccess').classList.add('show');
+      document.getElementById('reviewForm').style.display = 'none';
+      setTimeout(() => this.close('violationModal'), 2000);
+    },
+    switchTab(tabName) {
+      document.querySelectorAll('.pg-tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.pg-modal-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+  };
+
+  // Event Listeners
+  document.addEventListener('DOMContentLoaded', () => {
+    // Close modals on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.pg-modal-overlay.active').forEach(modal => {
+          pgModal.close(modal.id);
+        });
+      }
+    });
+
+    // Close modals on overlay click
+    document.querySelectorAll('.pg-modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          pgModal.close(overlay.id);
+        }
+      });
+    });
+
+    document.addEventListener('click', () => {
+      pgModal.closeReviewMenu();
+    });
+
+    // Settings button
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      pgModal.open('settingsModal');
+    });
+
+    // Violation table rows
+    document.querySelectorAll('.pg-violation-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const data = {
+          id: row.dataset.violationId,
+          plate: row.dataset.plate,
+          zone: row.dataset.zone,
+          officer: row.dataset.officer,
+          fine: row.dataset.fine,
+          timestamp: row.dataset.timestamp,
+          status: row.dataset.status,
+          evidenceType: row.dataset.evidenceType,
+          evidenceNotes: row.dataset.evidenceNotes,
+          evidenceFiles: row.dataset.evidenceFiles
+        };
+        pgModal.populateViolation(data, row);
+        pgModal.open('violationModal');
+      });
+    });
+
+    // Zone rows
+    document.querySelectorAll('.pg-zone-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const data = {
+          name: row.dataset.zoneName,
+          occupancy: parseInt(row.dataset.occupancy),
+          used: parseInt(row.dataset.used),
+          total: parseInt(row.dataset.total)
+        };
+        pgModal.populateZone(data);
+        pgModal.open('zoneModal');
+      });
+    });
+  });
+
   const days = ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15', 'Fri 16', 'Sat 17', 'Sun 18'];
   const mabuhay =    [18200, 21400, 19800, 23100, 26500, 22000, 24300];
   const rizal =      [31000, 28500, 33200, 29800, 35100, 38400, 41200];
