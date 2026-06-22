@@ -1,0 +1,459 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .pg-shell {
+    display: flex; height: 100vh; min-height: 720px;
+    font-family: 'Inter', sans-serif; background: #F3F4F6; color: #111827; font-size: 13px;
+  }
+
+  /* SIDEBAR */
+  .pg-sidebar { width: 220px; min-width: 220px; background: #fff; border-right: 0.5px solid #E5E7EB; display: flex; flex-direction: column; overflow: hidden; }
+  .pg-brand { padding: 20px 18px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 10px; }
+  .pg-brand-icon { width: 30px; height: 30px; background: #1A56DB; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
+  .pg-brand-name { font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #111827; line-height: 1.2; }
+  .pg-brand-sub { font-size: 10px; color: #9CA3AF; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pg-nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .pg-nav-label { font-size: 10px; font-weight: 600; color: #9CA3AF; letter-spacing: 0.09em; text-transform: uppercase; padding: 10px 8px 4px; }
+  .pg-nav-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 7px; color: #6B7280; cursor: pointer; transition: all 0.12s; }
+  .pg-nav-item:hover { background: #F9FAFB; color: #111827; }
+  .pg-nav-item.active { background: #EFF4FF; color: #1A56DB; font-weight: 600; }
+  .pg-nav-left { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+  .pg-nav-left i { font-size: 16px; }
+  .pg-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 20px; background: #FEE2E2; color: #B91C1C; }
+  .pg-badge.blue { background: #DBEAFE; color: #1D4ED8; }
+  .pg-sidebar-footer { padding: 12px 14px; border-top: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 9px; }
+  .pg-avatar { width: 30px; height: 30px; border-radius: 50%; background: #1A56DB; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .pg-avatar-name { font-size: 12px; font-weight: 600; color: #111827; }
+  .pg-avatar-role { font-size: 10px; color: #9CA3AF; }
+
+  /* MAIN */
+  .pg-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .pg-topbar { background: #fff; border-bottom: 0.5px solid #E5E7EB; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .pg-page-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+  .pg-page-sub { font-size: 12px; color: #9CA3AF; margin-top: 1px; }
+  .pg-topbar-right { display: flex; align-items: center; gap: 12px; }
+  .pg-search { display: flex; align-items: center; gap: 8px; background: #F9FAFB; border: 0.5px solid #E5E7EB; border-radius: 7px; padding: 6px 12px; font-size: 12px; color: #9CA3AF; }
+  .pg-icon-btn { width: 34px; height: 34px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; color: #6B7280; cursor: pointer; position: relative; font-size: 16px; }
+  .pg-notif-dot { width: 7px; height: 7px; background: #F05252; border-radius: 50%; border: 1.5px solid #fff; position: absolute; top: 5px; right: 5px; }
+
+  .pg-content { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+
+  /* KPI */
+  .pg-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .pg-kpi { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 16px 18px; }
+  .pg-kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .pg-kpi-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; }
+  .pg-kpi-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .pg-kpi-icon.blue { background: #EFF4FF; color: #1A56DB; }
+  .pg-kpi-icon.green { background: #ECFDF5; color: #059669; }
+  .pg-kpi-icon.red { background: #FEF2F2; color: #F05252; }
+  .pg-kpi-icon.amber { background: #FFFBEB; color: #D97706; }
+  .pg-kpi-value { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+  .pg-kpi-delta { font-size: 11px; display: flex; align-items: center; gap: 3px; }
+  .pg-kpi-delta.up { color: #059669; }
+  .pg-kpi-delta.down { color: #F05252; }
+  .pg-kpi-delta.neutral { color: #9CA3AF; }
+
+  /* TABLE */
+  .pg-table-wrap { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+  .pg-table-toolbar { padding: 12px 16px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .pg-filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pg-filter-group-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9CA3AF; margin-right: 2px; }
+  .pg-fpill { font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 20px; border: 0.5px solid #E5E7EB; cursor: pointer; color: #6B7280; background: #fff; }
+  .pg-fpill.active { background: #111827; color: #fff; border-color: #111827; }
+  .pg-spacer { flex: 1; }
+  .pg-add-btn { font-size: 11px; font-weight: 600; padding: 7px 13px; border-radius: 7px; background: #1A56DB; color: #fff; border: none; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+  .pg-add-btn:hover { background: #1E429F; }
+
+  .pg-table { width: 100%; border-collapse: collapse; }
+  .pg-table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9CA3AF; padding: 10px 16px; border-bottom: 0.5px solid #E5E7EB; background: #F9FAFB; text-align: left; }
+  .pg-table td { padding: 11px 16px; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; color: #374151; vertical-align: middle; }
+  .pg-table tr:last-child td { border-bottom: none; }
+  .pg-table tr:hover td { background: #F9FAFB; }
+  .pg-table .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; }
+
+  .pg-user-cell { display: flex; align-items: center; gap: 10px; }
+  .pg-user-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .pg-user-avatar.admin { background: #1A56DB; }
+  .pg-user-avatar.officer { background: #059669; }
+  .pg-user-avatar.user { background: #6B7280; }
+  .pg-user-cell-name { font-size: 12px; font-weight: 600; color: #111827; }
+  .pg-user-cell-sub { font-size: 10.5px; color: #9CA3AF; margin-top: 1px; }
+
+  .pg-role-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 9px; border-radius: 4px; }
+  .pg-role-badge.admin { background: #EFF4FF; color: #1A56DB; }
+  .pg-role-badge.officer { background: #ECFDF5; color: #065F46; }
+  .pg-role-badge.user { background: #F3F4F6; color: #4B5563; }
+
+  .pg-status { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
+  .pg-status.active { background: #ECFDF5; color: #065F46; }
+  .pg-status.inactive { background: #FEF2F2; color: #B91C1C; }
+  .pg-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .active .pg-status-dot { background: #10B981; }
+  .inactive .pg-status-dot { background: #F05252; }
+
+  .pg-action { font-size: 11px; font-weight: 600; color: #1A56DB; cursor: pointer; }
+  .pg-action:hover { color: #1E429F; }
+
+  .pg-table-footer { padding: 10px 16px; border-top: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #9CA3AF; }
+  .pg-pagination { display: flex; gap: 4px; }
+  .pg-page-btn { width: 26px; height: 26px; border-radius: 5px; border: 0.5px solid #E5E7EB; background: #fff; font-size: 11px; font-weight: 500; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .pg-page-btn.active { background: #1A56DB; color: #fff; border-color: #1A56DB; }
+
+  .pg-cursor-pointer { cursor: pointer; }
+
+  /* MODALS */
+  .pg-modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5); z-index: 999; animation: fadeIn 0.2s ease-out; }
+  .pg-modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .pg-modal { background: #fff; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-width: 560px; width: 90%; max-height: 85vh; display: flex; flex-direction: column; animation: slideUp 0.3s ease-out; }
+  .pg-modal-header { padding: 20px 24px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .pg-modal-title { font-size: 16px; font-weight: 700; color: #111827; letter-spacing: -0.02em; flex: 1; }
+  .pg-modal-close { width: 32px; height: 32px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #6B7280; font-size: 18px; border-radius: 6px; }
+  .pg-modal-close:hover { background: #F3F4F6; color: #111827; }
+  .pg-modal-body { flex: 1; overflow-y: auto; padding: 24px; }
+  .pg-modal-footer { padding: 16px 24px; border-top: 0.5px solid #E5E7EB; display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0; flex-wrap: wrap; }
+  .pg-btn { padding: 8px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.12s; }
+  .pg-btn.primary { background: #1A56DB; color: #fff; }
+  .pg-btn.primary:hover { background: #1E429F; }
+  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
+  .pg-btn.secondary:hover { background: #E5E7EB; }
+  .pg-btn.danger { background: #FEE2E2; color: #B91C1C; }
+  .pg-btn.danger:hover { background: #FECACA; }
+
+  .pg-detail-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px 0; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; }
+  .pg-detail-row:last-child { border-bottom: none; }
+  .pg-detail-label { font-weight: 600; color: #6B7280; }
+  .pg-detail-value { color: #111827; }
+
+  .pg-form-group { margin-bottom: 16px; }
+  .pg-form-group:last-child { margin-bottom: 0; }
+  .pg-form-label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .pg-form-input { width: 100%; padding: 8px 12px; border: 0.5px solid #E5E7EB; border-radius: 7px; font-size: 12px; font-family: inherit; color: #111827; background: #fff; }
+  .pg-form-input:focus { outline: none; border-color: #1A56DB; box-shadow: 0 0 0 2px #EFF4FF; }
+  .pg-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pg-form-hint { font-size: 11px; color: #9CA3AF; margin-top: 6px; line-height: 1.5; }
+
+  .pg-modal-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .pg-modal-avatar.admin { background: #1A56DB; }
+  .pg-modal-avatar.officer { background: #059669; }
+  .pg-modal-avatar.user { background: #6B7280; }
+
+  .pg-relation-box { background: #F9FAFB; border-radius: 8px; padding: 12px 14px; margin-top: 16px; }
+  .pg-relation-box-title { font-size: 11px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .pg-relation-stat { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; }
+  .pg-relation-stat-value { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #111827; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">ParkGov Users page listing admin, officer, and citizen accounts</h2>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<div class="pg-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="pg-sidebar">
+    <div class="pg-brand">
+      <div class="pg-brand-icon"><i class="ti ti-parking" aria-hidden="true"></i></div>
+      <div>
+        <div class="pg-brand-name">ParkGov</div>
+        <div class="pg-brand-sub">Control Terminal</div>
+      </div>
+    </div>
+    <nav class="pg-nav" aria-label="Main navigation">
+      <div class="pg-nav-label">Operations</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-map-pin" aria-hidden="true"></i> Enforcement Map</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-building" aria-hidden="true"></i> Location Profiles</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Violations</div><span class="pg-badge">89</span></div>
+      <div class="pg-nav-label">Finance</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-wallet" aria-hidden="true"></i> Financial Wallets</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics</div><span class="pg-badge blue">New</span></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-file-invoice" aria-hidden="true"></i> Reports</div></div>
+      <div class="pg-nav-label">System</div>
+      <div class="pg-nav-item active"><div class="pg-nav-left"><i class="ti ti-users" aria-hidden="true"></i> Users</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-settings" aria-hidden="true"></i> Settings</div></div>
+    </nav>
+    <div class="pg-sidebar-footer">
+      <div class="pg-avatar">RA</div>
+      <div>
+        <div class="pg-avatar-name">Rico A.</div>
+        <div class="pg-avatar-role">System Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="pg-main">
+    <header class="pg-topbar">
+      <div>
+        <div class="pg-page-title">Users</div>
+        <div class="pg-page-sub">18 JUN 2026 // 09:13 · NODE: METRO_MANILA · STATUS: ACTIVE</div>
+      </div>
+      <div class="pg-topbar-right">
+        <div class="pg-search"><i class="ti ti-search" aria-hidden="true"></i> Search name, email, phone…</div>
+        <div class="pg-icon-btn" aria-label="Notifications"><i class="ti ti-bell" aria-hidden="true"></i><div class="pg-notif-dot"></div></div>
+        <div class="pg-icon-btn" aria-label="Help"><i class="ti ti-help" aria-hidden="true"></i></div>
+      </div>
+    </header>
+
+    <div class="pg-content">
+
+      <!-- KPI STRIP -->
+      <div class="pg-kpi-grid">
+        <div class="pg-kpi">
+          <div class="pg-kpi-top"><div class="pg-kpi-label">Total Accounts</div><div class="pg-kpi-icon blue"><i class="ti ti-users" aria-hidden="true"></i></div></div>
+          <div class="pg-kpi-value">10</div>
+          <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:13px" aria-hidden="true"></i> Across 3 roles</div>
+        </div>
+        <div class="pg-kpi">
+          <div class="pg-kpi-top"><div class="pg-kpi-label">Active Officers</div><div class="pg-kpi-icon green"><i class="ti ti-shield-check" aria-hidden="true"></i></div></div>
+          <div class="pg-kpi-value">5 / 6</div>
+          <div class="pg-kpi-delta down"><i class="ti ti-alert-circle" style="font-size:13px" aria-hidden="true"></i> 1 inactive</div>
+        </div>
+        <div class="pg-kpi">
+          <div class="pg-kpi-top"><div class="pg-kpi-label">Citizen Accounts</div><div class="pg-kpi-icon blue"><i class="ti ti-id" aria-hidden="true"></i></div></div>
+          <div class="pg-kpi-value">3</div>
+          <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:13px" aria-hidden="true"></i> +1 this month</div>
+        </div>
+        <div class="pg-kpi">
+          <div class="pg-kpi-top"><div class="pg-kpi-label">Admin Accounts</div><div class="pg-kpi-icon amber"><i class="ti ti-shield-lock" aria-hidden="true"></i></div></div>
+          <div class="pg-kpi-value">1</div>
+          <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:13px" aria-hidden="true"></i> System administrators</div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="pg-table-wrap">
+        <div class="pg-table-toolbar">
+          <div class="pg-filter-group">
+            <span class="pg-filter-group-label">Role</span>
+            <div class="pg-fpill active" data-filter="role" data-value="all" onclick="userFilters.setRole('all', this)">All</div>
+            <div class="pg-fpill" data-filter="role" data-value="admin" onclick="userFilters.setRole('admin', this)">Admin</div>
+            <div class="pg-fpill" data-filter="role" data-value="officer" onclick="userFilters.setRole('officer', this)">Officer</div>
+            <div class="pg-fpill" data-filter="role" data-value="user" onclick="userFilters.setRole('user', this)">User</div>
+          </div>
+          <div class="pg-filter-group">
+            <span class="pg-filter-group-label">Status</span>
+            <div class="pg-fpill active" data-filter="status" data-value="all" onclick="userFilters.setStatus('all', this)">All</div>
+            <div class="pg-fpill" data-filter="status" data-value="active" onclick="userFilters.setStatus('active', this)">Active</div>
+            <div class="pg-fpill" data-filter="status" data-value="inactive" onclick="userFilters.setStatus('inactive', this)">Inactive</div>
+          </div>
+          <div class="pg-spacer"></div>
+          <button class="pg-add-btn" onclick="userModal.openAdd()"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Add User</button>
+        </div>
+
+        <table class="pg-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th>Member Since</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <!-- rows injected by JS from the userRecords array -->
+          </tbody>
+        </table>
+
+        <div class="pg-table-footer">
+          <span id="userCountLabel">Showing 10 of 10 accounts</span>
+          <div class="pg-pagination">
+            <div class="pg-page-btn"><i class="ti ti-chevron-left" style="font-size:11px" aria-hidden="true"></i></div>
+            <div class="pg-page-btn active">1</div>
+            <div class="pg-page-btn"><i class="ti ti-chevron-right" style="font-size:11px" aria-hidden="true"></i></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- USER DETAIL MODAL -->
+    <div class="pg-modal-overlay" id="userModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-avatar" id="udAvatar">—</div>
+          <div class="pg-modal-title" id="udName">—</div>
+          <button class="pg-modal-close" onclick="userModal.close('userModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-detail-row"><div class="pg-detail-label">Email</div><div class="pg-detail-value" id="udEmail">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Phone Number</div><div class="pg-detail-value" id="udPhone">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Role</div><div class="pg-detail-value" id="udRole">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Status</div><div class="pg-detail-value" id="udStatus">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Member Since</div><div class="pg-detail-value" id="udCreated">—</div></div>
+          <div class="pg-relation-box" id="udRelationBox" style="display:none;">
+            <div class="pg-relation-box-title" id="udRelationTitle">—</div>
+            <div id="udRelationBody"></div>
+          </div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="userModal.close('userModal')">Close</button>
+          <button class="pg-btn secondary" id="udResetPin">Reset PIN</button>
+          <button class="pg-btn danger" id="udToggleStatus">Deactivate Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD USER MODAL -->
+    <div class="pg-modal-overlay" id="addUserModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Add User</div>
+          <button class="pg-modal-close" onclick="userModal.close('addUserModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-form-row">
+            <div class="pg-form-group"><label class="pg-form-label">First Name</label><input class="pg-form-input" type="text" placeholder="Juan"></div>
+            <div class="pg-form-group"><label class="pg-form-label">Last Name</label><input class="pg-form-input" type="text" placeholder="Dela Cruz"></div>
+          </div>
+          <div class="pg-form-group"><label class="pg-form-label">Email</label><input class="pg-form-input" type="email" placeholder="juan.delacruz@parkgov.local"></div>
+          <div class="pg-form-group"><label class="pg-form-label">Phone Number</label><input class="pg-form-input" type="tel" placeholder="+63 917 000 0000"></div>
+          <div class="pg-form-group">
+            <label class="pg-form-label">Role</label>
+            <select class="pg-form-input" style="cursor:pointer;">
+              <option value="admin">Admin</option>
+              <option value="officer" selected>Officer</option>
+            </select>
+            <div class="pg-form-hint">Citizen accounts aren't created here — users register their own account through the mobile app, and will appear in this list automatically once created.</div>
+          </div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="userModal.close('addUserModal')">Cancel</button>
+          <button class="pg-btn primary" onclick="alert('Account created. PIN setup instructions have been sent.')">Create Account</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Mirrors the `users` table: id, first_name, last_name, email, phone_number, role, is_active, created_at
+  const userRecords = [
+    { id: 1, first: 'Rico', last: 'Alvarez', email: 'rico.admin@parkgov.local', phone: '+63 917 123 4567', role: 'admin', active: true, created: '2026-01-10' },
+    { id: 2, first: 'Carlo', last: 'Dela Cruz', email: 'carlo.delacruz@parkgov.local', phone: '+63 917 234 5678', role: 'officer', active: true, created: '2026-02-03', violationsIssued: 142 },
+    { id: 3, first: 'Joyce', last: 'Santos', email: 'joyce.santos@parkgov.local', phone: '+63 917 345 6789', role: 'officer', active: true, created: '2026-02-03', violationsIssued: 118 },
+    { id: 4, first: 'Allan', last: 'Reyes', email: 'allan.reyes@parkgov.local', phone: '+63 917 456 7890', role: 'officer', active: true, created: '2026-03-15', violationsIssued: 76 },
+    { id: 5, first: 'Renz', last: 'Lim', email: 'renz.lim@parkgov.local', phone: '+63 917 567 8901', role: 'officer', active: false, created: '2026-01-20', violationsIssued: 64 },
+    { id: 6, first: 'Mika', last: 'Garcia', email: 'mika.garcia@parkgov.local', phone: '+63 917 678 9012', role: 'officer', active: true, created: '2026-04-02', violationsIssued: 39 },
+    { id: 7, first: 'Kim', last: 'Bautista', email: 'kim.bautista@parkgov.local', phone: '+63 917 789 0123', role: 'officer', active: true, created: '2026-04-10', violationsIssued: 28 },
+    { id: 8, first: 'Juan', last: 'Dela Peña', email: 'juan.delapena@gmail.com', phone: '+63 917 890 1234', role: 'user', active: true, created: '2026-05-01', vehicles: 1, walletBalance: 850 },
+    { id: 9, first: 'Maria', last: 'Lopez', email: 'maria.lopez@gmail.com', phone: '+63 918 901 2345', role: 'user', active: true, created: '2026-05-12', vehicles: 2, walletBalance: 1240 },
+    { id: 10, first: 'Pedro', last: 'Ramos', email: 'pedro.ramos@gmail.com', phone: '+63 919 012 3456', role: 'user', active: false, created: '2026-03-22', vehicles: 1, walletBalance: 0 }
+  ];
+
+  function initials(rec) { return (rec.first[0] + rec.last[0]).toUpperCase(); }
+  function fullName(rec) { return rec.first + ' ' + rec.last; }
+  function roleLabel(role) { return role === 'admin' ? 'Admin' : role === 'officer' ? 'Officer' : 'User'; }
+  function formatDate(d) {
+    const dt = new Date(d + 'T00:00:00');
+    return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function renderTable() {
+    const body = document.getElementById('userTableBody');
+    body.innerHTML = '';
+    let shown = 0;
+    userRecords.forEach(rec => {
+      const roleMatch = userFilters.role === 'all' || rec.role === userFilters.role;
+      const statusMatch = userFilters.status === 'all' || (userFilters.status === 'active') === rec.active;
+      if (!roleMatch || !statusMatch) return;
+      shown++;
+      const tr = document.createElement('tr');
+      tr.className = 'pg-cursor-pointer';
+      tr.onclick = () => userModal.openDetail(rec);
+      tr.innerHTML = `
+        <td><div class="pg-user-cell"><div class="pg-user-avatar ${rec.role}">${initials(rec)}</div><div><div class="pg-user-cell-name">${fullName(rec)}</div><div class="pg-user-cell-sub">ID #${rec.id}</div></div></div></td>
+        <td>${rec.email}</td>
+        <td class="mono">${rec.phone}</td>
+        <td><span class="pg-role-badge ${rec.role}">${roleLabel(rec.role)}</span></td>
+        <td><span class="pg-status ${rec.active ? 'active' : 'inactive'}"><span class="pg-status-dot"></span>${rec.active ? 'Active' : 'Inactive'}</span></td>
+        <td class="mono">${formatDate(rec.created)}</td>
+        <td><span class="pg-action">View →</span></td>
+      `;
+      body.appendChild(tr);
+    });
+    document.getElementById('userCountLabel').textContent = `Showing ${shown} of ${userRecords.length} accounts`;
+  }
+
+  const userFilters = {
+    role: 'all', status: 'all',
+    setRole(value, el) {
+      this.role = value;
+      document.querySelectorAll('.pg-fpill[data-filter="role"]').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderTable();
+    },
+    setStatus(value, el) {
+      this.status = value;
+      document.querySelectorAll('.pg-fpill[data-filter="status"]').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderTable();
+    }
+  };
+
+  const userModal = {
+    open(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; },
+    close(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; },
+    openAdd() { this.open('addUserModal'); },
+    openDetail(rec) {
+      document.getElementById('udAvatar').textContent = initials(rec);
+      document.getElementById('udAvatar').className = 'pg-modal-avatar ' + rec.role;
+      document.getElementById('udName').textContent = fullName(rec);
+      document.getElementById('udEmail').textContent = rec.email;
+      document.getElementById('udPhone').textContent = rec.phone;
+      document.getElementById('udRole').innerHTML = `<span class="pg-role-badge ${rec.role}">${roleLabel(rec.role)}</span>`;
+      document.getElementById('udStatus').innerHTML = `<span class="pg-status ${rec.active ? 'active' : 'inactive'}"><span class="pg-status-dot"></span>${rec.active ? 'Active' : 'Inactive'}</span>`;
+      document.getElementById('udCreated').textContent = formatDate(rec.created);
+
+      const box = document.getElementById('udRelationBox');
+      const title = document.getElementById('udRelationTitle');
+      const bodyEl = document.getElementById('udRelationBody');
+      if (rec.role === 'officer') {
+        box.style.display = 'block';
+        title.textContent = 'Enforcement Activity';
+        bodyEl.innerHTML = `<div class="pg-relation-stat"><span>Violations issued (all time)</span><span class="pg-relation-stat-value">${rec.violationsIssued}</span></div>`;
+      } else if (rec.role === 'user') {
+        box.style.display = 'block';
+        title.textContent = 'Linked Account Data';
+        bodyEl.innerHTML = `
+          <div class="pg-relation-stat"><span>Registered vehicles</span><span class="pg-relation-stat-value">${rec.vehicles}</span></div>
+          <div class="pg-relation-stat"><span>Wallet balance</span><span class="pg-relation-stat-value">₱${rec.walletBalance.toLocaleString()}.00</span></div>
+        `;
+      } else {
+        box.style.display = 'none';
+      }
+
+      const resetBtn = document.getElementById('udResetPin');
+      resetBtn.onclick = () => alert('A PIN reset link has been sent to ' + fullName(rec) + '.');
+
+      const toggleBtn = document.getElementById('udToggleStatus');
+      if (rec.active) {
+        toggleBtn.textContent = 'Deactivate Account';
+        toggleBtn.className = 'pg-btn danger';
+      } else {
+        toggleBtn.textContent = 'Reactivate Account';
+        toggleBtn.className = 'pg-btn primary';
+      }
+      toggleBtn.onclick = () => {
+        rec.active = !rec.active;
+        this.close('userModal');
+        renderTable();
+      };
+
+      this.open('userModal');
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll('.pg-modal-overlay.active').forEach(m => userModal.close(m.id));
+  });
+  document.querySelectorAll('.pg-modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) userModal.close(overlay.id); });
+  });
+
+  renderTable();
+</script>

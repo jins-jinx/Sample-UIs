@@ -1,0 +1,1008 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .pg-shell {
+    display: flex;
+    height: 100vh;
+    min-height: 720px;
+    font-family: 'Inter', sans-serif;
+    background: #F3F4F6;
+    color: #111827;
+    font-size: 13px;
+  }
+
+  /* SIDEBAR */
+  .pg-sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: #fff;
+    border-right: 0.5px solid #E5E7EB;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .pg-brand {
+    padding: 20px 18px 18px;
+    border-bottom: 0.5px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pg-brand-icon {
+    width: 30px;
+    height: 30px;
+    background: #1A56DB;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  .pg-brand-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111827;
+    line-height: 1.2;
+  }
+  .pg-brand-sub {
+    font-size: 10px;
+    color: #9CA3AF;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pg-nav {
+    flex: 1;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+  }
+
+  .pg-nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #9CA3AF;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 10px 8px 4px;
+  }
+
+  .pg-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: #6B7280;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .pg-nav-item:hover { background: #F9FAFB; color: #111827; }
+  .pg-nav-item.active { background: #EFF4FF; color: #1A56DB; font-weight: 600; }
+
+  .pg-nav-left { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+  .pg-nav-left i { font-size: 16px; }
+
+  .pg-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 20px;
+    background: #FEE2E2;
+    color: #B91C1C;
+  }
+  .pg-badge.blue { background: #DBEAFE; color: #1D4ED8; }
+
+  .pg-sidebar-footer {
+    padding: 12px 14px;
+    border-top: 0.5px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .pg-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #1A56DB;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .pg-avatar-name { font-size: 12px; font-weight: 600; color: #111827; }
+  .pg-avatar-role { font-size: 10px; color: #9CA3AF; }
+
+  /* MAIN */
+  .pg-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* TOPBAR */
+  .pg-topbar {
+    background: #fff;
+    border-bottom: 0.5px solid #E5E7EB;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .pg-page-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+  .pg-page-sub { font-size: 12px; color: #9CA3AF; margin-top: 1px;  }
+
+  .pg-topbar-right { display: flex; align-items: center; gap: 12px; }
+
+  .pg-search {
+    display: flex; align-items: center; gap: 8px;
+    background: #F9FAFB; border: 0.5px solid #E5E7EB;
+    border-radius: 7px; padding: 6px 12px;
+    font-size: 12px; color: #9CA3AF;
+  }
+  .pg-search i { font-size: 15px; }
+
+  .pg-icon-btn {
+    width: 34px; height: 34px;
+    border: 0.5px solid #E5E7EB;
+    border-radius: 7px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    color: #6B7280; cursor: pointer; position: relative;
+    font-size: 16px;
+  }
+  .pg-notif-dot {
+    width: 7px; height: 7px; background: #F05252;
+    border-radius: 50%; border: 1.5px solid #fff;
+    position: absolute; top: 5px; right: 5px;
+  }
+
+  /* CONTENT AREA */
+  .pg-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* KPI STRIP */
+  .pg-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pg-kpi {
+    background: #fff;
+    border: 0.5px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pg-kpi-top {
+    display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;
+  }
+
+  .pg-kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9CA3AF;
+  }
+
+  .pg-kpi-icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .pg-kpi-icon.blue { background: #EFF4FF; color: #1A56DB; }
+  .pg-kpi-icon.green { background: #ECFDF5; color: #059669; }
+  .pg-kpi-icon.red { background: #FEF2F2; color: #F05252; }
+  .pg-kpi-icon.amber { background: #FFFBEB; color: #D97706; }
+
+  .pg-kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .pg-kpi-delta {
+    font-size: 11px;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .pg-kpi-delta.up { color: #059669; }
+  .pg-kpi-delta.down { color: #F05252; }
+  .pg-kpi-delta.warn { color: #D97706; }
+
+  .pg-panel {
+    background: #fff;
+    border: 0.5px solid #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .pg-panel-header {
+    padding: 14px 18px;
+    border-bottom: 0.5px solid #E5E7EB;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .pg-panel-title { font-size: 13px; font-weight: 700; color: #111827; }
+  .pg-panel-sub { font-size: 11px; color: #9CA3AF; margin-top: 1px; }
+
+  .pg-cursor-pointer { cursor: pointer; }
+  .pg-cursor-pointer:hover { opacity: 0.9; }
+
+  /* MODALS */
+  .pg-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(17, 24, 39, 0.5);
+    z-index: 999;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .pg-modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .pg-modal {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    max-width: 560px;
+    width: 90%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .pg-modal-header {
+    padding: 20px 24px;
+    border-bottom: 0.5px solid #E5E7EB;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .pg-modal-title { font-size: 16px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+
+  .pg-modal-close {
+    width: 32px; height: 32px;
+    border: none; background: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #6B7280; font-size: 18px; border-radius: 6px;
+    transition: all 0.12s;
+  }
+  .pg-modal-close:hover { background: #F3F4F6; color: #111827; }
+
+  .pg-modal-body { flex: 1; overflow-y: auto; padding: 24px; }
+
+  .pg-modal-footer {
+    padding: 16px 24px;
+    border-top: 0.5px solid #E5E7EB;
+    display: flex; gap: 10px; justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  .pg-btn {
+    padding: 8px 16px; border-radius: 7px; border: none;
+    cursor: pointer; font-size: 12px; font-weight: 600;
+    transition: all 0.12s;
+  }
+  .pg-btn.primary { background: #1A56DB; color: #fff; }
+  .pg-btn.primary:hover { background: #1E429F; }
+  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
+  .pg-btn.secondary:hover { background: #E5E7EB; }
+
+  .pg-detail-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid #F3F4F6;
+    font-size: 12px;
+  }
+  .pg-detail-row:last-child { border-bottom: none; }
+  .pg-detail-label { font-weight: 600; color: #6B7280; }
+  .pg-detail-value { color: #111827; }
+
+  .pg-status {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 4px;
+  }
+  .pg-status.unpaid { background: #FEF2F2; color: #B91C1C; }
+  .pg-status.dispute { background: #EFF4FF; color: #1A56DB; border: 1px solid #BFDBFE; }
+  .pg-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .unpaid .pg-status-dot { background: #F05252; }
+  .dispute .pg-status-dot { background: #1A56DB; }
+  .pg-plate { display: inline-block; font-size: 11px; font-weight: 700; color: #111827; letter-spacing: 0.05em; }
+
+  /* === ENFORCEMENT MAP SPECIFIC === */
+
+  .pg-map-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px;
+    padding: 10px 14px; flex-wrap: wrap;
+  }
+  .pg-map-filters { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .pg-filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pg-filter-group-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; color: #9CA3AF; margin-right: 2px;
+  }
+  .pg-fpill {
+    font-size: 11px; font-weight: 600; padding: 4px 11px;
+    border-radius: 20px; border: 0.5px solid #E5E7EB;
+    cursor: pointer; color: #6B7280; background: #fff;
+  }
+  .pg-fpill.active { background: #111827; color: #fff; border-color: #111827; }
+
+  .pg-live-indicator { display: flex; align-items: center; gap: 7px; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #6B7280; }
+  .pg-live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #10B981;
+    animation: livePulse 1.8s infinite;
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  .pg-map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .pg-map-panel {
+    position: relative;
+    height: 560px;
+    background: radial-gradient(circle at 22% 12%, #16213B 0%, #0B1220 65%);
+    border-radius: 10px;
+    border: 0.5px solid #1F2A44;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .pg-map-panel-header {
+    padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    position: relative; z-index: 5;
+  }
+  .pg-map-panel-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .pg-map-panel-sub { font-size: 11px; color: #7C8AAE; margin-top: 1px; }
+  .pg-map-live { display: flex; align-items: center; gap: 6px; font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #7C8AAE; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .pg-map-canvas { position: relative; flex: 1; }
+  .pg-map-canvas::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 40px);
+    pointer-events: none;
+  }
+
+  .pg-zone-block {
+    position: absolute; border-radius: 8px; border: 1px solid;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 10px 12px; cursor: pointer; transition: opacity .15s, filter .15s;
+  }
+  .pg-zone-block:hover { filter: brightness(1.18); }
+  .pg-zone-block.normal { background: rgba(26,86,219,0.16); border-color: rgba(96,165,250,0.45); }
+  .pg-zone-block.warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.5); }
+  .pg-zone-block.critical { background: rgba(240,82,82,0.16); border-color: rgba(240,82,82,0.55); }
+  .pg-zone-block-name { font-size: 11px; font-weight: 700; color: #fff; }
+  .pg-zone-block-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.65); display: flex; justify-content: space-between; align-items: center; }
+  .pg-zone-block-pct.normal { color: #93C5FD; }
+  .pg-zone-block-pct.warn { color: #FCD34D; }
+  .pg-zone-block-pct.critical { color: #FCA5A5; }
+
+  .pg-officer-marker {
+    position: absolute; width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: #0B1220;
+    cursor: pointer; transform: translate(-50%, -50%); z-index: 6;
+    border: 2px solid #0B1220;
+  }
+  .pg-officer-marker.patrolling { background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,0.25); }
+  .pg-officer-marker.responding { background: #60A5FA; box-shadow: 0 0 0 3px rgba(96,165,250,0.25); }
+  .pg-officer-marker.break { background: #FBBF24; box-shadow: 0 0 0 3px rgba(251,191,36,0.25); }
+  .pg-officer-marker.responding::after {
+    content: ''; position: absolute; inset: -7px; border-radius: 50%;
+    border: 1px solid #60A5FA; opacity: 0.5; animation: markerPing 1.6s infinite;
+  }
+  @keyframes markerPing {
+    0% { transform: scale(0.7); opacity: 0.6; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+
+  .pg-violation-pin {
+    position: absolute; width: 20px; height: 20px; transform: translate(-50%, -100%);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 7;
+  }
+  .pg-violation-pin i { font-size: 18px; color: #F87171; filter: drop-shadow(0 0 4px rgba(248,113,113,0.7)); }
+  .pg-violation-pin.dispute i { color: #93C5FD; filter: drop-shadow(0 0 4px rgba(147,197,253,0.7)); }
+
+  .pg-map-legend {
+    position: absolute; left: 14px; bottom: 14px; z-index: 8;
+    background: rgba(11,18,32,0.85); border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .pg-map-legend-item { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #C7D2E4; }
+  .pg-map-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .pg-map-compass {
+    position: absolute; right: 16px; bottom: 14px; z-index: 8;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4B5C82;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+
+  /* RIGHT RAIL */
+  .pg-map-rail { display: flex; flex-direction: column; gap: 14px; }
+
+  .pg-officer-row, .pg-incident-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+    border-bottom: 0.5px solid #F3F4F6; cursor: pointer; transition: background .12s;
+  }
+  .pg-officer-row:last-child, .pg-incident-row:last-child { border-bottom: none; }
+  .pg-officer-row:hover, .pg-incident-row:hover { background: #F9FAFB; }
+
+  .pg-officer-avatar {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff; background: #1A56DB;
+    position: relative;
+  }
+  .pg-officer-status-ring {
+    position: absolute; bottom: -1px; right: -1px; width: 9px; height: 9px;
+    border-radius: 50%; border: 1.5px solid #fff;
+  }
+  .pg-officer-status-ring.patrolling { background: #10B981; }
+  .pg-officer-status-ring.responding { background: #1A56DB; }
+  .pg-officer-status-ring.break { background: #F59E0B; }
+
+  .pg-officer-row-body { flex: 1; min-width: 0; }
+  .pg-officer-row-name { font-size: 12px; font-weight: 600; color: #111827; }
+  .pg-officer-row-meta { font-size: 10.5px; color: #9CA3AF; margin-top: 1px; }
+  .pg-officer-row-right { text-align: right; flex-shrink: 0; }
+  .pg-officer-row-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #374151; }
+  .pg-officer-row-count-label { font-size: 9px; color: #9CA3AF; font-weight: 500; }
+
+  .pg-status-pill-sm {
+    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 3px 7px; border-radius: 4px; flex-shrink: 0;
+  }
+  .pg-status-pill-sm.patrolling { background: #ECFDF5; color: #065F46; }
+  .pg-status-pill-sm.responding { background: #EFF4FF; color: #1A56DB; }
+  .pg-status-pill-sm.break { background: #FFFBEB; color: #B45309; }
+
+  .pg-incident-icon {
+    width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; background: #FEF2F2; color: #F05252;
+  }
+  .pg-incident-icon.dispute { background: #EFF4FF; color: #1A56DB; }
+  .pg-incident-row-body { flex: 1; min-width: 0; }
+  .pg-incident-row-plate { font-size: 12px; font-weight: 700; color: #111827; letter-spacing: 0.03em; }
+  .pg-incident-row-meta { font-size: 10.5px; color: #9CA3AF; margin-top: 1px; }
+  .pg-incident-row-right { text-align: right; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #374151; }
+
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">ParkGov Enforcement Map showing live officer positions, zone status, and active violation incidents</h2>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<div class="pg-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="pg-sidebar">
+    <div class="pg-brand">
+      <div class="pg-brand-icon"><i class="ti ti-parking" aria-hidden="true"></i></div>
+      <div>
+        <div class="pg-brand-name">ParkGov</div>
+        <div class="pg-brand-sub">Control Terminal</div>
+      </div>
+    </div>
+
+    <nav class="pg-nav" aria-label="Main navigation">
+      <div class="pg-nav-label">Operations</div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+      </div>
+      <div class="pg-nav-item active">
+        <div class="pg-nav-left"><i class="ti ti-map-pin" aria-hidden="true"></i> Enforcement Map</div>
+      </div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-building" aria-hidden="true"></i> Location Profiles</div>
+      </div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Violations</div>
+        <span class="pg-badge">89</span>
+      </div>
+
+      <div class="pg-nav-label">Finance</div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-wallet" aria-hidden="true"></i> Financial Wallets</div>
+      </div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics</div>
+        <span class="pg-badge blue">New</span>
+      </div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-file-invoice" aria-hidden="true"></i> Reports</div>
+      </div>
+
+      <div class="pg-nav-label">System</div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-users" aria-hidden="true"></i> Users</div>
+      </div>
+      <div class="pg-nav-item">
+        <div class="pg-nav-left"><i class="ti ti-settings" aria-hidden="true"></i> Settings</div>
+      </div>
+    </nav>
+
+    <div class="pg-sidebar-footer">
+      <div class="pg-avatar">RA</div>
+      <div>
+        <div class="pg-avatar-name">Rico A.</div>
+        <div class="pg-avatar-role">System Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="pg-main">
+
+    <!-- TOPBAR -->
+    <header class="pg-topbar">
+      <div>
+        <div class="pg-page-title">Enforcement Map</div>
+        <div class="pg-page-sub">18 JUN 2026 // 09:13 · NODE: METRO_MANILA · STATUS: ACTIVE</div>
+      </div>
+      <div class="pg-topbar-right">
+        <div class="pg-search"><i class="ti ti-search" aria-hidden="true"></i> Search plates, officers…</div>
+        <div class="pg-icon-btn" aria-label="Notifications">
+          <i class="ti ti-bell" aria-hidden="true"></i>
+          <div class="pg-notif-dot"></div>
+        </div>
+        <div class="pg-icon-btn" aria-label="Help"><i class="ti ti-help" aria-hidden="true"></i></div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="pg-content">
+
+      <!-- KPI STRIP -->
+      <div class="pg-kpi-grid">
+        <div class="pg-kpi">
+          <div class="pg-kpi-top">
+            <div class="pg-kpi-label">Officers On Duty</div>
+            <div class="pg-kpi-icon blue"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+          </div>
+          <div class="pg-kpi-value">6</div>
+          <div class="pg-kpi-delta up"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i> 4/4 zones staffed</div>
+        </div>
+        <div class="pg-kpi">
+          <div class="pg-kpi-top">
+            <div class="pg-kpi-label">Active Incidents</div>
+            <div class="pg-kpi-icon red"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+          </div>
+          <div class="pg-kpi-value">3</div>
+          <div class="pg-kpi-delta down"><i class="ti ti-trending-up" style="font-size:13px" aria-hidden="true"></i> +2 since last hour</div>
+        </div>
+        <div class="pg-kpi">
+          <div class="pg-kpi-top">
+            <div class="pg-kpi-label">Avg Response Time</div>
+            <div class="pg-kpi-icon amber"><i class="ti ti-clock" aria-hidden="true"></i></div>
+          </div>
+          <div class="pg-kpi-value">4.2 min</div>
+          <div class="pg-kpi-delta up"><i class="ti ti-trending-down" style="font-size:13px" aria-hidden="true"></i> –0.6 min vs target</div>
+        </div>
+        <div class="pg-kpi">
+          <div class="pg-kpi-top">
+            <div class="pg-kpi-label">Zone Coverage</div>
+            <div class="pg-kpi-icon green"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+          </div>
+          <div class="pg-kpi-value">4/4</div>
+          <div class="pg-kpi-delta up"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i> All zones patrolled</div>
+        </div>
+      </div>
+
+      <!-- FILTER TOOLBAR -->
+      <div class="pg-map-toolbar">
+        <div class="pg-map-filters">
+          <div class="pg-filter-group">
+            <span class="pg-filter-group-label">Zone</span>
+            <div class="pg-fpill active" data-filter="zone" data-value="all" onclick="mapFilters.setZone('all', this)">All</div>
+            <div class="pg-fpill" data-filter="zone" data-value="Mabuhay St" onclick="mapFilters.setZone('Mabuhay St', this)">Mabuhay St</div>
+            <div class="pg-fpill" data-filter="zone" data-value="Rizal Ave" onclick="mapFilters.setZone('Rizal Ave', this)">Rizal Ave</div>
+            <div class="pg-fpill" data-filter="zone" data-value="Matulungin St" onclick="mapFilters.setZone('Matulungin St', this)">Matulungin St</div>
+            <div class="pg-fpill" data-filter="zone" data-value="Abad Santos" onclick="mapFilters.setZone('Abad Santos', this)">Abad Santos</div>
+          </div>
+          <div class="pg-filter-group">
+            <span class="pg-filter-group-label">Status</span>
+            <div class="pg-fpill active" data-filter="status" data-value="all" onclick="mapFilters.setStatus('all', this)">All</div>
+            <div class="pg-fpill" data-filter="status" data-value="patrolling" onclick="mapFilters.setStatus('patrolling', this)">Patrolling</div>
+            <div class="pg-fpill" data-filter="status" data-value="responding" onclick="mapFilters.setStatus('responding', this)">Responding</div>
+            <div class="pg-fpill" data-filter="status" data-value="break" onclick="mapFilters.setStatus('break', this)">On Break</div>
+          </div>
+        </div>
+        <div class="pg-live-indicator"><div class="pg-live-dot"></div> LIVE FEED</div>
+      </div>
+
+      <!-- MAP + RAIL -->
+      <div class="pg-map-grid">
+
+        <!-- MAP PANEL -->
+        <div class="pg-map-panel">
+          <div class="pg-map-panel-header">
+            <div>
+              <div class="pg-map-panel-title">Metro Manila — Live Tactical View</div>
+              <div class="pg-map-panel-sub">6 officers · 3 active incidents · 4 zones</div>
+            </div>
+            <div class="pg-map-live"><i class="ti ti-broadcast" aria-hidden="true"></i> Updated 4s ago</div>
+          </div>
+
+          <div class="pg-map-canvas" id="mapCanvas">
+
+            <!-- ZONE BLOCKS -->
+            <div class="pg-zone-block warn" style="top:6%;left:4%;width:36%;height:38%;" data-zone="Mabuhay St" onclick="mapModal.openZone('Mabuhay St','High','184 / 200 slots')">
+              <div class="pg-zone-block-name">Mabuhay St</div>
+              <div class="pg-zone-block-meta"><span>184 / 200 slots</span><span class="pg-zone-block-pct warn">92% · High</span></div>
+            </div>
+
+            <div class="pg-zone-block critical" style="top:6%;left:44%;width:52%;height:52%;" data-zone="Rizal Ave" onclick="mapModal.openZone('Rizal Ave','Full','350 / 350 slots')">
+              <div class="pg-zone-block-name">Rizal Ave</div>
+              <div class="pg-zone-block-meta"><span>350 / 350 slots</span><span class="pg-zone-block-pct critical">100% · Full</span></div>
+            </div>
+
+            <div class="pg-zone-block normal" style="top:48%;left:4%;width:36%;height:28%;" data-zone="Matulungin St" onclick="mapModal.openZone('Matulungin St','Available','54 / 180 slots')">
+              <div class="pg-zone-block-name">Matulungin St</div>
+              <div class="pg-zone-block-meta"><span>54 / 180 slots</span><span class="pg-zone-block-pct normal">30% · Available</span></div>
+            </div>
+
+            <div class="pg-zone-block normal" style="top:62%;left:44%;width:52%;height:30%;" data-zone="Abad Santos" onclick="mapModal.openZone('Abad Santos','Normal','244 / 400 slots')">
+              <div class="pg-zone-block-name">Abad Santos</div>
+              <div class="pg-zone-block-meta"><span>244 / 400 slots</span><span class="pg-zone-block-pct normal">61% · Normal</span></div>
+            </div>
+
+            <!-- OFFICER MARKERS -->
+            <div class="pg-officer-marker patrolling" style="top:18%;left:14%;" data-zone="Mabuhay St" data-status="patrolling"
+                 onclick="mapModal.openOfficer('Carlo Dela Cruz','PG-014','Patrolling','Mabuhay St','06:00 AM – 02:00 PM',5,'09:08 AM')">CD</div>
+            <div class="pg-officer-marker responding" style="top:32%;left:28%;" data-zone="Mabuhay St" data-status="responding"
+                 onclick="mapModal.openOfficer('Renz Lim','PG-027','Responding','Mabuhay St','06:00 AM – 02:00 PM',6,'09:11 AM')">RL</div>
+            <div class="pg-officer-marker responding" style="top:16%;left:58%;" data-zone="Rizal Ave" data-status="responding"
+                 onclick="mapModal.openOfficer('Joyce Santos','PG-009','Responding','Rizal Ave','06:00 AM – 02:00 PM',7,'09:12 AM')">JS</div>
+            <div class="pg-officer-marker patrolling" style="top:38%;left:78%;" data-zone="Rizal Ave" data-status="patrolling"
+                 onclick="mapModal.openOfficer('Mika Garcia','PG-018','Patrolling','Rizal Ave','06:00 AM – 02:00 PM',4,'09:05 AM')">MG</div>
+            <div class="pg-officer-marker patrolling" style="top:60%;left:16%;" data-zone="Matulungin St" data-status="patrolling"
+                 onclick="mapModal.openOfficer('Allan Reyes','PG-022','Patrolling','Matulungin St','06:00 AM – 02:00 PM',3,'09:02 AM')">AR</div>
+            <div class="pg-officer-marker break" style="top:74%;left:62%;" data-zone="Abad Santos" data-status="break"
+                 onclick="mapModal.openOfficer('Kim Bautista','PG-031','On Break','Abad Santos','06:00 AM – 02:00 PM',2,'08:54 AM')">KB</div>
+
+            <!-- VIOLATION PINS -->
+            <div class="pg-violation-pin" style="top:26%;left:20%;" data-zone="Mabuhay St"
+                 onclick="mapModal.openViolation('v_98221','ABC 1234','Mabuhay St','Carlo Dela Cruz','2500','09:01 AM','unpaid')">
+              <i class="ti ti-alert-triangle-filled" aria-hidden="true"></i>
+            </div>
+            <div class="pg-violation-pin dispute" style="top:66%;left:24%;" data-zone="Matulungin St"
+                 onclick="mapModal.openViolation('v_98219','CAX 3200','Matulungin St','Allan Reyes','5000','08:22 AM','dispute')">
+              <i class="ti ti-alert-triangle-filled" aria-hidden="true"></i>
+            </div>
+            <div class="pg-violation-pin" style="top:30%;left:68%;" data-zone="Rizal Ave"
+                 onclick="mapModal.openViolation('v_98218','LMN 5541','Rizal Ave','Carlo Dela Cruz','3000','07:58 AM','unpaid')">
+              <i class="ti ti-alert-triangle-filled" aria-hidden="true"></i>
+            </div>
+
+            <!-- LEGEND -->
+            <div class="pg-map-legend">
+              <div class="pg-map-legend-item"><div class="pg-map-legend-dot" style="background:#34D399;"></div> Patrolling</div>
+              <div class="pg-map-legend-item"><div class="pg-map-legend-dot" style="background:#60A5FA;"></div> Responding</div>
+              <div class="pg-map-legend-item"><div class="pg-map-legend-dot" style="background:#FBBF24;"></div> On Break</div>
+              <div class="pg-map-legend-item"><i class="ti ti-alert-triangle-filled" style="font-size:11px;color:#F87171;" aria-hidden="true"></i> Active Violation</div>
+            </div>
+
+            <!-- COMPASS -->
+            <div class="pg-map-compass">
+              <i class="ti ti-chevron-up" aria-hidden="true"></i>
+              <span>N</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT RAIL -->
+        <div class="pg-map-rail">
+
+          <div class="pg-panel">
+            <div class="pg-panel-header">
+              <div>
+                <div class="pg-panel-title">On-Duty Officers</div>
+                <div class="pg-panel-sub">6 active this shift</div>
+              </div>
+            </div>
+            <div>
+              <div class="pg-officer-row" data-zone="Mabuhay St" data-status="patrolling"
+                   onclick="mapModal.openOfficer('Carlo Dela Cruz','PG-014','Patrolling','Mabuhay St','06:00 AM – 02:00 PM',5,'09:08 AM')">
+                <div class="pg-officer-avatar">CD<div class="pg-officer-status-ring patrolling"></div></div>
+                <div class="pg-officer-row-body">
+                  <div class="pg-officer-row-name">Carlo Dela Cruz</div>
+                  <div class="pg-officer-row-meta">Mabuhay St · PG-014</div>
+                </div>
+                <span class="pg-status-pill-sm patrolling">Patrol</span>
+              </div>
+              <div class="pg-officer-row" data-zone="Mabuhay St" data-status="responding"
+                   onclick="mapModal.openOfficer('Renz Lim','PG-027','Responding','Mabuhay St','06:00 AM – 02:00 PM',6,'09:11 AM')">
+                <div class="pg-officer-avatar">RL<div class="pg-officer-status-ring responding"></div></div>
+                <div class="pg-officer-row-body">
+                  <div class="pg-officer-row-name">Renz Lim</div>
+                  <div class="pg-officer-row-meta">Mabuhay St · PG-027</div>
+                </div>
+                <span class="pg-status-pill-sm responding">Responding</span>
+              </div>
+              <div class="pg-officer-row" data-zone="Rizal Ave" data-status="responding"
+                   onclick="mapModal.openOfficer('Joyce Santos','PG-009','Responding','Rizal Ave','06:00 AM – 02:00 PM',7,'09:12 AM')">
+                <div class="pg-officer-avatar">JS<div class="pg-officer-status-ring responding"></div></div>
+                <div class="pg-officer-row-body">
+                  <div class="pg-officer-row-name">Joyce Santos</div>
+                  <div class="pg-officer-row-meta">Rizal Ave · PG-009</div>
+                </div>
+                <span class="pg-status-pill-sm responding">Responding</span>
+              </div>
+              <div class="pg-officer-row" data-zone="Rizal Ave" data-status="patrolling"
+                   onclick="mapModal.openOfficer('Mika Garcia','PG-018','Patrolling','Rizal Ave','06:00 AM – 02:00 PM',4,'09:05 AM')">
+                <div class="pg-officer-avatar">MG<div class="pg-officer-status-ring patrolling"></div></div>
+                <div class="pg-officer-row-body">
+                  <div class="pg-officer-row-name">Mika Garcia</div>
+                  <div class="pg-officer-row-meta">Rizal Ave · PG-018</div>
+                </div>
+                <span class="pg-status-pill-sm patrolling">Patrol</span>
+              </div>
+              <div class="pg-officer-row" data-zone="Matulungin St" data-status="patrolling"
+                   onclick="mapModal.openOfficer('Allan Reyes','PG-022','Patrolling','Matulungin St','06:00 AM – 02:00 PM',3,'09:02 AM')">
+                <div class="pg-officer-avatar">AR<div class="pg-officer-status-ring patrolling"></div></div>
+                <div class="pg-officer-row-body">
+                  <div class="pg-officer-row-name">Allan Reyes</div>
+                  <div class="pg-officer-row-meta">Matulungin St · PG-022</div>
+                </div>
+                <span class="pg-status-pill-sm patrolling">Patrol</span>
+              </div>
+              <div class="pg-officer-row" data-zone="Abad Santos" data-status="break"
+                   onclick="mapModal.openOfficer('Kim Bautista','PG-031','On Break','Abad Santos','06:00 AM – 02:00 PM',2,'08:54 AM')">
+                <div class="pg-officer-avatar">KB<div class="pg-officer-status-ring break"></div></div>
+                <div class="pg-officer-row-body">
+                  <div class="pg-officer-row-name">Kim Bautista</div>
+                  <div class="pg-officer-row-meta">Abad Santos · PG-031</div>
+                </div>
+                <span class="pg-status-pill-sm break">On Break</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-panel">
+            <div class="pg-panel-header">
+              <div>
+                <div class="pg-panel-title">Active Incidents</div>
+                <div class="pg-panel-sub">3 unresolved right now</div>
+              </div>
+            </div>
+            <div>
+              <div class="pg-incident-row" data-zone="Mabuhay St"
+                   onclick="mapModal.openViolation('v_98221','ABC 1234','Mabuhay St','Carlo Dela Cruz','2500','09:01 AM','unpaid')">
+                <div class="pg-incident-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+                <div class="pg-incident-row-body">
+                  <div class="pg-incident-row-plate">ABC 1234</div>
+                  <div class="pg-incident-row-meta">Mabuhay St · Unpaid</div>
+                </div>
+                <div class="pg-incident-row-right">09:01 AM</div>
+              </div>
+              <div class="pg-incident-row" data-zone="Matulungin St"
+                   onclick="mapModal.openViolation('v_98219','CAX 3200','Matulungin St','Allan Reyes','5000','08:22 AM','dispute')">
+                <div class="pg-incident-icon dispute"><i class="ti ti-message-2" aria-hidden="true"></i></div>
+                <div class="pg-incident-row-body">
+                  <div class="pg-incident-row-plate">CAX 3200</div>
+                  <div class="pg-incident-row-meta">Matulungin St · Disputed</div>
+                </div>
+                <div class="pg-incident-row-right">08:22 AM</div>
+              </div>
+              <div class="pg-incident-row" data-zone="Rizal Ave"
+                   onclick="mapModal.openViolation('v_98218','LMN 5541','Rizal Ave','Carlo Dela Cruz','3000','07:58 AM','unpaid')">
+                <div class="pg-incident-icon"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+                <div class="pg-incident-row-body">
+                  <div class="pg-incident-row-plate">LMN 5541</div>
+                  <div class="pg-incident-row-meta">Rizal Ave · Unpaid</div>
+                </div>
+                <div class="pg-incident-row-right">07:58 AM</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OFFICER MODAL -->
+    <div class="pg-modal-overlay" id="officerModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Officer Details</div>
+          <button class="pg-modal-close" onclick="mapModal.close('officerModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-detail-row"><div class="pg-detail-label">Name</div><div class="pg-detail-value" id="ofName">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Badge ID</div><div class="pg-detail-value" id="ofBadge">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Status</div><div class="pg-detail-value" id="ofStatus">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Assigned Zone</div><div class="pg-detail-value" id="ofZone">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Shift</div><div class="pg-detail-value" id="ofShift">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Violations Today</div><div class="pg-detail-value" id="ofCount">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Last Check-in</div><div class="pg-detail-value" id="ofCheckin">—</div></div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="mapModal.close('officerModal')">Close</button>
+          <button class="pg-btn primary" id="ofMessageBtn">Message Officer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIOLATION SUMMARY MODAL -->
+    <div class="pg-modal-overlay" id="violationSummaryModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Incident Summary</div>
+          <button class="pg-modal-close" onclick="mapModal.close('violationSummaryModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-detail-row"><div class="pg-detail-label">Violation ID</div><div class="pg-detail-value" id="vsId">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">License Plate</div><div class="pg-detail-value pg-plate" id="vsPlate">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Zone</div><div class="pg-detail-value" id="vsZone">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Officer</div><div class="pg-detail-value" id="vsOfficer">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Fine Amount</div><div class="pg-detail-value" id="vsFine" style="font-family:'JetBrains Mono',monospace;font-weight:700;">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Timestamp</div><div class="pg-detail-value" id="vsTime">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Status</div><div class="pg-detail-value" id="vsStatus">—</div></div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="mapModal.close('violationSummaryModal')">Close</button>
+          <button class="pg-btn primary" onclick="alert('This opens the full violation review workflow in the Violations module.')">Open Full Review →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONE MODAL -->
+    <div class="pg-modal-overlay" id="zoneSummaryModal">
+      <div class="pg-modal">
+        <div class="pg-modal-header">
+          <div class="pg-modal-title">Zone Details</div>
+          <button class="pg-modal-close" onclick="mapModal.close('zoneSummaryModal')"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="pg-modal-body">
+          <div class="pg-detail-row"><div class="pg-detail-label">Zone Name</div><div class="pg-detail-value" id="zsName">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Status</div><div class="pg-detail-value" id="zsStatus">—</div></div>
+          <div class="pg-detail-row"><div class="pg-detail-label">Capacity</div><div class="pg-detail-value" id="zsCapacity">—</div></div>
+        </div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="mapModal.close('zoneSummaryModal')">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const mapFilters = {
+    zone: 'all',
+    status: 'all',
+    setZone(value, el) {
+      this.zone = value;
+      document.querySelectorAll('.pg-fpill[data-filter="zone"]').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      this.apply();
+    },
+    setStatus(value, el) {
+      this.status = value;
+      document.querySelectorAll('.pg-fpill[data-filter="status"]').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      this.apply();
+    },
+    apply() {
+      document.querySelectorAll('.pg-zone-block').forEach(b => {
+        b.style.opacity = (this.zone === 'all' || b.dataset.zone === this.zone) ? '1' : '0.25';
+      });
+      document.querySelectorAll('.pg-officer-marker').forEach(m => {
+        const zoneMatch = this.zone === 'all' || m.dataset.zone === this.zone;
+        const statusMatch = this.status === 'all' || m.dataset.status === this.status;
+        m.style.display = (zoneMatch && statusMatch) ? 'flex' : 'none';
+      });
+      document.querySelectorAll('.pg-violation-pin').forEach(p => {
+        p.style.display = (this.zone === 'all' || p.dataset.zone === this.zone) ? 'flex' : 'none';
+      });
+      document.querySelectorAll('.pg-officer-row').forEach(r => {
+        const zoneMatch = this.zone === 'all' || r.dataset.zone === this.zone;
+        const statusMatch = this.status === 'all' || r.dataset.status === this.status;
+        r.style.display = (zoneMatch && statusMatch) ? 'flex' : 'none';
+      });
+      document.querySelectorAll('.pg-incident-row').forEach(r => {
+        r.style.display = (this.zone === 'all' || r.dataset.zone === this.zone) ? 'flex' : 'none';
+      });
+    }
+  };
+
+  const mapModal = {
+    open(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    },
+    close(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.remove('active'); document.body.style.overflow = 'auto'; }
+    },
+    openOfficer(name, badge, status, zone, shift, count, checkin) {
+      document.getElementById('ofName').textContent = name;
+      document.getElementById('ofBadge').textContent = badge;
+      const statusClass = status === 'Patrolling' ? 'patrolling' : status === 'Responding' ? 'responding' : 'break';
+      document.getElementById('ofStatus').innerHTML = `<span class="pg-status-pill-sm ${statusClass}">${status}</span>`;
+      document.getElementById('ofZone').textContent = zone;
+      document.getElementById('ofShift').textContent = shift;
+      document.getElementById('ofCount').textContent = count + ' violations issued';
+      document.getElementById('ofCheckin').textContent = checkin;
+      document.getElementById('ofMessageBtn').onclick = () => alert('Message sent to ' + name + '.');
+      this.open('officerModal');
+    },
+    openViolation(id, plate, zone, officer, fine, time, status) {
+      document.getElementById('vsId').textContent = id;
+      document.getElementById('vsPlate').textContent = plate;
+      document.getElementById('vsZone').textContent = zone;
+      document.getElementById('vsOfficer').textContent = officer;
+      document.getElementById('vsFine').textContent = '₱' + parseInt(fine).toLocaleString();
+      document.getElementById('vsTime').textContent = time;
+      const label = status === 'dispute' ? 'Disputed' : 'Unpaid';
+      document.getElementById('vsStatus').innerHTML = `<span class="pg-status ${status}"><span class="pg-status-dot"></span>${label}</span>`;
+      this.open('violationSummaryModal');
+    },
+    openZone(name, status, capacity) {
+      document.getElementById('zsName').textContent = name;
+      const color = status === 'Full' ? '#F05252' : status === 'High' ? '#D97706' : '#1A56DB';
+      document.getElementById('zsStatus').innerHTML = `<span style="color:${color};font-weight:700;">${status}</span>`;
+      document.getElementById('zsCapacity').textContent = capacity;
+      this.open('zoneSummaryModal');
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.pg-modal-overlay.active').forEach(m => mapModal.close(m.id));
+    }
+  });
+  document.querySelectorAll('.pg-modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) mapModal.close(overlay.id);
+    });
+  });
+</script>

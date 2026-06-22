@@ -1,0 +1,490 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .pg-shell { display: flex; height: 100vh; min-height: 720px; font-family: 'Inter', sans-serif; background: #F3F4F6; color: #111827; font-size: 13px; }
+
+  /* SIDEBAR */
+  .pg-sidebar { width: 220px; min-width: 220px; background: #fff; border-right: 0.5px solid #E5E7EB; display: flex; flex-direction: column; overflow: hidden; }
+  .pg-brand { padding: 20px 18px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 10px; }
+  .pg-brand-icon { width: 30px; height: 30px; background: #1A56DB; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
+  .pg-brand-name { font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #111827; line-height: 1.2; }
+  .pg-brand-sub { font-size: 10px; color: #9CA3AF; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pg-nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .pg-nav-label { font-size: 10px; font-weight: 600; color: #9CA3AF; letter-spacing: 0.09em; text-transform: uppercase; padding: 10px 8px 4px; }
+  .pg-nav-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 7px; color: #6B7280; cursor: pointer; transition: all 0.12s; }
+  .pg-nav-item:hover { background: #F9FAFB; color: #111827; }
+  .pg-nav-item.active { background: #EFF4FF; color: #1A56DB; font-weight: 600; }
+  .pg-nav-left { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+  .pg-nav-left i { font-size: 16px; }
+  .pg-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 20px; background: #FEE2E2; color: #B91C1C; }
+  .pg-badge.blue { background: #DBEAFE; color: #1D4ED8; }
+
+  .pg-settings-submenu { padding-left: 6px; display: flex; flex-direction: column; gap: 2px; max-height: 400px; overflow: hidden; }
+  .pg-settings-submenu .pg-nav-item { margin-left: 12px; padding: 6px 10px; font-size: 12px; }
+  .pg-settings-submenu .pg-nav-item.active { background: #EFF4FF; color: #1A56DB; font-weight: 600; }
+
+  .pg-sidebar-footer { padding: 12px 14px; border-top: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 9px; }
+  .pg-avatar { width: 30px; height: 30px; border-radius: 50%; background: #1A56DB; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .pg-avatar-name { font-size: 12px; font-weight: 600; color: #111827; }
+  .pg-avatar-role { font-size: 10px; color: #9CA3AF; }
+
+  /* MAIN */
+  .pg-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .pg-topbar { background: #fff; border-bottom: 0.5px solid #E5E7EB; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .pg-page-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+  .pg-page-sub { font-size: 12px; color: #9CA3AF; margin-top: 1px; }
+  .pg-topbar-right { display: flex; align-items: center; gap: 12px; }
+  .pg-search { display: flex; align-items: center; gap: 8px; background: #F9FAFB; border: 0.5px solid #E5E7EB; border-radius: 7px; padding: 6px 12px; font-size: 12px; color: #9CA3AF; }
+  .pg-icon-btn { width: 34px; height: 34px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; color: #6B7280; cursor: pointer; position: relative; font-size: 16px; }
+  .pg-notif-dot { width: 7px; height: 7px; background: #F05252; border-radius: 50%; border: 1.5px solid #fff; position: absolute; top: 5px; right: 5px; }
+
+  .pg-content { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+
+  /* PANELS */
+  .pg-settings-panel { display: none; }
+  .pg-settings-panel.active { display: block; }
+
+  .pg-panel { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .pg-panel-header { padding: 14px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .pg-panel-title { font-size: 13px; font-weight: 700; color: #111827; }
+  .pg-panel-sub { font-size: 11px; color: #9CA3AF; margin-top: 1px; }
+
+  .pg-add-btn { font-size: 11px; font-weight: 600; padding: 7px 13px; border-radius: 7px; background: #1A56DB; color: #fff; border: none; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+  .pg-add-btn:hover { background: #1E429F; }
+
+  .pg-table { width: 100%; border-collapse: collapse; }
+  .pg-table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9CA3AF; padding: 10px 16px; border-bottom: 0.5px solid #E5E7EB; background: #F9FAFB; text-align: left; }
+  .pg-table td { padding: 11px 16px; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; color: #374151; vertical-align: middle; }
+  .pg-table tr:last-child td { border-bottom: none; }
+  .pg-table tr:hover td { background: #F9FAFB; }
+  .pg-table .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #374151; }
+  .pg-table-name { font-weight: 600; color: #111827; }
+  .pg-table-sub { font-size: 10.5px; color: #9CA3AF; margin-top: 1px; }
+
+  .pg-status { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
+  .pg-status.active { background: #ECFDF5; color: #065F46; }
+  .pg-status.inactive { background: #FEF2F2; color: #B91C1C; }
+  .pg-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .active .pg-status-dot { background: #10B981; }
+  .inactive .pg-status-dot { background: #F05252; }
+
+  .pg-action { font-size: 11px; font-weight: 600; color: #1A56DB; cursor: pointer; }
+  .pg-action:hover { color: #1E429F; }
+  .pg-cursor-pointer { cursor: pointer; }
+
+  .pg-role-card { padding: 16px 18px; border-bottom: 0.5px solid #F3F4F6; display: grid; grid-template-columns: 140px 1fr; gap: 16px; }
+  .pg-role-card:last-child { border-bottom: none; }
+  .pg-role-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 9px; border-radius: 4px; display: inline-block; height: fit-content; }
+  .pg-role-tag.admin { background: #EFF4FF; color: #1A56DB; }
+  .pg-role-tag.officer { background: #ECFDF5; color: #065F46; }
+  .pg-role-tag.user { background: #F3F4F6; color: #4B5563; }
+  .pg-role-desc { font-size: 12px; color: #374151; line-height: 1.6; }
+  .pg-perm-list { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .pg-perm-list li { font-size: 11.5px; color: #6B7280; display: flex; align-items: center; gap: 6px; }
+  .pg-perm-list i { font-size: 13px; color: #10B981; }
+  .pg-perm-list i.no { color: #D1D5DB; }
+
+  .pg-form-group { margin-bottom: 16px; }
+  .pg-form-group:last-child { margin-bottom: 0; }
+  .pg-form-label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .pg-form-input, .pg-form-textarea { width: 100%; padding: 8px 12px; border: 0.5px solid #E5E7EB; border-radius: 7px; font-size: 12px; font-family: inherit; color: #111827; background: #fff; }
+  .pg-form-input:focus, .pg-form-textarea:focus { outline: none; border-color: #1A56DB; box-shadow: 0 0 0 2px #EFF4FF; }
+  .pg-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pg-panel-body { padding: 18px; }
+  .pg-toggle-row { padding: 11px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; color: #374151; }
+  .pg-toggle-row:last-child { border-bottom: none; }
+  .pg-toggle-row-label { font-weight: 500; }
+  .pg-toggle-row-sub { font-size: 10.5px; color: #9CA3AF; margin-top: 2px; }
+
+  .pg-switch { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+  .pg-switch input { opacity: 0; width: 0; height: 0; }
+  .pg-switch-track { position: absolute; inset: 0; background: #E5E7EB; border-radius: 20px; cursor: pointer; transition: 0.15s; }
+  .pg-switch-track::before { content: ''; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .pg-switch input:checked + .pg-switch-track { background: #1A56DB; }
+  .pg-switch input:checked + .pg-switch-track::before { transform: translateX(16px); }
+
+  .pg-export-box { padding: 12px; background: #F9FAFB; border-radius: 7px; margin-bottom: 12px; }
+  .pg-export-box:last-child { margin-bottom: 0; }
+  .pg-export-box-title { font-weight: 600; margin-bottom: 6px; font-size: 12px; }
+  .pg-export-box-sub { font-size: 11px; color: #6B7280; margin-bottom: 8px; }
+
+  .pg-btn { padding: 8px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.12s; }
+  .pg-btn.primary { background: #1A56DB; color: #fff; }
+  .pg-btn.primary:hover { background: #1E429F; }
+  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
+  .pg-btn.secondary:hover { background: #E5E7EB; }
+  .pg-btn.sm { padding: 6px 12px; font-size: 11px; }
+
+  /* MODALS */
+  .pg-modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5); z-index: 999; animation: fadeIn 0.2s ease-out; }
+  .pg-modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .pg-modal { background: #fff; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-width: 480px; width: 90%; max-height: 85vh; display: flex; flex-direction: column; animation: slideUp 0.3s ease-out; }
+  .pg-modal-header { padding: 20px 24px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .pg-modal-title { font-size: 16px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+  .pg-modal-close { width: 32px; height: 32px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #6B7280; font-size: 18px; border-radius: 6px; }
+  .pg-modal-close:hover { background: #F3F4F6; color: #111827; }
+  .pg-modal-body { flex: 1; overflow-y: auto; padding: 24px; }
+  .pg-modal-footer { padding: 16px 24px; border-top: 0.5px solid #E5E7EB; display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">ParkGov Settings with submodules for zones, violation rates, roles, and personal account</h2>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<div class="pg-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="pg-sidebar">
+    <div class="pg-brand">
+      <div class="pg-brand-icon"><i class="ti ti-parking" aria-hidden="true"></i></div>
+      <div>
+        <div class="pg-brand-name">ParkGov</div>
+        <div class="pg-brand-sub">Control Terminal</div>
+      </div>
+    </div>
+    <nav class="pg-nav" aria-label="Main navigation">
+      <div class="pg-nav-label">Operations</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-map-pin" aria-hidden="true"></i> Enforcement Map</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-building" aria-hidden="true"></i> Location Profiles</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Violations</div><span class="pg-badge">89</span></div>
+      <div class="pg-nav-label">Finance</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-wallet" aria-hidden="true"></i> Financial Wallets</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-chart-bar" aria-hidden="true"></i> Analytics</div><span class="pg-badge blue">New</span></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-file-invoice" aria-hidden="true"></i> Reports</div></div>
+      <div class="pg-nav-label">System</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-users" aria-hidden="true"></i> Users</div></div>
+      <div class="pg-nav-item active" onclick="settingsNav.toggleSubmenu()"><div class="pg-nav-left"><i class="ti ti-settings" aria-hidden="true"></i> Settings</div><i class="ti ti-chevron-down" style="font-size:14px;transition:0.2s;transform:rotate(180deg);" id="settingsChevron" aria-hidden="true"></i></div>
+      <div class="pg-settings-submenu">
+        <div class="pg-nav-item active" onclick="settingsNav.go('zones')"><div class="pg-nav-left"><i class="ti ti-map-pin" style="font-size:14px;" aria-hidden="true"></i> Zones &amp; Rates</div></div>
+        <div class="pg-nav-item" onclick="settingsNav.go('violations')"><div class="pg-nav-left"><i class="ti ti-alert-triangle" style="font-size:14px;" aria-hidden="true"></i> Violation Types</div></div>
+        <div class="pg-nav-item" onclick="settingsNav.go('roles')"><div class="pg-nav-left"><i class="ti ti-shield-lock" style="font-size:14px;" aria-hidden="true"></i> Roles &amp; Permissions</div></div>
+        <div class="pg-nav-item" onclick="settingsNav.go('account')"><div class="pg-nav-left"><i class="ti ti-user-circle" style="font-size:14px;" aria-hidden="true"></i> My Account</div></div>
+      </div>
+    </nav>
+    <div class="pg-sidebar-footer">
+      <div class="pg-avatar">RA</div>
+      <div>
+        <div class="pg-avatar-name">Rico A.</div>
+        <div class="pg-avatar-role">System Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="pg-main">
+    <header class="pg-topbar">
+      <div>
+        <div class="pg-page-title" id="topbarTitle">Settings › Zones &amp; Rates</div>
+        <div class="pg-page-sub">18 JUN 2026 // 09:13 · NODE: METRO_MANILA · STATUS: ACTIVE</div>
+      </div>
+      <div class="pg-topbar-right">
+        <div class="pg-search"><i class="ti ti-search" aria-hidden="true"></i> Search settings…</div>
+        <div class="pg-icon-btn" aria-label="Notifications"><i class="ti ti-bell" aria-hidden="true"></i><div class="pg-notif-dot"></div></div>
+        <div class="pg-icon-btn" aria-label="Help"><i class="ti ti-help" aria-hidden="true"></i></div>
+      </div>
+    </header>
+
+    <div class="pg-content">
+
+      <!-- ZONES & RATES -->
+      <div class="pg-settings-panel active" id="panel-zones">
+        <div class="pg-panel">
+          <div class="pg-panel-header">
+            <div><div class="pg-panel-title">Zones &amp; Hourly Rates</div><div class="pg-panel-sub">Maps to the locations table · 4 zones configured</div></div>
+            <button class="pg-add-btn" onclick="locModal.openAdd()"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Add Zone</button>
+          </div>
+          <table class="pg-table">
+            <thead><tr><th>Zone</th><th>Rate / Hour</th><th>Max Hours</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr class="pg-cursor-pointer" onclick='locModal.openEdit({"name":"Mabuhay St","address":"Mabuhay St, Brgy. Poblacion","rate":20,"maxHours":8,"active":true})'>
+                <td><div class="pg-table-name">Mabuhay St</div><div class="pg-table-sub">Mabuhay St, Brgy. Poblacion</div></td>
+                <td class="mono">₱20.00</td><td class="mono">8 hrs</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='locModal.openEdit({"name":"Rizal Ave","address":"Rizal Ave corner 5th St","rate":25,"maxHours":12,"active":true})'>
+                <td><div class="pg-table-name">Rizal Ave</div><div class="pg-table-sub">Rizal Ave corner 5th St</div></td>
+                <td class="mono">₱25.00</td><td class="mono">12 hrs</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='locModal.openEdit({"name":"Matulungin St","address":"Matulungin St, Brgy. San Jose","rate":15,"maxHours":6,"active":true})'>
+                <td><div class="pg-table-name">Matulungin St</div><div class="pg-table-sub">Matulungin St, Brgy. San Jose</div></td>
+                <td class="mono">₱15.00</td><td class="mono">6 hrs</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='locModal.openEdit({"name":"Abad Santos","address":"Abad Santos Ave","rate":18,"maxHours":10,"active":false})'>
+                <td><div class="pg-table-name">Abad Santos</div><div class="pg-table-sub">Abad Santos Ave</div></td>
+                <td class="mono">₱18.00</td><td class="mono">10 hrs</td>
+                <td><span class="pg-status inactive"><span class="pg-status-dot"></span>Inactive</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VIOLATION TYPES -->
+      <div class="pg-settings-panel" id="panel-violations">
+        <div class="pg-panel">
+          <div class="pg-panel-header">
+            <div><div class="pg-panel-title">Violation Types &amp; Fines</div><div class="pg-panel-sub">Maps to the traffic_violation_rates table · 5 types configured</div></div>
+            <button class="pg-add-btn" onclick="rateModal.openAdd()"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Add Violation Type</button>
+          </div>
+          <table class="pg-table">
+            <thead><tr><th>Violation Type</th><th>Fine Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr class="pg-cursor-pointer" onclick='rateModal.openEdit({"name":"No Parking Zone","desc":"Vehicle parked in a posted no-parking zone.","rate":1000,"active":true})'>
+                <td><div class="pg-table-name">No Parking Zone</div><div class="pg-table-sub">Vehicle parked in a posted no-parking zone.</div></td>
+                <td class="mono">₱1,000.00</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='rateModal.openEdit({"name":"Expired Meter / Unpaid Session","desc":"Parking session expired or was never paid for.","rate":1500,"active":true})'>
+                <td><div class="pg-table-name">Expired Meter / Unpaid Session</div><div class="pg-table-sub">Parking session expired or was never paid for.</div></td>
+                <td class="mono">₱1,500.00</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='rateModal.openEdit({"name":"Obstruction / Blocking Driveway","desc":"Vehicle obstructs a driveway or pedestrian path.","rate":2500,"active":true})'>
+                <td><div class="pg-table-name">Obstruction / Blocking Driveway</div><div class="pg-table-sub">Vehicle obstructs a driveway or pedestrian path.</div></td>
+                <td class="mono">₱2,500.00</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='rateModal.openEdit({"name":"Loading Zone Violation","desc":"Vehicle parked in a signed loading/unloading bay outside permitted time.","rate":3000,"active":true})'>
+                <td><div class="pg-table-name">Loading Zone Violation</div><div class="pg-table-sub">Vehicle parked in a signed loading/unloading bay outside permitted time.</div></td>
+                <td class="mono">₱3,000.00</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+              <tr class="pg-cursor-pointer" onclick='rateModal.openEdit({"name":"Fire Lane / Emergency Access Violation","desc":"Vehicle blocks a designated fire lane or emergency access route.","rate":5000,"active":true})'>
+                <td><div class="pg-table-name">Fire Lane / Emergency Access Violation</div><div class="pg-table-sub">Vehicle blocks a designated fire lane or emergency access route.</div></td>
+                <td class="mono">₱5,000.00</td>
+                <td><span class="pg-status active"><span class="pg-status-dot"></span>Active</span></td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ROLES & PERMISSIONS -->
+      <div class="pg-settings-panel" id="panel-roles">
+        <div class="pg-panel">
+          <div class="pg-panel-header">
+            <div><div class="pg-panel-title">Roles &amp; Permissions</div><div class="pg-panel-sub">Reference only — the schema stores a single role string per user, not granular permissions</div></div>
+          </div>
+          <div>
+            <div class="pg-role-card">
+              <span class="pg-role-tag admin">Admin</span>
+              <div class="pg-role-desc">Full back-office access. Can manage accounts, zones, violation rates, and view all financial data.<ul class="pg-perm-list"><li><i class="ti ti-check" aria-hidden="true"></i> Manage Users, Zones &amp; Rates, Violation Types</li><li><i class="ti ti-check" aria-hidden="true"></i> View Financial Wallets &amp; Reports</li><li><i class="ti ti-check" aria-hidden="true"></i> Review and resolve violation disputes</li></ul></div>
+            </div>
+            <div class="pg-role-card">
+              <span class="pg-role-tag officer">Officer</span>
+              <div class="pg-role-desc">Field enforcement access. Can issue violations and view live zone status, but has no access to system configuration or financial data.<ul class="pg-perm-list"><li><i class="ti ti-check" aria-hidden="true"></i> Issue violations, view Enforcement Map</li><li><i class="ti ti-x no" aria-hidden="true"></i> Manage Users, Zones &amp; Rates</li><li><i class="ti ti-x no" aria-hidden="true"></i> View Financial Wallets</li></ul></div>
+            </div>
+            <div class="pg-role-card">
+              <span class="pg-role-tag user">User</span>
+              <div class="pg-role-desc">Mobile app account for motorists. Manages their own vehicles, wallet, and parking sessions only — no access to this admin panel.<ul class="pg-perm-list"><li><i class="ti ti-check" aria-hidden="true"></i> Manage own vehicles, wallet, parking sessions</li><li><i class="ti ti-x no" aria-hidden="true"></i> Admin panel access of any kind</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY ACCOUNT -->
+      <div class="pg-settings-panel" id="panel-account">
+        <div class="pg-panel">
+          <div class="pg-panel-header"><div><div class="pg-panel-title">Profile</div><div class="pg-panel-sub">Your account details</div></div></div>
+          <div class="pg-panel-body">
+            <div class="pg-form-row">
+              <div class="pg-form-group"><label class="pg-form-label">First Name</label><input class="pg-form-input" type="text" value="Rico"></div>
+              <div class="pg-form-group"><label class="pg-form-label">Last Name</label><input class="pg-form-input" type="text" value="Alvarez"></div>
+            </div>
+            <div class="pg-form-row">
+              <div class="pg-form-group"><label class="pg-form-label">Email</label><input class="pg-form-input" type="email" value="rico.admin@parkgov.local"></div>
+              <div class="pg-form-group"><label class="pg-form-label">Phone Number</label><input class="pg-form-input" type="tel" value="+63 917 123 4567"></div>
+            </div>
+            <div class="pg-form-row">
+              <div class="pg-form-group"><label class="pg-form-label">Role</label><input class="pg-form-input" type="text" value="Admin" disabled></div>
+              <div class="pg-form-group"><label class="pg-form-label">Member Since</label><input class="pg-form-input" type="text" value="Jan 10, 2026" disabled></div>
+            </div>
+            <div class="pg-form-group" style="margin-top:4px;"><button class="pg-btn secondary sm" onclick="alert('A PIN reset link has been sent to your email.')">Reset PIN</button></div>
+          </div>
+        </div>
+
+        <div class="pg-panel">
+          <div class="pg-panel-header"><div><div class="pg-panel-title">Notifications</div><div class="pg-panel-sub">What you get alerted about</div></div></div>
+          <div class="pg-panel-body">
+            <div class="pg-toggle-row">
+              <div><div class="pg-toggle-row-label">High Occupancy Alerts</div><div class="pg-toggle-row-sub">Zone reaches 90%+ capacity</div></div>
+              <label class="pg-switch"><input type="checkbox" checked><span class="pg-switch-track"></span></label>
+            </div>
+            <div class="pg-toggle-row">
+              <div><div class="pg-toggle-row-label">Unpaid Violations</div><div class="pg-toggle-row-sub">New unpaid violation logged</div></div>
+              <label class="pg-switch"><input type="checkbox" checked><span class="pg-switch-track"></span></label>
+            </div>
+            <div class="pg-toggle-row">
+              <div><div class="pg-toggle-row-label">System Alerts</div><div class="pg-toggle-row-sub">Outages, sync errors, integration issues</div></div>
+              <label class="pg-switch"><input type="checkbox"><span class="pg-switch-track"></span></label>
+            </div>
+            <div class="pg-toggle-row">
+              <div><div class="pg-toggle-row-label">Daily Reports</div><div class="pg-toggle-row-sub">Summary email at end of shift</div></div>
+              <label class="pg-switch"><input type="checkbox" checked><span class="pg-switch-track"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pg-panel">
+          <div class="pg-panel-header"><div><div class="pg-panel-title">System Preferences</div></div></div>
+          <div class="pg-panel-body">
+            <div class="pg-form-group"><label class="pg-form-label">Default View</label>
+              <select class="pg-form-input" style="cursor:pointer;"><option>Operations Dashboard</option><option selected>Enforcement Map</option><option>Financial Analytics</option></select>
+            </div>
+            <div class="pg-form-row">
+              <div class="pg-form-group"><label class="pg-form-label">Timezone</label>
+                <select class="pg-form-input" style="cursor:pointer;"><option selected>Philippine Time (PHT)</option><option>UTC</option></select>
+              </div>
+              <div class="pg-form-group"><label class="pg-form-label">Auto-logout After</label>
+                <select class="pg-form-input" style="cursor:pointer;"><option>15 minutes</option><option selected>30 minutes</option><option>1 hour</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pg-panel">
+          <div class="pg-panel-header"><div><div class="pg-panel-title">Export Data</div></div></div>
+          <div class="pg-panel-body">
+            <div class="pg-export-box">
+              <div class="pg-export-box-title">Export Violation Data</div>
+              <div class="pg-export-box-sub">Download all violation records as CSV</div>
+              <button class="pg-btn secondary sm" onclick="alert('Export started. File will download as violations_2026_06_18.csv')">Export CSV</button>
+            </div>
+            <div class="pg-export-box">
+              <div class="pg-export-box-title">Export Zone Reports</div>
+              <div class="pg-export-box-sub">Download zone occupancy and revenue reports</div>
+              <button class="pg-btn secondary sm" onclick="alert('Export started. File will download as zones_report_2026_06.pdf')">Export PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="pg-btn primary" onclick="alert('Settings saved!')">Save Changes</button></div>
+      </div>
+
+    </div>
+
+    <!-- ZONE MODAL -->
+    <div class="pg-modal-overlay" id="locModalEl">
+      <div class="pg-modal">
+        <div class="pg-modal-header"><div class="pg-modal-title" id="locModalTitle">Edit Zone</div><button class="pg-modal-close" onclick="locModal.close()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="pg-modal-body">
+          <div class="pg-form-group"><label class="pg-form-label">Zone Name</label><input class="pg-form-input" id="locName" type="text"></div>
+          <div class="pg-form-group"><label class="pg-form-label">Address</label><input class="pg-form-input" id="locAddress" type="text"></div>
+          <div class="pg-form-row">
+            <div class="pg-form-group"><label class="pg-form-label">Rate per Hour (₱)</label><input class="pg-form-input" id="locRate" type="number"></div>
+            <div class="pg-form-group"><label class="pg-form-label">Max Hours</label><input class="pg-form-input" id="locMaxHours" type="number"></div>
+          </div>
+          <div class="pg-toggle-row" style="padding-top:6px;">
+            <div class="pg-toggle-row-label">Zone Active</div>
+            <label class="pg-switch"><input type="checkbox" id="locActive"><span class="pg-switch-track"></span></label>
+          </div>
+        </div>
+        <div class="pg-modal-footer"><button class="pg-btn secondary" onclick="locModal.close()">Cancel</button><button class="pg-btn primary" onclick="alert('Zone saved.'); locModal.close();">Save Zone</button></div>
+      </div>
+    </div>
+
+    <!-- VIOLATION RATE MODAL -->
+    <div class="pg-modal-overlay" id="rateModalEl">
+      <div class="pg-modal">
+        <div class="pg-modal-header"><div class="pg-modal-title" id="rateModalTitle">Edit Violation Type</div><button class="pg-modal-close" onclick="rateModal.close()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+        <div class="pg-modal-body">
+          <div class="pg-form-group"><label class="pg-form-label">Violation Name</label><input class="pg-form-input" id="rateName" type="text"></div>
+          <div class="pg-form-group"><label class="pg-form-label">Description</label><textarea class="pg-form-textarea" id="rateDesc" style="min-height:70px;"></textarea></div>
+          <div class="pg-form-group"><label class="pg-form-label">Fine Amount (₱)</label><input class="pg-form-input" id="rateAmount" type="number"></div>
+          <div class="pg-toggle-row" style="padding-top:6px;">
+            <div class="pg-toggle-row-label">Violation Type Active</div>
+            <label class="pg-switch"><input type="checkbox" id="rateActive"><span class="pg-switch-track"></span></label>
+          </div>
+        </div>
+        <div class="pg-modal-footer"><button class="pg-btn secondary" onclick="rateModal.close()">Cancel</button><button class="pg-btn primary" onclick="alert('Violation type saved.'); rateModal.close();">Save Violation Type</button></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const settingsNav = {
+    currentPanel: 'zones',
+    go(panelId) {
+      document.querySelectorAll('.pg-settings-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + panelId).classList.add('active');
+      document.querySelectorAll('.pg-settings-submenu .pg-nav-item').forEach(i => i.classList.remove('active'));
+      event.target.closest('.pg-nav-item').classList.add('active');
+      const titles = { zones: 'Settings › Zones & Rates', violations: 'Settings › Violation Types', roles: 'Settings › Roles & Permissions', account: 'Settings › My Account' };
+      document.getElementById('topbarTitle').textContent = titles[panelId];
+      this.currentPanel = panelId;
+    },
+    toggleSubmenu() {
+      // submenu already visible in this layout
+    }
+  };
+
+  const locModal = {
+    open() { document.getElementById('locModalEl').classList.add('active'); document.body.style.overflow = 'hidden'; },
+    close() { document.getElementById('locModalEl').classList.remove('active'); document.body.style.overflow = 'auto'; },
+    openAdd() {
+      document.getElementById('locModalTitle').textContent = 'Add Zone';
+      document.getElementById('locName').value = '';
+      document.getElementById('locAddress').value = '';
+      document.getElementById('locRate').value = '';
+      document.getElementById('locMaxHours').value = '';
+      document.getElementById('locActive').checked = true;
+      this.open();
+    },
+    openEdit(data) {
+      document.getElementById('locModalTitle').textContent = 'Edit Zone';
+      document.getElementById('locName').value = data.name;
+      document.getElementById('locAddress').value = data.address;
+      document.getElementById('locRate').value = data.rate;
+      document.getElementById('locMaxHours').value = data.maxHours;
+      document.getElementById('locActive').checked = data.active;
+      this.open();
+    }
+  };
+
+  const rateModal = {
+    open() { document.getElementById('rateModalEl').classList.add('active'); document.body.style.overflow = 'hidden'; },
+    close() { document.getElementById('rateModalEl').classList.remove('active'); document.body.style.overflow = 'auto'; },
+    openAdd() {
+      document.getElementById('rateModalTitle').textContent = 'Add Violation Type';
+      document.getElementById('rateName').value = '';
+      document.getElementById('rateDesc').value = '';
+      document.getElementById('rateAmount').value = '';
+      document.getElementById('rateActive').checked = true;
+      this.open();
+    },
+    openEdit(data) {
+      document.getElementById('rateModalTitle').textContent = 'Edit Violation Type';
+      document.getElementById('rateName').value = data.name;
+      document.getElementById('rateDesc').value = data.desc;
+      document.getElementById('rateAmount').value = data.rate;
+      document.getElementById('rateActive').checked = data.active;
+      this.open();
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { locModal.close(); rateModal.close(); }
+  });
+  document.querySelectorAll('.pg-modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) { locModal.close(); rateModal.close(); } });
+  });
+</script>
