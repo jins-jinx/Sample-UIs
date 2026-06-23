@@ -41,21 +41,17 @@
 
   .pg-content { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
 
-  /* KPI */
-  .pg-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .pg-kpi { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 16px 18px; }
-  .pg-kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-  .pg-kpi-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; }
-  .pg-kpi-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-  .pg-kpi-icon.blue { background: #EFF4FF; color: #1A56DB; }
-  .pg-kpi-icon.green { background: #ECFDF5; color: #059669; }
-  .pg-kpi-icon.red { background: #FEF2F2; color: #F05252; }
-  .pg-kpi-icon.amber { background: #FFFBEB; color: #D97706; }
-  .pg-kpi-value { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
-  .pg-kpi-delta { font-size: 11px; display: flex; align-items: center; gap: 3px; }
-  .pg-kpi-delta.up { color: #059669; }
-  .pg-kpi-delta.down { color: #F05252; }
-  .pg-kpi-delta.neutral { color: #9CA3AF; }
+  /* SUMMARY BAR */
+  .pg-stat-bar { display: flex; align-items: stretch; background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+  .pg-stat-item { flex: 1; padding: 12px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 0.5px solid #E5E7EB; }
+  .pg-stat-item:last-child { border-right: none; }
+  .pg-stat-num { font-size: 22px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; }
+  .pg-stat-num .pg-stat-denom { font-size: 14px; font-weight: 400; color: #9CA3AF; }
+  .pg-stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #9CA3AF; }
+  .pg-stat-sub { font-size: 11px; display: flex; align-items: center; gap: 3px; }
+  .pg-stat-sub.up { color: #059669; }
+  .pg-stat-sub.down { color: #F05252; }
+  .pg-stat-sub.neutral { color: #9CA3AF; }
 
   /* TABLE */
   .pg-table-wrap { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
@@ -203,27 +199,27 @@
 
     <div class="pg-content">
 
-      <!-- KPI STRIP -->
-      <div class="pg-kpi-grid">
-        <div class="pg-kpi">
-          <div class="pg-kpi-top"><div class="pg-kpi-label">Total Accounts</div><div class="pg-kpi-icon blue"><i class="ti ti-users" aria-hidden="true"></i></div></div>
-          <div class="pg-kpi-value">10</div>
-          <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:13px" aria-hidden="true"></i> Across 3 roles</div>
+      <!-- SUMMARY BAR -->
+      <div class="pg-stat-bar">
+        <div class="pg-stat-item">
+          <div class="pg-stat-label">Total Accounts</div>
+          <div class="pg-stat-num">10</div>
+          <div class="pg-stat-sub neutral"><i class="ti ti-minus" style="font-size:11px" aria-hidden="true"></i> Across 3 roles</div>
         </div>
-        <div class="pg-kpi">
-          <div class="pg-kpi-top"><div class="pg-kpi-label">Active Officers</div><div class="pg-kpi-icon green"><i class="ti ti-shield-check" aria-hidden="true"></i></div></div>
-          <div class="pg-kpi-value">5 / 6</div>
-          <div class="pg-kpi-delta down"><i class="ti ti-alert-circle" style="font-size:13px" aria-hidden="true"></i> 1 inactive</div>
+        <div class="pg-stat-item">
+          <div class="pg-stat-label">Active Officers</div>
+          <div class="pg-stat-num">5<span class="pg-stat-denom"> / 6</span></div>
+          <div class="pg-stat-sub down"><i class="ti ti-alert-circle" style="font-size:11px" aria-hidden="true"></i> 1 inactive</div>
         </div>
-        <div class="pg-kpi">
-          <div class="pg-kpi-top"><div class="pg-kpi-label">Citizen Accounts</div><div class="pg-kpi-icon blue"><i class="ti ti-id" aria-hidden="true"></i></div></div>
-          <div class="pg-kpi-value">3</div>
-          <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:13px" aria-hidden="true"></i> +1 this month</div>
+        <div class="pg-stat-item">
+          <div class="pg-stat-label">Citizen Accounts</div>
+          <div class="pg-stat-num">3</div>
+          <div class="pg-stat-sub up"><i class="ti ti-trending-up" style="font-size:11px" aria-hidden="true"></i> +1 this month</div>
         </div>
-        <div class="pg-kpi">
-          <div class="pg-kpi-top"><div class="pg-kpi-label">Admin Accounts</div><div class="pg-kpi-icon amber"><i class="ti ti-shield-lock" aria-hidden="true"></i></div></div>
-          <div class="pg-kpi-value">1</div>
-          <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:13px" aria-hidden="true"></i> System administrators</div>
+        <div class="pg-stat-item">
+          <div class="pg-stat-label">Admin Accounts</div>
+          <div class="pg-stat-num">1</div>
+          <div class="pg-stat-sub neutral"><i class="ti ti-minus" style="font-size:11px" aria-hidden="true"></i> System administrators</div>
         </div>
       </div>
 

@@ -1,0 +1,443 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .pg-shell { display: flex; height: 100vh; min-height: 720px; font-family: 'Inter', sans-serif; background: #F3F4F6; color: #111827; font-size: 13px; }
+
+  .pg-sidebar { width: 220px; min-width: 220px; background: #fff; border-right: 0.5px solid #E5E7EB; display: flex; flex-direction: column; overflow: hidden; }
+  .pg-brand { padding: 20px 18px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 10px; }
+  .pg-brand-icon { width: 30px; height: 30px; background: #1A56DB; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
+  .pg-brand-name { font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #111827; line-height: 1.2; }
+  .pg-brand-sub { font-size: 10px; color: #9CA3AF; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pg-nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .pg-nav-label { font-size: 10px; font-weight: 600; color: #9CA3AF; letter-spacing: 0.09em; text-transform: uppercase; padding: 10px 8px 4px; }
+  .pg-nav-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 7px; color: #6B7280; cursor: pointer; transition: all 0.12s; }
+  .pg-nav-item:hover { background: #F9FAFB; color: #111827; }
+  .pg-nav-item.active { background: #EFF4FF; color: #1A56DB; font-weight: 600; }
+  .pg-nav-left { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+  .pg-nav-left i { font-size: 16px; }
+  .pg-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 20px; background: #FEE2E2; color: #B91C1C; }
+  .pg-badge.blue { background: #DBEAFE; color: #1D4ED8; }
+  .pg-sidebar-footer { padding: 12px 14px; border-top: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 9px; }
+  .pg-avatar { width: 30px; height: 30px; border-radius: 50%; background: #1A56DB; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .pg-avatar-name { font-size: 12px; font-weight: 600; color: #111827; }
+  .pg-avatar-role { font-size: 10px; color: #9CA3AF; }
+
+  .pg-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .pg-topbar { background: #fff; border-bottom: 0.5px solid #E5E7EB; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .pg-page-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+  .pg-page-sub { font-size: 12px; color: #9CA3AF; margin-top: 1px; }
+  .pg-topbar-right { display: flex; align-items: center; gap: 12px; }
+  .pg-search { display: flex; align-items: center; gap: 8px; background: #F9FAFB; border: 0.5px solid #E5E7EB; border-radius: 7px; padding: 6px 12px; font-size: 12px; color: #9CA3AF; }
+  .pg-search i { font-size: 15px; }
+  .pg-icon-btn { width: 34px; height: 34px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; color: #6B7280; cursor: pointer; position: relative; font-size: 16px; }
+  .pg-notif-dot { width: 7px; height: 7px; background: #F05252; border-radius: 50%; border: 1.5px solid #fff; position: absolute; top: 5px; right: 5px; }
+
+  .pg-content { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+
+  /* VIEWS */
+  .pg-view { display: none; flex-direction: column; gap: 18px; }
+  .pg-view.active { display: flex; }
+
+  /* KPI */
+  .pg-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .pg-kpi { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 16px 18px; position: relative; overflow: hidden; }
+  .pg-kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .pg-kpi-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; }
+  .pg-kpi-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .pg-kpi-icon.blue { background: #EFF4FF; color: #1A56DB; }
+  .pg-kpi-icon.green { background: #ECFDF5; color: #059669; }
+  .pg-kpi-icon.amber { background: #FFFBEB; color: #D97706; }
+  .pg-kpi-icon.red { background: #FEF2F2; color: #F05252; }
+  .pg-kpi-value { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+  .pg-kpi-delta { font-size: 11px; display: flex; align-items: center; gap: 3px; }
+  .pg-kpi-delta.up { color: #059669; }
+  .pg-kpi-delta.down { color: #F05252; }
+  .pg-kpi-delta.warn { color: #D97706; }
+  .pg-kpi-delta.neutral { color: #9CA3AF; }
+
+  /* PANEL */
+  .pg-panel { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+  .pg-panel-header { padding: 14px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; }
+  .pg-panel-title { font-size: 13px; font-weight: 700; color: #111827; }
+  .pg-panel-sub { font-size: 11px; color: #9CA3AF; margin-top: 1px; }
+
+  /* STATUS */
+  .pg-status { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
+  .pg-status.active { background: #ECFDF5; color: #065F46; }
+  .pg-status.inactive { background: #FEF2F2; color: #B91C1C; }
+  .pg-status.ongoing { background: #EFF4FF; color: #1A56DB; }
+  .pg-status.completed { background: #F3F4F6; color: #6B7280; }
+  .pg-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .active .pg-status-dot { background: #10B981; }
+  .inactive .pg-status-dot { background: #F05252; }
+  .ongoing .pg-status-dot { background: #1A56DB; }
+  .completed .pg-status-dot { background: #9CA3AF; }
+
+  /* BUTTONS */
+  .pg-btn { padding: 8px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.12s; }
+  .pg-btn.primary { background: #1A56DB; color: #fff; }
+  .pg-btn.primary:hover { background: #1E429F; }
+  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
+  .pg-btn.secondary:hover { background: #E5E7EB; }
+  .pg-export-btn { font-size: 11px; font-weight: 600; padding: 6px 12px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+  /* LOCATION CARDS */
+  .pg-loc-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .pg-loc-card { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 18px; cursor: pointer; transition: box-shadow 0.15s, border-color 0.15s; }
+  .pg-loc-card:hover { border-color: #93C5FD; box-shadow: 0 4px 16px rgba(26,86,219,0.10); }
+  .pg-loc-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
+  .pg-loc-card-icon { width: 40px; height: 40px; border-radius: 9px; background: #EFF4FF; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #1A56DB; flex-shrink: 0; }
+  .pg-loc-card-icon.inactive { background: #F3F4F6; color: #9CA3AF; }
+  .pg-loc-card-name { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 2px; letter-spacing: -0.01em; }
+  .pg-loc-card-address { font-size: 11px; color: #9CA3AF; }
+  .pg-loc-stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 0.5px solid #F3F4F6; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+  .pg-loc-stat { padding: 10px 12px; border-right: 0.5px solid #F3F4F6; }
+  .pg-loc-stat:last-child { border-right: none; }
+  .pg-loc-stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #9CA3AF; margin-bottom: 3px; }
+  .pg-loc-stat-value { font-size: 14px; font-weight: 700; color: #111827; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.02em; }
+  .pg-loc-bar-wrap { }
+  .pg-loc-bar-labels { display: flex; justify-content: space-between; font-size: 10px; color: #9CA3AF; font-family: 'JetBrains Mono', monospace; margin-bottom: 5px; }
+  .pg-loc-bar { height: 6px; border-radius: 3px; background: #F3F4F6; overflow: hidden; }
+  .pg-loc-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .pg-loc-bar-fill.normal { background: #1A56DB; }
+  .pg-loc-bar-fill.warn { background: #F59E0B; }
+  .pg-loc-bar-fill.critical { background: #F05252; }
+  .pg-loc-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid #F3F4F6; }
+  .pg-loc-card-revenue { font-size: 11px; color: #6B7280; }
+  .pg-loc-card-revenue b { color: #111827; font-family: 'JetBrains Mono', monospace; }
+  .pg-action { font-size: 11px; font-weight: 600; color: #1A56DB; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+  /* BREADCRUMB */
+  .pg-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9CA3AF; }
+  .pg-breadcrumb-link { color: #1A56DB; cursor: pointer; font-weight: 500; }
+  .pg-breadcrumb-link:hover { text-decoration: underline; }
+  .pg-back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #6B7280; cursor: pointer; background: #fff; border: 0.5px solid #E5E7EB; border-radius: 7px; padding: 6px 12px; }
+  .pg-back-btn:hover { background: #F9FAFB; color: #111827; }
+
+  /* DETAIL LAYOUT */
+  .pg-detail-grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
+  .pg-detail-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 11px 18px; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; }
+  .pg-detail-row:last-child { border-bottom: none; }
+  .pg-detail-label { font-weight: 600; color: #6B7280; }
+  .pg-detail-value { color: #111827; font-weight: 500; }
+
+  /* SESSION KPI MINI */
+  .pg-mini-kpi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .pg-mini-kpi { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 14px 16px; }
+  .pg-mini-kpi-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #9CA3AF; margin-bottom: 6px; }
+  .pg-mini-kpi-value { font-size: 20px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; }
+  .pg-mini-kpi-delta { font-size: 10.5px; margin-top: 4px; display: flex; align-items: center; gap: 3px; color: #9CA3AF; }
+  .pg-mini-kpi-delta.up { color: #059669; }
+
+  /* OCCUPANCY RING */
+  .pg-occ-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+  .pg-occ-ring-svg { transform: rotate(-90deg); }
+  .pg-occ-ring-center { text-align: center; }
+  .pg-occ-ring-pct { font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.04em; }
+  .pg-occ-ring-sub { font-size: 10px; color: #9CA3AF; margin-top: 1px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pg-occ-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .pg-occ-slot { background: #F9FAFB; border-radius: 7px; padding: 10px 12px; text-align: center; }
+  .pg-occ-slot-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #111827; }
+  .pg-occ-slot-label { font-size: 10px; color: #9CA3AF; margin-top: 2px; }
+
+  /* TABLE */
+  .pg-table-wrap { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+  .pg-table-toolbar { padding: 12px 16px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 10px; }
+  .pg-table { width: 100%; border-collapse: collapse; }
+  .pg-table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9CA3AF; padding: 10px 16px; border-bottom: 0.5px solid #E5E7EB; background: #F9FAFB; text-align: left; }
+  .pg-table td { padding: 12px 16px; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; color: #374151; vertical-align: middle; }
+  .pg-table tr:last-child td { border-bottom: none; }
+  .pg-table tr:hover td { background: #F9FAFB; }
+  .pg-table .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; }
+  .pg-plate { font-size: 11px; font-weight: 700; color: #111827; letter-spacing: 0.05em; }
+  .pg-table-footer { padding: 10px 16px; border-top: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #9CA3AF; }
+
+  @keyframes livePulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
+  .pg-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; display: inline-block; animation: livePulse 1.8s infinite; }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<div class="pg-shell">
+  <aside class="pg-sidebar">
+    <div class="pg-brand">
+      <div class="pg-brand-icon"><i class="ti ti-parking"></i></div>
+      <div><div class="pg-brand-name">ParkGov</div><div class="pg-brand-sub">Control Terminal</div></div>
+    </div>
+    <nav class="pg-nav">
+      <div class="pg-nav-label">Operations</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-layout-dashboard"></i> Dashboard</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-map-pin"></i> Enforcement Map</div></div>
+      <div class="pg-nav-item active"><div class="pg-nav-left"><i class="ti ti-building"></i> Location Profiles</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-alert-triangle"></i> Violations</div><span class="pg-badge">89</span></div>
+      <div class="pg-nav-label">Finance</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-wallet"></i> Financial Wallets</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-chart-bar"></i> Analytics</div><span class="pg-badge blue">New</span></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-file-invoice"></i> Reports</div></div>
+      <div class="pg-nav-label">System</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-users"></i> Users</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-settings"></i> Settings</div></div>
+    </nav>
+    <div class="pg-sidebar-footer">
+      <div class="pg-avatar">RA</div>
+      <div><div class="pg-avatar-name">Rico A.</div><div class="pg-avatar-role">System Admin</div></div>
+    </div>
+  </aside>
+
+  <div class="pg-main">
+    <header class="pg-topbar">
+      <div>
+        <div class="pg-page-title" id="topbarTitle">Location Profiles</div>
+        <div class="pg-page-sub">18 JUN 2026 // 09:13 · NODE: METRO_MANILA · STATUS: ACTIVE</div>
+      </div>
+      <div class="pg-topbar-right">
+        <div class="pg-search"><i class="ti ti-search"></i> Search locations…</div>
+        <div class="pg-icon-btn"><i class="ti ti-bell"></i><div class="pg-notif-dot"></div></div>
+        <div class="pg-icon-btn"><i class="ti ti-help"></i></div>
+      </div>
+    </header>
+
+    <div class="pg-content">
+
+      <!-- LIST VIEW -->
+      <div class="pg-view active" id="view-list">
+        <div class="pg-kpi-grid">
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Total Locations</div><div class="pg-kpi-icon blue"><i class="ti ti-building"></i></div></div>
+            <div class="pg-kpi-value">4</div>
+            <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:12px"></i> 3 active · 1 inactive</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Total Capacity</div><div class="pg-kpi-icon blue"><i class="ti ti-car"></i></div></div>
+            <div class="pg-kpi-value">1,130</div>
+            <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:12px"></i> Slots across all zones</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Active Sessions</div><div class="pg-kpi-icon green"><i class="ti ti-clock"></i></div></div>
+            <div class="pg-kpi-value">588</div>
+            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> 73.6% overall occupancy</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Today's Revenue</div><div class="pg-kpi-icon green"><i class="ti ti-cash"></i></div></div>
+            <div class="pg-kpi-value">₱41.2K</div>
+            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> +18% vs yesterday</div>
+          </div>
+        </div>
+
+        <div class="pg-panel">
+          <div class="pg-panel-header">
+            <div><div class="pg-panel-title">All Locations</div><div class="pg-panel-sub">Click a location to view its live occupancy and session data</div></div>
+            <button class="pg-export-btn"><i class="ti ti-plus" style="font-size:13px"></i> Add Location</button>
+          </div>
+          <div style="padding:18px;">
+            <div class="pg-loc-grid" id="locGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAIL VIEW -->
+      <div class="pg-view" id="view-detail">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="pg-back-btn" onclick="locNav.back()"><i class="ti ti-arrow-left" style="font-size:13px"></i> All Locations</div>
+          <div class="pg-breadcrumb">
+            <span class="pg-breadcrumb-link" onclick="locNav.back()">Location Profiles</span>
+            <i class="ti ti-chevron-right" style="font-size:12px"></i>
+            <span style="color:#374151;font-weight:600;" id="detailBreadcrumb">—</span>
+          </div>
+        </div>
+
+        <div class="pg-kpi-grid" id="detailKpis"></div>
+
+        <div class="pg-detail-grid">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="pg-panel">
+              <div class="pg-panel-header">
+                <div><div class="pg-panel-title" id="detailName">—</div><div class="pg-panel-sub" id="detailAddress">—</div></div>
+                <span id="detailStatusBadge"></span>
+              </div>
+              <div class="pg-detail-row"><div class="pg-detail-label">Rate per Hour</div><div class="pg-detail-value" id="detailRate">—</div></div>
+              <div class="pg-detail-row"><div class="pg-detail-label">Max Hours</div><div class="pg-detail-value" id="detailMaxHours">—</div></div>
+              <div class="pg-detail-row"><div class="pg-detail-label">Total Slots</div><div class="pg-detail-value" id="detailSlots">—</div></div>
+              <div class="pg-detail-row"><div class="pg-detail-label">Added</div><div class="pg-detail-value" id="detailCreated">—</div></div>
+              <div class="pg-detail-row"><div class="pg-detail-label">Last Updated</div><div class="pg-detail-value" id="detailUpdated">—</div></div>
+              <div style="padding:12px 18px;border-top:0.5px solid #E5E7EB;display:flex;gap:8px;">
+                <button class="pg-btn secondary" style="font-size:11px;padding:6px 12px;">Edit Profile</button>
+                <button class="pg-btn secondary" style="font-size:11px;padding:6px 12px;" id="detailToggleBtn">Deactivate</button>
+              </div>
+            </div>
+
+            <div class="pg-panel">
+              <div class="pg-panel-header">
+                <div><div class="pg-panel-title">Live Occupancy</div></div>
+                <div style="display:flex;align-items:center;gap:5px;font-size:10px;font-family:'JetBrains Mono',monospace;color:#059669;font-weight:700;"><span class="pg-live-dot"></span> LIVE</div>
+              </div>
+              <div class="pg-occ-ring-wrap">
+                <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+                  <svg class="pg-occ-ring-svg" width="130" height="130" viewBox="0 0 130 130">
+                    <circle cx="65" cy="65" r="54" fill="none" stroke="#F3F4F6" stroke-width="10"/>
+                    <circle id="occRing" cx="65" cy="65" r="54" fill="none" stroke="#1A56DB" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+                  </svg>
+                  <div style="position:absolute;text-align:center;">
+                    <div class="pg-occ-ring-pct" id="occPct">0%</div>
+                    <div class="pg-occ-ring-sub">occupancy</div>
+                  </div>
+                </div>
+                <div class="pg-occ-slots">
+                  <div class="pg-occ-slot"><div class="pg-occ-slot-val" id="occUsed">—</div><div class="pg-occ-slot-label">Occupied</div></div>
+                  <div class="pg-occ-slot"><div class="pg-occ-slot-val" id="occFree">—</div><div class="pg-occ-slot-label">Available</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="pg-table-wrap">
+              <div class="pg-panel-header">
+                <div><div class="pg-panel-title">Active Parking Sessions</div><div class="pg-panel-sub" id="sessionSub">—</div></div>
+                <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
+              </div>
+              <table class="pg-table">
+                <thead><tr><th>User</th><th>Vehicle</th><th>Payment</th><th>Hours Sel.</th><th>Total Fare</th><th>Start Time</th><th>Status</th></tr></thead>
+                <tbody id="sessionTableBody"></tbody>
+              </table>
+              <div class="pg-table-footer"><span id="sessionCount">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const locations = [
+    { id:1, name:'Mabuhay St', address:'Mabuhay St, Brgy. Poblacion', rate:20, maxHours:8, slots:200, active:true, created:'Jan 10, 2026', updated:'Jun 01, 2026', occupied:184, revenue:'₱18,400', revDelta:'+22%', sessions:184, duration:'3.2',
+      sessionData:[
+        {user:'Juan Dela Peña', plate:'ABC 1234', type:'Sedan', payment:'Wallet', hours:4, fare:'₱80', start:'05:10 AM', status:'ongoing'},
+        {user:'Maria Lopez', plate:'CAX 3200', type:'SUV', payment:'Wallet', hours:2, fare:'₱40', start:'07:22 AM', status:'ongoing'},
+        {user:'Pedro Ramos', plate:'LMN 5541', type:'Sedan', payment:'Wallet', hours:6, fare:'₱120', start:'03:05 AM', status:'ongoing'},
+        {user:'Ana Santos', plate:'XYZ 9988', type:'Van', payment:'Wallet', hours:3, fare:'₱60', start:'06:44 AM', status:'ongoing'},
+        {user:'Carlo Reyes', plate:'DEF 4422', type:'Sedan', payment:'Wallet', hours:1, fare:'₱20', start:'08:01 AM', status:'ongoing'},
+      ]},
+    { id:2, name:'Rizal Ave', address:'Rizal Ave corner 5th St', rate:25, maxHours:12, slots:350, active:true, created:'Jan 10, 2026', updated:'Jun 05, 2026', occupied:350, revenue:'₱14,200', revDelta:'+8%', sessions:350, duration:'4.1',
+      sessionData:[
+        {user:'Juan Dela Peña', plate:'ABC 1234', type:'Sedan', payment:'Wallet', hours:5, fare:'₱125', start:'04:00 AM', status:'ongoing'},
+        {user:'Pedro Ramos', plate:'LMN 5541', type:'SUV', payment:'Wallet', hours:8, fare:'₱200', start:'01:10 AM', status:'ongoing'},
+        {user:'Ana Santos', plate:'XYZ 9988', type:'Sedan', payment:'Wallet', hours:3, fare:'₱75', start:'06:15 AM', status:'ongoing'},
+      ]},
+    { id:3, name:'Matulungin St', address:'Matulungin St, Brgy. San Jose', rate:15, maxHours:6, slots:180, active:true, created:'Feb 14, 2026', updated:'May 20, 2026', occupied:54, revenue:'₱5,400', revDelta:'+5%', sessions:54, duration:'2.8',
+      sessionData:[
+        {user:'Maria Lopez', plate:'CAX 3200', type:'SUV', payment:'Wallet', hours:2, fare:'₱30', start:'07:00 AM', status:'ongoing'},
+        {user:'Carlo Reyes', plate:'DEF 4422', type:'Sedan', payment:'Wallet', hours:1, fare:'₱15', start:'08:30 AM', status:'ongoing'},
+      ]},
+    { id:4, name:'Abad Santos', address:'Abad Santos Ave', rate:18, maxHours:10, slots:400, active:false, created:'Mar 01, 2026', updated:'Jun 10, 2026', occupied:0, revenue:'₱0', revDelta:'—', sessions:0, duration:'0', sessionData:[]},
+  ];
+
+  function occColor(p){ return p>=95?'#F05252':p>=75?'#F59E0B':'#1A56DB'; }
+  function occClass(p){ return p>=95?'critical':p>=75?'warn':'normal'; }
+
+  // Render location cards
+  const grid = document.getElementById('locGrid');
+  locations.forEach(loc => {
+    const pct = loc.slots>0?Math.round((loc.occupied/loc.slots)*100):0;
+    const cls = occClass(pct);
+    const el = document.createElement('div');
+    el.className = 'pg-loc-card';
+    el.onclick = ()=>locNav.drill(loc);
+    el.innerHTML = `
+      <div class="pg-loc-card-top">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div class="pg-loc-card-icon ${loc.active?'':'inactive'}"><i class="ti ti-building"></i></div>
+          <div>
+            <div class="pg-loc-card-name">${loc.name}</div>
+            <div class="pg-loc-card-address">${loc.address}</div>
+          </div>
+        </div>
+        <span class="pg-status ${loc.active?'active':'inactive'}"><span class="pg-status-dot"></span>${loc.active?'Active':'Inactive'}</span>
+      </div>
+      <div class="pg-loc-stats-row">
+        <div class="pg-loc-stat"><div class="pg-loc-stat-label">Rate/hr</div><div class="pg-loc-stat-value">₱${loc.rate}</div></div>
+        <div class="pg-loc-stat"><div class="pg-loc-stat-label">Max hrs</div><div class="pg-loc-stat-value">${loc.maxHours}h</div></div>
+        <div class="pg-loc-stat"><div class="pg-loc-stat-label">Capacity</div><div class="pg-loc-stat-value">${loc.slots}</div></div>
+      </div>
+      <div class="pg-loc-bar-wrap">
+        <div class="pg-loc-bar-labels"><span>${loc.occupied} occupied</span><span>${pct}% full</span></div>
+        <div class="pg-loc-bar"><div class="pg-loc-bar-fill ${cls}" style="width:${pct}%"></div></div>
+      </div>
+      <div class="pg-loc-card-footer">
+        <div class="pg-loc-card-revenue">Today's revenue: <b>${loc.revenue}</b></div>
+        <div class="pg-action">View profile <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+
+  const locNav = {
+    drill(loc){
+      const pct = loc.slots>0?Math.round((loc.occupied/loc.slots)*100):0;
+      const color = occColor(pct);
+      document.getElementById('topbarTitle').textContent = 'Location Profiles › '+loc.name;
+      document.getElementById('detailBreadcrumb').textContent = loc.name;
+      document.getElementById('detailName').textContent = loc.name;
+      document.getElementById('detailAddress').textContent = loc.address;
+      document.getElementById('detailStatusBadge').innerHTML = `<span class="pg-status ${loc.active?'active':'inactive'}"><span class="pg-status-dot"></span>${loc.active?'Active':'Inactive'}</span>`;
+      document.getElementById('detailRate').textContent = '₱'+loc.rate+'.00 / hour';
+      document.getElementById('detailMaxHours').textContent = loc.maxHours+' hours maximum';
+      document.getElementById('detailSlots').textContent = loc.slots+' total slots';
+      document.getElementById('detailCreated').textContent = loc.created;
+      document.getElementById('detailUpdated').textContent = loc.updated;
+      document.getElementById('detailToggleBtn').textContent = loc.active?'Deactivate':'Reactivate';
+
+      // KPI strip for detail
+      document.getElementById('detailKpis').innerHTML = `
+        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Occupancy</div><div class="pg-kpi-icon ${pct>=95?'red':pct>=75?'amber':'blue'}"><i class="ti ti-chart-donut"></i></div></div><div class="pg-kpi-value" style="color:${color}">${pct}%</div><div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> ${loc.occupied} of ${loc.slots} slots</div></div>
+        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Active Sessions</div><div class="pg-kpi-icon green"><i class="ti ti-clock"></i></div></div><div class="pg-kpi-value">${loc.sessions}</div><div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> sessions right now</div></div>
+        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Today's Revenue</div><div class="pg-kpi-icon green"><i class="ti ti-cash"></i></div></div><div class="pg-kpi-value" style="font-size:20px;">${loc.revenue}</div><div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> ${loc.revDelta} vs yesterday</div></div>
+        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Avg. Duration</div><div class="pg-kpi-icon amber"><i class="ti ti-hourglass"></i></div></div><div class="pg-kpi-value">${loc.duration}h</div><div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> average per session</div></div>
+      `;
+
+      // Occupancy ring
+      const circ = 339.3;
+      const offset = circ - (pct/100)*circ;
+      const ring = document.getElementById('occRing');
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = color;
+      document.getElementById('occPct').textContent = pct+'%';
+      document.getElementById('occPct').style.color = color;
+      document.getElementById('occUsed').textContent = loc.occupied;
+      document.getElementById('occFree').textContent = loc.slots-loc.occupied;
+
+      // Session table
+      const tbody = document.getElementById('sessionTableBody');
+      tbody.innerHTML = '';
+      if(!loc.sessionData.length){
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9CA3AF;padding:24px 16px;">No active sessions for this location.</td></tr>`;
+      } else {
+        loc.sessionData.forEach(s=>{
+          tbody.innerHTML += `<tr>
+            <td style="font-weight:600;color:#111827;">${s.user}</td>
+            <td><div class="pg-plate">${s.plate}</div><div style="font-size:10.5px;color:#9CA3AF;margin-top:1px;">${s.type}</div></td>
+            <td class="mono">${s.payment}</td>
+            <td class="mono">${s.hours} hrs</td>
+            <td style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#111827;">${s.fare}</td>
+            <td class="mono">${s.start}</td>
+            <td><span class="pg-status ${s.status}"><span class="pg-status-dot"></span>${s.status.charAt(0).toUpperCase()+s.status.slice(1)}</span></td>
+          </tr>`;
+        });
+      }
+      document.getElementById('sessionSub').textContent = loc.sessionData.length+' sessions in progress';
+      document.getElementById('sessionCount').textContent = 'Showing '+loc.sessionData.length+' active sessions';
+
+      document.getElementById('view-list').classList.remove('active');
+      document.getElementById('view-detail').classList.add('active');
+      document.querySelector('.pg-content').scrollTop = 0;
+    },
+    back(){
+      document.getElementById('topbarTitle').textContent = 'Location Profiles';
+      document.getElementById('view-detail').classList.remove('active');
+      document.getElementById('view-list').classList.add('active');
+    }
+  };
+</script>

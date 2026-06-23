@@ -280,20 +280,47 @@
       <div class="pg-settings-panel" id="panel-roles">
         <div class="pg-panel">
           <div class="pg-panel-header">
-            <div><div class="pg-panel-title">Roles &amp; Permissions</div><div class="pg-panel-sub">Reference only — the schema stores a single role string per user, not granular permissions</div></div>
+            <div><div class="pg-panel-title">Admin Permissions</div><div class="pg-panel-sub">Configure which modules each admin can access</div></div>
           </div>
-          <div>
-            <div class="pg-role-card">
-              <span class="pg-role-tag admin">Admin</span>
-              <div class="pg-role-desc">Full back-office access. Can manage accounts, zones, violation rates, and view all financial data.<ul class="pg-perm-list"><li><i class="ti ti-check" aria-hidden="true"></i> Manage Users, Zones &amp; Rates, Violation Types</li><li><i class="ti ti-check" aria-hidden="true"></i> View Financial Wallets &amp; Reports</li><li><i class="ti ti-check" aria-hidden="true"></i> Review and resolve violation disputes</li></ul></div>
+          <table class="pg-table">
+            <thead><tr><th>Admin Name</th><th>Modules Assigned</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr class="pg-cursor-pointer" onclick="permModal.openEdit({id:1,name:'Rico Alvarez',modules:['dashboard','enforcement_map','violations','analytics','reports','users','settings']})">
+                <td><div class="pg-table-name">Rico Alvarez</div><div class="pg-table-sub">System Admin · ID #1</div></td>
+                <td style="font-size:11px;color:#6B7280;">Dashboard, Enforcement Map, Violations, Analytics, Reports, Users, Settings</td>
+                <td><span class="pg-action">Edit →</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pg-panel" style="margin-top:14px;">
+          <div class="pg-panel-header">
+            <div><div class="pg-panel-title">Available Modules</div><div class="pg-panel-sub">Modules that can be assigned to admins</div></div>
+          </div>
+          <div class="pg-panel-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Operations</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-layout-dashboard" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Dashboard</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-map-pin" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Enforcement Map</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-building" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Location Profiles</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-alert-triangle" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Violations</div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Finance &amp; System</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-wallet" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Financial Wallets</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-chart-bar" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Analytics</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-file-invoice" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Reports</div>
+                  <div style="display:flex;align-items:center;gap:8px;"><i class="ti ti-users" style="font-size:14px;color:#6B7280;" aria-hidden="true"></i> Users</div>
+                </div>
+              </div>
             </div>
-            <div class="pg-role-card">
-              <span class="pg-role-tag officer">Officer</span>
-              <div class="pg-role-desc">Field enforcement access. Can issue violations and view live zone status, but has no access to system configuration or financial data.<ul class="pg-perm-list"><li><i class="ti ti-check" aria-hidden="true"></i> Issue violations, view Enforcement Map</li><li><i class="ti ti-x no" aria-hidden="true"></i> Manage Users, Zones &amp; Rates</li><li><i class="ti ti-x no" aria-hidden="true"></i> View Financial Wallets</li></ul></div>
-            </div>
-            <div class="pg-role-card">
-              <span class="pg-role-tag user">User</span>
-              <div class="pg-role-desc">Mobile app account for motorists. Manages their own vehicles, wallet, and parking sessions only — no access to this admin panel.<ul class="pg-perm-list"><li><i class="ti ti-check" aria-hidden="true"></i> Manage own vehicles, wallet, parking sessions</li><li><i class="ti ti-x no" aria-hidden="true"></i> Admin panel access of any kind</li></ul></div>
+            <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid #F3F4F6;font-size:10.5px;color:#6B7280;line-height:1.5;">
+              Settings access is typically reserved for system administrators. Assign other modules based on operational role within your team.
             </div>
           </div>
         </div>
@@ -400,20 +427,34 @@
       </div>
     </div>
 
-    <!-- VIOLATION RATE MODAL -->
-    <div class="pg-modal-overlay" id="rateModalEl">
-      <div class="pg-modal">
-        <div class="pg-modal-header"><div class="pg-modal-title" id="rateModalTitle">Edit Violation Type</div><button class="pg-modal-close" onclick="rateModal.close()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+    <!-- ADMIN PERMISSIONS MODAL -->
+    <div class="pg-modal-overlay" id="permModalEl">
+      <div class="pg-modal" style="max-width:520px;">
+        <div class="pg-modal-header"><div class="pg-modal-title" id="permModalTitle">Edit Admin Permissions</div><button class="pg-modal-close" onclick="permModal.close()"><i class="ti ti-x" aria-hidden="true"></i></button></div>
         <div class="pg-modal-body">
-          <div class="pg-form-group"><label class="pg-form-label">Violation Name</label><input class="pg-form-input" id="rateName" type="text"></div>
-          <div class="pg-form-group"><label class="pg-form-label">Description</label><textarea class="pg-form-textarea" id="rateDesc" style="min-height:70px;"></textarea></div>
-          <div class="pg-form-group"><label class="pg-form-label">Fine Amount (₱)</label><input class="pg-form-input" id="rateAmount" type="number"></div>
-          <div class="pg-toggle-row" style="padding-top:6px;">
-            <div class="pg-toggle-row-label">Violation Type Active</div>
-            <label class="pg-switch"><input type="checkbox" id="rateActive"><span class="pg-switch-track"></span></label>
+          <div style="margin-bottom:16px;padding:12px;background:#F9FAFB;border-radius:7px;">
+            <div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;">Admin</div>
+            <div style="font-size:13px;font-weight:600;color:#111827;margin-top:2px;" id="permAdminName">—</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Operations</div>
+            <div id="permOpsGroup" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Finance &amp; System</div>
+            <div id="permFinanceGroup" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+          <div style="padding-top:12px;border-top:0.5px solid #F3F4F6;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;">
+              <input type="checkbox" id="permSettings" style="cursor:pointer;"><strong>Settings</strong>
+            </label>
+            <div style="font-size:10.5px;color:#9CA3AF;margin-top:6px;margin-left:24px;">System admin only — manage all configuration</div>
           </div>
         </div>
-        <div class="pg-modal-footer"><button class="pg-btn secondary" onclick="rateModal.close()">Cancel</button><button class="pg-btn primary" onclick="alert('Violation type saved.'); rateModal.close();">Save Violation Type</button></div>
+        <div class="pg-modal-footer">
+          <button class="pg-btn secondary" onclick="permModal.close()">Cancel</button>
+          <button class="pg-btn primary" onclick="alert('Permissions saved for ' + document.getElementById('permAdminName').textContent + '.'); permModal.close();">Save Permissions</button>
+        </div>
       </div>
     </div>
 
@@ -481,10 +522,63 @@
     }
   };
 
+  const permModal = {
+    currentAdmin: null,
+    modules: {
+      dashboard: 'Dashboard',
+      enforcement_map: 'Enforcement Map',
+      location_profiles: 'Location Profiles',
+      violations: 'Violations',
+      financial_wallets: 'Financial Wallets',
+      analytics: 'Analytics',
+      reports: 'Reports',
+      users: 'Users',
+      settings: 'Settings'
+    },
+    open() { document.getElementById('permModalEl').classList.add('active'); document.body.style.overflow = 'hidden'; },
+    close() { document.getElementById('permModalEl').classList.remove('active'); document.body.style.overflow = 'auto'; },
+    openEdit(admin) {
+      document.getElementById('permAdminName').textContent = admin.name;
+      this.currentAdmin = admin;
+      
+      // Build Operations group
+      const opsGroup = document.getElementById('permOpsGroup');
+      opsGroup.innerHTML = '';
+      ['dashboard', 'enforcement_map', 'location_profiles', 'violations'].forEach(mod => {
+        const checked = admin.modules.includes(mod);
+        opsGroup.innerHTML += `
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;cursor:pointer;">
+            <input type="checkbox" class="perm-check" data-module="${mod}" ${checked ? 'checked' : ''} style="cursor:pointer;">
+            ${this.modules[mod]}
+          </label>
+        `;
+      });
+
+      // Build Finance & System group
+      const financeGroup = document.getElementById('permFinanceGroup');
+      financeGroup.innerHTML = '';
+      ['financial_wallets', 'analytics', 'reports', 'users'].forEach(mod => {
+        const checked = admin.modules.includes(mod);
+        financeGroup.innerHTML += `
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#374151;cursor:pointer;">
+            <input type="checkbox" class="perm-check" data-module="${mod}" ${checked ? 'checked' : ''} style="cursor:pointer;">
+            ${this.modules[mod]}
+          </label>
+        `;
+      });
+
+      // Settings checkbox
+      const settingsCheck = admin.modules.includes('settings');
+      document.getElementById('permSettings').checked = settingsCheck;
+
+      this.open();
+    }
+  };
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { locModal.close(); rateModal.close(); }
+    if (e.key === 'Escape') { locModal.close(); rateModal.close(); permModal.close(); }
   });
   document.querySelectorAll('.pg-modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) { locModal.close(); rateModal.close(); } });
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) { locModal.close(); rateModal.close(); permModal.close(); } });
   });
 </script>
