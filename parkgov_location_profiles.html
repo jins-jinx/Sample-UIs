@@ -4,6 +4,7 @@
 
   .pg-shell { display: flex; height: 100vh; min-height: 720px; font-family: 'Inter', sans-serif; background: #F3F4F6; color: #111827; font-size: 13px; }
 
+  /* SIDEBAR STYLES */
   .pg-sidebar { width: 220px; min-width: 220px; background: #fff; border-right: 0.5px solid #E5E7EB; display: flex; flex-direction: column; overflow: hidden; }
   .pg-brand { padding: 20px 18px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 10px; }
   .pg-brand-icon { width: 30px; height: 30px; background: #1A56DB; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
@@ -23,6 +24,7 @@
   .pg-avatar-name { font-size: 12px; font-weight: 600; color: #111827; }
   .pg-avatar-role { font-size: 10px; color: #9CA3AF; }
 
+  /* HEADER TOPBAR STYLES */
   .pg-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
   .pg-topbar { background: #fff; border-bottom: 0.5px solid #E5E7EB; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
   .pg-page-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
@@ -33,13 +35,56 @@
   .pg-icon-btn { width: 34px; height: 34px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; color: #6B7280; cursor: pointer; position: relative; font-size: 16px; }
   .pg-notif-dot { width: 7px; height: 7px; background: #F05252; border-radius: 50%; border: 1.5px solid #fff; position: absolute; top: 5px; right: 5px; }
 
+  /* WORKSPACE CONTENT SHELL */
   .pg-content { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
-
-  /* VIEWS */
   .pg-view { display: none; flex-direction: column; gap: 18px; }
   .pg-view.active { display: flex; }
 
-  /* KPI */
+  /* UNIFIED OPERATIONAL RIBBON SPECIFICATIONS */
+  .pg-metric-ribbon { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; display: flex; align-items: center; width: 100%; overflow: hidden; }
+  .pg-ribbon-item { flex: 1; padding: 16px 20px; border-right: 0.5px solid #E5E7EB; display: flex; flex-direction: column; justify-content: center; }
+  .pg-ribbon-item:last-child { border-right: none; }
+  .pg-ribbon-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .pg-ribbon-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #9CA3AF; }
+  .pg-ribbon-body { display: flex; align-items: baseline; gap: 8px; }
+  .pg-ribbon-value { font-size: 24px; font-weight: 700; color: #111827; letter-spacing: -0.03em; line-height: 1; }
+  .pg-ribbon-subtext { font-size: 11px; color: #6B7280; }
+  .pg-ribbon-subtext i { vertical-align: middle; margin-top: -2px; font-size: 12px; }
+  .pg-ribbon-icon-mini { font-size: 15px; color: #9CA3AF; }
+
+  /* CONTAINER WRAPPERS */
+  .pg-panel { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+  .pg-panel-header { padding: 14px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; }
+  .pg-panel-title { font-size: 13px; font-weight: 700; color: #111827; }
+  .pg-panel-sub { font-size: 11px; color: #9CA3AF; margin-top: 1px; }
+
+  /* BUTTON COMPONENTS */
+  .pg-btn { padding: 8px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.12s; display: inline-flex; align-items: center; gap: 6px; }
+  .pg-btn.primary { background: #1A56DB; color: #fff; }
+  .pg-btn.primary:hover { background: #1E429F; }
+  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
+  .pg-btn.secondary:hover { background: #E5E7EB; }
+  .pg-export-btn { font-size: 11px; font-weight: 600; padding: 6px 12px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+  /* OPTION 2: LINEAR STRIP DECK SPECIFICATIONS */
+  .pg-strip-deck { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+  .pg-strip-card { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 8px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.12s ease; }
+  .pg-strip-card:hover { border-color: #93C5FD; background: #F9FAFB; box-shadow: 0 2px 8px rgba(26,86,219,0.04); }
+  .pg-strip-geo { flex: 2; min-width: 200px; }
+  .pg-strip-metrics { flex: 3; display: flex; align-items: center; justify-content: space-around; padding: 0 20px; }
+  .pg-strip-gauge { flex: 2; padding: 0 20px; border-left: 0.5px solid #F3F4F6; border-right: 0.5px solid #F3F4F6; }
+  .pg-strip-fin { flex: 1; text-align: right; padding-left: 15px; }
+  .pg-strip-label { font-size: 10px; font-weight: 600; text-transform: uppercase; color: #9CA3AF; letter-spacing: 0.02em; margin-bottom: 2px; }
+  .pg-strip-val { font-size: 13px; font-weight: 700; color: #111827; }
+
+  /* TELEMETRY METERS */
+  .pg-loc-bar { height: 6px; border-radius: 3px; background: #F3F4F6; overflow: hidden; }
+  .pg-loc-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  .pg-loc-bar-fill.normal { background: #1A56DB; }
+  .pg-loc-bar-fill.warn { background: #F59E0B; }
+  .pg-loc-bar-fill.critical { background: #F05252; }
+
+  /* FALLBACK STAT BLOCKS FOR INFRASTRUCTURE DRILL DOWN */
   .pg-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .pg-kpi { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 16px 18px; position: relative; overflow: hidden; }
   .pg-kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
@@ -52,98 +97,21 @@
   .pg-kpi-value { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
   .pg-kpi-delta { font-size: 11px; display: flex; align-items: center; gap: 3px; }
   .pg-kpi-delta.up { color: #059669; }
-  .pg-kpi-delta.down { color: #F05252; }
-  .pg-kpi-delta.warn { color: #D97706; }
   .pg-kpi-delta.neutral { color: #9CA3AF; }
 
-  /* PANEL */
-  .pg-panel { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
-  .pg-panel-header { padding: 14px 18px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; }
-  .pg-panel-title { font-size: 13px; font-weight: 700; color: #111827; }
-  .pg-panel-sub { font-size: 11px; color: #9CA3AF; margin-top: 1px; }
-
-  /* STATUS */
+  /* NODE SHIFT STATUS INDICATORS */
   .pg-status { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; }
   .pg-status.active { background: #ECFDF5; color: #065F46; }
   .pg-status.inactive { background: #FEF2F2; color: #B91C1C; }
   .pg-status.ongoing { background: #EFF4FF; color: #1A56DB; }
-  .pg-status.completed { background: #F3F4F6; color: #6B7280; }
   .pg-status-dot { width: 5px; height: 5px; border-radius: 50%; }
   .active .pg-status-dot { background: #10B981; }
   .inactive .pg-status-dot { background: #F05252; }
   .ongoing .pg-status-dot { background: #1A56DB; }
-  .completed .pg-status-dot { background: #9CA3AF; }
 
-  /* BUTTONS */
-  .pg-btn { padding: 8px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.12s; }
-  .pg-btn.primary { background: #1A56DB; color: #fff; }
-  .pg-btn.primary:hover { background: #1E429F; }
-  .pg-btn.secondary { background: #F3F4F6; color: #374151; border: 0.5px solid #E5E7EB; }
-  .pg-btn.secondary:hover { background: #E5E7EB; }
-  .pg-export-btn { font-size: 11px; font-weight: 600; padding: 6px 12px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-
-  /* LOCATION CARDS */
-  .pg-loc-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-  .pg-loc-card { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 18px; cursor: pointer; transition: box-shadow 0.15s, border-color 0.15s; }
-  .pg-loc-card:hover { border-color: #93C5FD; box-shadow: 0 4px 16px rgba(26,86,219,0.10); }
-  .pg-loc-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
-  .pg-loc-card-icon { width: 40px; height: 40px; border-radius: 9px; background: #EFF4FF; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #1A56DB; flex-shrink: 0; }
-  .pg-loc-card-icon.inactive { background: #F3F4F6; color: #9CA3AF; }
-  .pg-loc-card-name { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 2px; letter-spacing: -0.01em; }
-  .pg-loc-card-address { font-size: 11px; color: #9CA3AF; }
-  .pg-loc-stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 0.5px solid #F3F4F6; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
-  .pg-loc-stat { padding: 10px 12px; border-right: 0.5px solid #F3F4F6; }
-  .pg-loc-stat:last-child { border-right: none; }
-  .pg-loc-stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #9CA3AF; margin-bottom: 3px; }
-  .pg-loc-stat-value { font-size: 14px; font-weight: 700; color: #111827; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.02em; }
-  .pg-loc-bar-wrap { }
-  .pg-loc-bar-labels { display: flex; justify-content: space-between; font-size: 10px; color: #9CA3AF; font-family: 'JetBrains Mono', monospace; margin-bottom: 5px; }
-  .pg-loc-bar { height: 6px; border-radius: 3px; background: #F3F4F6; overflow: hidden; }
-  .pg-loc-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
-  .pg-loc-bar-fill.normal { background: #1A56DB; }
-  .pg-loc-bar-fill.warn { background: #F59E0B; }
-  .pg-loc-bar-fill.critical { background: #F05252; }
-  .pg-loc-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid #F3F4F6; }
-  .pg-loc-card-revenue { font-size: 11px; color: #6B7280; }
-  .pg-loc-card-revenue b { color: #111827; font-family: 'JetBrains Mono', monospace; }
-  .pg-action { font-size: 11px; font-weight: 600; color: #1A56DB; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-
-  /* BREADCRUMB */
-  .pg-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9CA3AF; }
-  .pg-breadcrumb-link { color: #1A56DB; cursor: pointer; font-weight: 500; }
-  .pg-breadcrumb-link:hover { text-decoration: underline; }
-  .pg-back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #6B7280; cursor: pointer; background: #fff; border: 0.5px solid #E5E7EB; border-radius: 7px; padding: 6px 12px; }
-  .pg-back-btn:hover { background: #F9FAFB; color: #111827; }
-
-  /* DETAIL LAYOUT */
-  .pg-detail-grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
-  .pg-detail-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 11px 18px; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; }
-  .pg-detail-row:last-child { border-bottom: none; }
-  .pg-detail-label { font-weight: 600; color: #6B7280; }
-  .pg-detail-value { color: #111827; font-weight: 500; }
-
-  /* SESSION KPI MINI */
-  .pg-mini-kpi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-  .pg-mini-kpi { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; padding: 14px 16px; }
-  .pg-mini-kpi-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #9CA3AF; margin-bottom: 6px; }
-  .pg-mini-kpi-value { font-size: 20px; font-weight: 700; color: #111827; letter-spacing: -0.04em; line-height: 1; }
-  .pg-mini-kpi-delta { font-size: 10.5px; margin-top: 4px; display: flex; align-items: center; gap: 3px; color: #9CA3AF; }
-  .pg-mini-kpi-delta.up { color: #059669; }
-
-  /* OCCUPANCY RING */
-  .pg-occ-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
-  .pg-occ-ring-svg { transform: rotate(-90deg); }
-  .pg-occ-ring-center { text-align: center; }
-  .pg-occ-ring-pct { font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; letter-spacing: -0.04em; }
-  .pg-occ-ring-sub { font-size: 10px; color: #9CA3AF; margin-top: 1px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .pg-occ-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-  .pg-occ-slot { background: #F9FAFB; border-radius: 7px; padding: 10px 12px; text-align: center; }
-  .pg-occ-slot-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #111827; }
-  .pg-occ-slot-label { font-size: 10px; color: #9CA3AF; margin-top: 2px; }
-
-  /* TABLE */
-  .pg-table-wrap { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
-  .pg-table-toolbar { padding: 12px 16px; border-bottom: 0.5px solid #E5E7EB; display: flex; align-items: center; gap: 10px; }
+  /* LEDGER DATA GRIDS */
+  .pg-table-wrap { background: #fff; border: 0.5px solid #E5E7EB; border-radius: 10px; overflow: hidden; width: 100%;}  
+  .pg-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .pg-table { width: 100%; border-collapse: collapse; }
   .pg-table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9CA3AF; padding: 10px 16px; border-bottom: 0.5px solid #E5E7EB; background: #F9FAFB; text-align: left; }
   .pg-table td { padding: 12px 16px; border-bottom: 0.5px solid #F3F4F6; font-size: 12px; color: #374151; vertical-align: middle; }
@@ -152,12 +120,43 @@
   .pg-table .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; }
   .pg-plate { font-size: 11px; font-weight: 700; color: #111827; letter-spacing: 0.05em; }
   .pg-table-footer { padding: 10px 16px; border-top: 0.5px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #9CA3AF; }
+  .pg-action { font-size: 11px; font-weight: 600; color: #1A56DB; cursor: pointer; display: flex; align-items: center; gap: 4px; }
 
   @keyframes livePulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)} }
   .pg-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; display: inline-block; animation: livePulse 1.8s infinite; }
-</style>
 
+  /* DETAIL VIEW GRID — left narrow, right wide */
+  .pg-detail-grid { display: grid; grid-template-columns: 300px 1fr; gap: 14px; align-items: start; }
+
+  /* DETAIL ROW STYLES */
+  .pg-detail-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; border-bottom: 0.5px solid #F3F4F6; }
+  .pg-detail-row:last-of-type { border-bottom: none; }
+  .pg-detail-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #9CA3AF; }
+  .pg-detail-value { font-size: 12px; font-weight: 600; color: #111827; text-align: right; }
+
+  /* BACK BUTTON & BREADCRUMB */
+  .pg-back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #6B7280; cursor: pointer; padding: 6px 10px; border: 0.5px solid #E5E7EB; border-radius: 7px; background: #fff; transition: all 0.12s; }
+  .pg-back-btn:hover { background: #F3F4F6; color: #111827; }
+  .pg-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9CA3AF; }
+  .pg-breadcrumb-link { color: #1A56DB; cursor: pointer; font-weight: 500; }
+  .pg-breadcrumb-link:hover { text-decoration: underline; }
+
+  /* OCCUPANCY RING PANEL */
+  .pg-occ-ring-wrap { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 20px 18px; }
+  .pg-occ-ring-svg { display: block; transform: rotate(-90deg); }
+  .pg-occ-ring-pct { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; color: #1A56DB; line-height: 1; }
+  .pg-occ-ring-sub { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #9CA3AF; margin-top: 3px; }
+  .pg-occ-slots { display: flex; flex-direction: column; gap: 14px; }
+  .pg-occ-slot { display: flex; flex-direction: column; gap: 2px; }
+  .pg-occ-slot-val { font-size: 20px; font-weight: 700; color: #111827; letter-spacing: -0.03em; line-height: 1; }
+  .pg-occ-slot-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #9CA3AF; }
+
+  /* DETAIL KPI RIBBON — must display flex */
+  #detailKpis { display: flex; }
+</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
 
 <div class="pg-shell">
   <aside class="pg-sidebar">
@@ -200,43 +199,36 @@
 
     <div class="pg-content">
 
-      <!-- LIST VIEW -->
       <div class="pg-view active" id="view-list">
-        <div class="pg-kpi-grid">
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Total Locations</div><div class="pg-kpi-icon blue"><i class="ti ti-building"></i></div></div>
-            <div class="pg-kpi-value">4</div>
-            <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:12px"></i> 3 active · 1 inactive</div>
+        
+        <div class="pg-metric-ribbon">
+          <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Total Locations</span><i class="ti ti-building pg-ribbon-icon-mini"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value">4</span><span class="pg-ribbon-subtext">3 active · 1 inactive</span></div>
           </div>
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Total Capacity</div><div class="pg-kpi-icon blue"><i class="ti ti-car"></i></div></div>
-            <div class="pg-kpi-value">1,130</div>
-            <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:12px"></i> Slots across all zones</div>
+          <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Total Capacity</span><i class="ti ti-car pg-ribbon-icon-mini"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value">1,130</span><span class="pg-ribbon-subtext">Allocated slots</span></div>
           </div>
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Active Sessions</div><div class="pg-kpi-icon green"><i class="ti ti-clock"></i></div></div>
-            <div class="pg-kpi-value">588</div>
-            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> 73.6% overall occupancy</div>
+          <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Active Sessions</span><i class="ti ti-clock pg-ribbon-icon-mini" style="color:#059669;"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value" style="color:#1A56DB;">588</span><span class="pg-ribbon-subtext" style="color:#059669;font-weight:500;"><i class="ti ti-trending-up"></i> 73.6% full</span></div>
           </div>
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Today's Revenue</div><div class="pg-kpi-icon green"><i class="ti ti-cash"></i></div></div>
-            <div class="pg-kpi-value">₱41.2K</div>
-            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> +18% vs yesterday</div>
+          <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Today's Revenue</span><i class="ti ti-cash pg-ribbon-icon-mini" style="color:#059669;"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value">₱41.2K</span><span class="pg-ribbon-subtext" style="color:#059669;font-weight:500;"><i class="ti ti-trending-up"></i> +18%</span></div>
           </div>
         </div>
 
         <div class="pg-panel">
           <div class="pg-panel-header">
-            <div><div class="pg-panel-title">All Locations</div><div class="pg-panel-sub">Click a location to view its live occupancy and session data</div></div>
-            <button class="pg-export-btn"><i class="ti ti-plus" style="font-size:13px"></i> Add Location</button>
+            <div><div class="pg-panel-title">All Operational Hubs</div><div class="pg-panel-sub">Select an administrative terminal node row to evaluate core tracking arrays</div></div>
+            <button class="pg-btn primary"><i class="ti ti-plus" style="font-size:13px"></i> Add Location</button>
           </div>
-          <div style="padding:18px;">
-            <div class="pg-loc-grid" id="locGrid"></div>
-          </div>
+          <div class="pg-strip-deck" id="locDeck"></div>
         </div>
       </div>
 
-      <!-- DETAIL VIEW -->
       <div class="pg-view" id="view-detail">
         <div style="display:flex;align-items:center;gap:12px;">
           <div class="pg-back-btn" onclick="locNav.back()"><i class="ti ti-arrow-left" style="font-size:13px"></i> All Locations</div>
@@ -247,7 +239,43 @@
           </div>
         </div>
 
-        <div class="pg-kpi-grid" id="detailKpis"></div>
+        <div class="pg-metric-ribbon" id="detailKpis"></div>
+
+        <!-- CHARTS ROW -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+          <div class="pg-panel">
+            <div class="pg-panel-header">
+              <div><div class="pg-panel-title">Hourly Occupancy Trend</div><div class="pg-panel-sub">Today &middot; % of total slots filled per hour</div></div>
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#1A56DB;font-weight:700;background:#EFF4FF;padding:3px 8px;border-radius:4px;">TODAY</span>
+            </div>
+            <div style="padding:16px 18px 12px;">
+              <svg id="occChart" width="100%" height="160" viewBox="0 0 480 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="occGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A56DB" stop-opacity="0.18"/><stop offset="100%" stop-color="#1A56DB" stop-opacity="0"/></linearGradient></defs>
+                <g id="occGridLines"></g>
+                <path id="occArea" fill="url(#occGrad)"/>
+                <path id="occLine" fill="none" stroke="#1A56DB" stroke-width="2" stroke-linejoin="round"/>
+                <g id="occDots"></g>
+                <g id="occXLabels"></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="pg-panel">
+            <div class="pg-panel-header">
+              <div><div class="pg-panel-title">Revenue by Hour</div><div class="pg-panel-sub">Today &middot; &#8369; earned per hour</div></div>
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#059669;font-weight:700;background:#ECFDF5;padding:3px 8px;border-radius:4px;">TODAY</span>
+            </div>
+            <div style="padding:16px 18px 12px;">
+              <svg id="revChart" width="100%" height="160" viewBox="0 0 480 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="revGridLines"></g>
+                <g id="revBars"></g>
+                <g id="revXLabels"></g>
+              </svg>
+            </div>
+          </div>
+
+        </div>
 
         <div class="pg-detail-grid">
           <div style="display:flex;flex-direction:column;gap:14px;">
@@ -297,6 +325,7 @@
                 <div><div class="pg-panel-title">Active Parking Sessions</div><div class="pg-panel-sub" id="sessionSub">—</div></div>
                 <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
               </div>
+              <div class="pg-table-scroll">
               <table class="pg-table">
                 <thead><tr><th>User</th><th>Vehicle</th><th>Payment</th><th>Hours Sel.</th><th>Total Fare</th><th>Start Time</th><th>Status</th></tr></thead>
                 <tbody id="sessionTableBody"></tbody>
@@ -306,7 +335,6 @@
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </div>
@@ -338,40 +366,40 @@
   function occColor(p){ return p>=95?'#F05252':p>=75?'#F59E0B':'#1A56DB'; }
   function occClass(p){ return p>=95?'critical':p>=75?'warn':'normal'; }
 
-  // Render location cards
-  const grid = document.getElementById('locGrid');
+  const deck = document.getElementById('locDeck');
   locations.forEach(loc => {
     const pct = loc.slots>0?Math.round((loc.occupied/loc.slots)*100):0;
     const cls = occClass(pct);
     const el = document.createElement('div');
-    el.className = 'pg-loc-card';
+    el.className = 'pg-strip-card';
     el.onclick = ()=>locNav.drill(loc);
     el.innerHTML = `
-      <div class="pg-loc-card-top">
-        <div style="display:flex;align-items:flex-start;gap:12px;">
-          <div class="pg-loc-card-icon ${loc.active?'':'inactive'}"><i class="ti ti-building"></i></div>
-          <div>
-            <div class="pg-loc-card-name">${loc.name}</div>
-            <div class="pg-loc-card-address">${loc.address}</div>
-          </div>
+      <div class="pg-strip-geo">
+        <div style="font-size: 14px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 8px;">
+          ${loc.name}
+          <span class="pg-status ${loc.active?'active':'inactive'}"><span class="pg-status-dot"></span>${loc.active?'Active':'Inactive'}</span>
         </div>
-        <span class="pg-status ${loc.active?'active':'inactive'}"><span class="pg-status-dot"></span>${loc.active?'Active':'Inactive'}</span>
+        <div style="font-size: 11px; color: #9CA3AF; margin-top: 2px;">${loc.address}</div>
       </div>
-      <div class="pg-loc-stats-row">
-        <div class="pg-loc-stat"><div class="pg-loc-stat-label">Rate/hr</div><div class="pg-loc-stat-value">₱${loc.rate}</div></div>
-        <div class="pg-loc-stat"><div class="pg-loc-stat-label">Max hrs</div><div class="pg-loc-stat-value">${loc.maxHours}h</div></div>
-        <div class="pg-loc-stat"><div class="pg-loc-stat-label">Capacity</div><div class="pg-loc-stat-value">${loc.slots}</div></div>
+
+      <div class="pg-strip-metrics">
+        <div><div class="pg-strip-label">Base Tariff</div><div class="pg-strip-val mono">₱${loc.rate}/hr</div></div>
+        <div><div class="pg-strip-label">Session Limit</div><div class="pg-strip-val">${loc.maxHours}h max</div></div>
       </div>
-      <div class="pg-loc-bar-wrap">
-        <div class="pg-loc-bar-labels"><span>${loc.occupied} occupied</span><span>${pct}% full</span></div>
-        <div class="pg-loc-bar"><div class="pg-loc-bar-fill ${cls}" style="width:${pct}%"></div></div>
+
+      <div class="pg-strip-gauge">
+        <div style="display:flex; justify-content:space-between; font-size:10px; font-family:'JetBrains Mono'; margin-bottom: 4px; color: #6B7280;">
+          <span>${loc.occupied} / ${loc.slots} Slots Used</span><strong>${pct}%</strong>
+        </div>
+        <div class="pg-loc-bar"><div class="pg-loc-bar-fill ${cls}" style="width: ${pct}%;"></div></div>
       </div>
-      <div class="pg-loc-card-footer">
-        <div class="pg-loc-card-revenue">Today's revenue: <b>${loc.revenue}</b></div>
-        <div class="pg-action">View profile <i class="ti ti-arrow-right" style="font-size:12px"></i></div>
+
+      <div class="pg-strip-geo pg-strip-fin">
+        <div class="pg-strip-label">Gross Revenue</div>
+        <div style="font-family: 'JetBrains Mono'; font-size: 14px; font-weight: 700; color: #111827;">${loc.revenue}</div>
       </div>
     `;
-    grid.appendChild(el);
+    deck.appendChild(el);
   });
 
   const locNav = {
@@ -390,15 +418,25 @@
       document.getElementById('detailUpdated').textContent = loc.updated;
       document.getElementById('detailToggleBtn').textContent = loc.active?'Deactivate':'Reactivate';
 
-      // KPI strip for detail
-      document.getElementById('detailKpis').innerHTML = `
-        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Occupancy</div><div class="pg-kpi-icon ${pct>=95?'red':pct>=75?'amber':'blue'}"><i class="ti ti-chart-donut"></i></div></div><div class="pg-kpi-value" style="color:${color}">${pct}%</div><div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> ${loc.occupied} of ${loc.slots} slots</div></div>
-        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Active Sessions</div><div class="pg-kpi-icon green"><i class="ti ti-clock"></i></div></div><div class="pg-kpi-value">${loc.sessions}</div><div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> sessions right now</div></div>
-        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Today's Revenue</div><div class="pg-kpi-icon green"><i class="ti ti-cash"></i></div></div><div class="pg-kpi-value" style="font-size:20px;">${loc.revenue}</div><div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> ${loc.revDelta} vs yesterday</div></div>
-        <div class="pg-kpi"><div class="pg-kpi-top"><div class="pg-kpi-label">Avg. Duration</div><div class="pg-kpi-icon amber"><i class="ti ti-hourglass"></i></div></div><div class="pg-kpi-value">${loc.duration}h</div><div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> average per session</div></div>
-      `;
+        document.getElementById('detailKpis').innerHTML = `
+            <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Live Occupancy</span><i class="ti ti-chart-donut pg-ribbon-icon-mini"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value" style="color:${color}">${pct}%</span><span class="pg-ribbon-subtext">${loc.occupied} / ${loc.slots} slots</span></div>
+            </div>
+            <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Active Sessions</span><i class="ti ti-clock pg-ribbon-icon-mini"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value">${loc.sessions}</span><span class="pg-ribbon-subtext">Drivers parsed</span></div>
+            </div>
+            <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Today's Revenue</span><i class="ti ti-cash pg-ribbon-icon-mini" style="color:#059669;"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value">${loc.revenue}</span><span class="pg-ribbon-subtext" style="color:#059669; font-weight:600;"><i class="ti ti-trending-up"></i> ${loc.revDelta}</span></div>
+            </div>
+            <div class="pg-ribbon-item">
+            <div class="pg-ribbon-meta"><span class="pg-ribbon-label">Avg. Duration</span><i class="ti ti-hourglass pg-ribbon-icon-mini"></i></div>
+            <div class="pg-ribbon-body"><span class="pg-ribbon-value">${loc.duration}h</span><span class="pg-ribbon-subtext">Per vehicle metrics</span></div>
+            </div>
+        `;
 
-      // Occupancy ring
       const circ = 339.3;
       const offset = circ - (pct/100)*circ;
       const ring = document.getElementById('occRing');
@@ -409,7 +447,6 @@
       document.getElementById('occUsed').textContent = loc.occupied;
       document.getElementById('occFree').textContent = loc.slots-loc.occupied;
 
-      // Session table
       const tbody = document.getElementById('sessionTableBody');
       tbody.innerHTML = '';
       if(!loc.sessionData.length){
@@ -433,6 +470,9 @@
       document.getElementById('view-list').classList.remove('active');
       document.getElementById('view-detail').classList.add('active');
       document.querySelector('.pg-content').scrollTop = 0;
+
+      // Draw charts after view is visible
+      setTimeout(()=>{ drawCharts(loc, pct); }, 30);
     },
     back(){
       document.getElementById('topbarTitle').textContent = 'Location Profiles';
@@ -440,4 +480,118 @@
       document.getElementById('view-list').classList.add('active');
     }
   };
+
+  // ── CHART RENDERING ─────────────────────────────────────────────────────────
+  function genOccData(loc){
+    // Simulate realistic hourly occupancy % curve per location
+    const seed = loc.id;
+    const peakPct = Math.round((loc.occupied/loc.slots)*100);
+    const hours = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
+    return hours.map(h => {
+      // Low at night, ramp up morning, peak midday, taper evening
+      let base;
+      if(h < 5)       base = 5  + (seed*3 % 8);
+      else if(h < 8)  base = 15 + h*4 + (seed*5 % 10);
+      else if(h < 12) base = 40 + (h-8)*8 + (seed*7 % 12);
+      else if(h < 15) base = peakPct - 5 + (seed*2 % 8);
+      else if(h < 18) base = peakPct - (h-14)*4 + (seed*3 % 6);
+      else if(h < 21) base = peakPct - 30 - (h-18)*5 + (seed*4 % 8);
+      else             base = 10 + (seed*2 % 10);
+      return Math.min(100, Math.max(0, Math.round(base)));
+    });
+  }
+
+  function genRevData(loc){
+    const occData = genOccData(loc);
+    return occData.map(occ => {
+      const active = Math.round((occ/100)*loc.slots);
+      return Math.round(active * loc.rate * 0.6); // 60% avg hourly yield factor
+    });
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs){
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    return el;
+  }
+
+  function drawCharts(loc, pct){
+    const occData = genOccData(loc);
+    const revData = genRevData(loc);
+    const lineColor = occColor(pct);
+
+    // Update area gradient color to match occupancy status
+    const grad = document.querySelector('#occGrad stop:first-child');
+    if(grad) grad.setAttribute('stop-color', lineColor);
+    document.getElementById('occLine').setAttribute('stroke', lineColor);
+
+    // Shared dims
+    const W=480, H=160, PL=36, PR=12, PT=10, PB=28;
+    const innerW = W-PL-PR, innerH = H-PT-PB;
+    const hours24 = Array.from({length:24},(_,i)=>i);
+    const labelHours = [0,3,6,9,12,15,18,21];
+
+    // ── OCC AREA CHART ────────────────────────────────────────────
+    const occMax = 100;
+    const xStep = innerW / (hours24.length-1);
+
+    // Grid lines
+    const og = document.getElementById('occGridLines');
+    og.innerHTML='';
+    [0,25,50,75,100].forEach(v=>{
+      const y = PT + innerH - (v/occMax)*innerH;
+      og.appendChild(svgEl('line',{x1:PL,y1:y,x2:W-PR,y2:y,stroke:'#F3F4F6','stroke-width':'1'}));
+      og.appendChild(svgEl('text',{x:PL-4,y:y+4,'font-size':'8','fill':'#9CA3AF','text-anchor':'end','font-family':'JetBrains Mono, monospace'})).textContent=v+'%';
+    });
+
+    // Area + line path
+    const pts = hours24.map((h,i)=>({
+      x: PL + i*xStep,
+      y: PT + innerH - (occData[h]/occMax)*innerH
+    }));
+    let linePath = pts.map((p,i)=>(i===0?`M${p.x},${p.y}`:`L${p.x},${p.y}`)).join(' ');
+    let areaPath = linePath + ` L${pts[pts.length-1].x},${PT+innerH} L${pts[0].x},${PT+innerH} Z`;
+    document.getElementById('occLine').setAttribute('d', linePath);
+    document.getElementById('occArea').setAttribute('d', areaPath);
+
+    // Dots at label hours
+    const od = document.getElementById('occDots'); od.innerHTML='';
+    const ox = document.getElementById('occXLabels'); ox.innerHTML='';
+    labelHours.forEach(h=>{
+      const p = pts[h];
+      od.appendChild(svgEl('circle',{cx:p.x,cy:p.y,r:'3',fill:lineColor,'stroke':'#fff','stroke-width':'1.5'}));
+      const lbl = h===0?'12A':h<12?h+'A':h===12?'12P':(h-12)+'P';
+      const t = svgEl('text',{x:p.x,y:H-4,'font-size':'9','fill':'#9CA3AF','text-anchor':'middle','font-family':'JetBrains Mono, monospace'});
+      t.textContent=lbl; ox.appendChild(t);
+    });
+
+    // ── REVENUE BAR CHART ────────────────────────────────────────
+    const revMax = Math.max(...revData, 1);
+    const barW = Math.floor(innerW/hours24.length) - 2;
+
+    const rg = document.getElementById('revGridLines'); rg.innerHTML='';
+    [0,0.25,0.5,0.75,1].forEach(f=>{
+      const y = PT + innerH - f*innerH;
+      const v = Math.round(revMax*f);
+      rg.appendChild(svgEl('line',{x1:PL,y1:y,x2:W-PR,y2:y,stroke:'#F3F4F6','stroke-width':'1'}));
+      const label = v>=1000?(v/1000).toFixed(1)+'k':v+'';
+      rg.appendChild(svgEl('text',{x:PL-4,y:y+4,'font-size':'8','fill':'#9CA3AF','text-anchor':'end','font-family':'JetBrains Mono, monospace'})).textContent='₱'+label;
+    });
+
+    const rb = document.getElementById('revBars'); rb.innerHTML='';
+    const rx = document.getElementById('revXLabels'); rx.innerHTML='';
+    hours24.forEach((h,i)=>{
+      const barH = Math.max(2, Math.round((revData[h]/revMax)*innerH));
+      const x = PL + i*(innerW/hours24.length);
+      const y = PT + innerH - barH;
+      const rect = svgEl('rect',{x:x+1,y:y,width:barW,height:barH,fill:'#1A56DB',rx:'2','opacity': revData[h]>0?'1':'0.15'});
+      rb.appendChild(rect);
+      if(labelHours.includes(h)){
+        const lbl = h===0?'12A':h<12?h+'A':h===12?'12P':(h-12)+'P';
+        const t = svgEl('text',{x:x+barW/2+1,y:H-4,'font-size':'9','fill':'#9CA3AF','text-anchor':'middle','font-family':'JetBrains Mono, monospace'});
+        t.textContent=lbl; rx.appendChild(t);
+      }
+    });
+  }
 </script>
