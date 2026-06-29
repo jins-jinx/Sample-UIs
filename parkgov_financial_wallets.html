@@ -1,0 +1,406 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .pg-shell { display:flex; height:100vh; min-height:720px; font-family:'Inter',sans-serif; background:#F3F4F6; color:#111827; font-size:13px; }
+
+  /* SIDEBAR */
+  .pg-sidebar { width:220px; min-width:220px; background:#fff; border-right:0.5px solid #E5E7EB; display:flex; flex-direction:column; overflow:hidden; }
+  .pg-brand { padding:20px 18px 18px; border-bottom:0.5px solid #E5E7EB; display:flex; align-items:center; gap:10px; }
+  .pg-brand-icon { width:30px; height:30px; background:#1A56DB; border-radius:7px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; }
+  .pg-brand-name { font-size:13px; font-weight:700; letter-spacing:-0.02em; color:#111827; line-height:1.2; }
+  .pg-brand-sub { font-size:10px; color:#9CA3AF; font-weight:400; letter-spacing:0.06em; text-transform:uppercase; }
+  .pg-nav { flex:1; padding:12px 10px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; }
+  .pg-nav-label { font-size:10px; font-weight:600; color:#9CA3AF; letter-spacing:0.09em; text-transform:uppercase; padding:10px 8px 4px; }
+  .pg-nav-item { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:7px; color:#6B7280; cursor:pointer; transition:all 0.12s; }
+  .pg-nav-item:hover { background:#F9FAFB; color:#111827; }
+  .pg-nav-item.active { background:#EFF4FF; color:#1A56DB; font-weight:600; }
+  .pg-nav-left { display:flex; align-items:center; gap:9px; font-size:13px; }
+  .pg-nav-left i { font-size:16px; }
+  .pg-badge { font-size:10px; font-weight:700; padding:2px 6px; border-radius:20px; background:#FEE2E2; color:#B91C1C; }
+  .pg-badge.blue { background:#DBEAFE; color:#1D4ED8; }
+  .pg-sidebar-footer { padding:12px 14px; border-top:0.5px solid #E5E7EB; display:flex; align-items:center; gap:9px; }
+  .pg-avatar { width:30px; height:30px; border-radius:50%; background:#1A56DB; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:700; flex-shrink:0; }
+  .pg-avatar-name { font-size:12px; font-weight:600; color:#111827; }
+  .pg-avatar-role { font-size:10px; color:#9CA3AF; }
+
+  /* MAIN */
+  .pg-main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+  .pg-topbar { background:#fff; border-bottom:0.5px solid #E5E7EB; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+  .pg-page-title { font-size:15px; font-weight:700; color:#111827; letter-spacing:-0.02em; }
+  .pg-page-sub { font-size:12px; color:#9CA3AF; margin-top:1px; }
+  .pg-topbar-right { display:flex; align-items:center; gap:12px; }
+  .pg-search { display:flex; align-items:center; gap:8px; background:#F9FAFB; border:0.5px solid #E5E7EB; border-radius:7px; padding:6px 12px; font-size:12px; color:#9CA3AF; }
+  .pg-search i { font-size:15px; }
+  .pg-icon-btn { width:34px; height:34px; border:0.5px solid #E5E7EB; border-radius:7px; background:#fff; display:flex; align-items:center; justify-content:center; color:#6B7280; cursor:pointer; position:relative; font-size:16px; }
+  .pg-notif-dot { width:7px; height:7px; background:#F05252; border-radius:50%; border:1.5px solid #fff; position:absolute; top:5px; right:5px; }
+  .pg-content { flex:1; overflow-y:auto; padding:20px 24px; display:flex; flex-direction:column; gap:18px; }
+
+  /* VIEWS */
+  .pg-view { display:none; flex-direction:column; gap:18px; }
+  .pg-view.active { display:flex; }
+
+  /* KPI */
+  .pg-kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .pg-kpi { background:#fff; border:0.5px solid #E5E7EB; border-radius:10px; padding:16px 18px; position:relative; overflow:hidden; }
+  .pg-kpi-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+  .pg-kpi-label { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9CA3AF; }
+  .pg-kpi-icon { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .pg-kpi-icon.blue { background:#EFF4FF; color:#1A56DB; }
+  .pg-kpi-icon.green { background:#ECFDF5; color:#059669; }
+  .pg-kpi-icon.amber { background:#FFFBEB; color:#D97706; }
+  .pg-kpi-icon.red { background:#FEF2F2; color:#F05252; }
+  .pg-kpi-value { font-size:26px; font-weight:700; color:#111827; letter-spacing:-0.04em; line-height:1; margin-bottom:6px; }
+  .pg-kpi-delta { font-size:11px; display:flex; align-items:center; gap:3px; }
+  .pg-kpi-delta.up { color:#059669; }
+  .pg-kpi-delta.down { color:#F05252; }
+  .pg-kpi-delta.warn { color:#D97706; }
+  .pg-kpi-delta.neutral { color:#9CA3AF; }
+
+  /* PANEL */
+  .pg-panel { background:#fff; border:0.5px solid #E5E7EB; border-radius:10px; overflow:hidden; }
+  .pg-panel-header { padding:14px 18px; border-bottom:0.5px solid #E5E7EB; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .pg-panel-title { font-size:13px; font-weight:700; color:#111827; }
+  .pg-panel-sub { font-size:11px; color:#9CA3AF; margin-top:1px; }
+
+  /* TABLE */
+  .pg-table { width:100%; border-collapse:collapse; }
+  .pg-table th { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#9CA3AF; padding:10px 16px; border-bottom:0.5px solid #E5E7EB; background:#F9FAFB; text-align:left; }
+  .pg-table td { padding:12px 16px; border-bottom:0.5px solid #F3F4F6; font-size:12px; color:#374151; vertical-align:middle; }
+  .pg-table tr:last-child td { border-bottom:none; }
+  .pg-table tr:hover td { background:#F9FAFB; }
+  .pg-table .mono { font-family:'JetBrains Mono',monospace; font-size:11px; color:#6B7280; }
+  .pg-table-footer { padding:10px 16px; border-top:0.5px solid #E5E7EB; display:flex; align-items:center; justify-content:space-between; font-size:11px; color:#9CA3AF; }
+  .pg-pagination { display:flex; gap:4px; }
+  .pg-page-btn { width:26px; height:26px; border-radius:5px; border:0.5px solid #E5E7EB; background:#fff; font-size:11px; font-weight:500; color:#374151; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .pg-page-btn.active { background:#1A56DB; color:#fff; border-color:#1A56DB; }
+
+  .pg-action { font-size:11px; font-weight:600; color:#1A56DB; cursor:pointer; }
+  .pg-action:hover { color:#1E429F; }
+  .pg-export-btn { font-size:11px; font-weight:600; padding:6px 12px; border:0.5px solid #E5E7EB; border-radius:7px; background:#fff; color:#374151; cursor:pointer; display:flex; align-items:center; gap:5px; }
+
+  /* STATUS */
+  .pg-status { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; padding:4px 9px; border-radius:4px; }
+  .pg-status.active { background:#ECFDF5; color:#065F46; }
+  .pg-status.zero { background:#FEF2F2; color:#B91C1C; }
+  .pg-status.success { background:#ECFDF5; color:#065F46; }
+  .pg-status.pending { background:#FFFBEB; color:#B45309; }
+  .pg-status.failed { background:#FEF2F2; color:#B91C1C; }
+  .pg-status-dot { width:5px; height:5px; border-radius:50%; }
+  .active .pg-status-dot { background:#10B981; }
+  .zero .pg-status-dot { background:#F05252; }
+  .success .pg-status-dot { background:#10B981; }
+  .pending .pg-status-dot { background:#F59E0B; }
+  .failed .pg-status-dot { background:#F05252; }
+
+  /* ANOMALY FLAG */
+  .pg-flag { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 7px; border-radius:4px; background:#FEF2F2; color:#B91C1C; }
+
+  /* BREADCRUMB */
+  .pg-breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:#9CA3AF; }
+  .pg-breadcrumb-link { color:#1A56DB; cursor:pointer; font-weight:500; }
+  .pg-breadcrumb-link:hover { text-decoration:underline; }
+  .pg-back-btn { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#6B7280; cursor:pointer; background:#fff; border:0.5px solid #E5E7EB; border-radius:7px; padding:6px 12px; }
+  .pg-back-btn:hover { background:#F9FAFB; color:#111827; }
+
+  /* WALLET PROFILE */
+  .pg-wallet-profile { background:linear-gradient(135deg,#1A56DB 0%,#1E429F 100%); border-radius:10px; padding:22px 24px; color:#fff; position:relative; overflow:hidden; }
+  .pg-wallet-profile::before { content:''; position:absolute; top:-30px; right:-30px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,0.06); pointer-events:none; }
+  .pg-wallet-profile::after { content:''; position:absolute; bottom:-40px; right:60px; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.04); pointer-events:none; }
+  .pg-wallet-profile-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; opacity:0.65; margin-bottom:8px; }
+  .pg-wallet-profile-balance { font-size:38px; font-weight:800; font-family:'JetBrains Mono',monospace; letter-spacing:-0.04em; line-height:1; margin-bottom:16px; }
+  .pg-wallet-profile-meta { display:flex; gap:24px; flex-wrap:wrap; }
+  .pg-wallet-profile-item { }
+  .pg-wallet-profile-item-label { font-size:10px; font-weight:600; opacity:0.6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
+  .pg-wallet-profile-item-value { font-size:13px; font-weight:600; }
+
+  /* LEDGER TRANSACTION ROWS */
+  .pg-tx-type { display:inline-flex; align-items:center; gap:7px; }
+  .pg-tx-icon { width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .pg-tx-icon.credit { background:#ECFDF5; color:#059669; }
+  .pg-tx-icon.debit  { background:#FEF2F2; color:#F05252; }
+  .pg-tx-amount-credit { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#059669; }
+  .pg-tx-amount-debit  { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#F05252; }
+
+  /* DETAIL GRID */
+  .pg-detail-grid { display:grid; grid-template-columns:280px 1fr; gap:16px; align-items:start; }
+  .pg-detail-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:11px 18px; border-bottom:0.5px solid #F3F4F6; font-size:12px; }
+  .pg-detail-row:last-child { border-bottom:none; }
+  .pg-detail-label { font-weight:600; color:#6B7280; }
+  .pg-detail-value { color:#111827; font-weight:500; }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<div class="pg-shell">
+  <aside class="pg-sidebar">
+    <div class="pg-brand">
+      <div class="pg-brand-icon"><i class="ti ti-parking"></i></div>
+      <div><div class="pg-brand-name">ParkGov</div><div class="pg-brand-sub">Control Terminal</div></div>
+    </div>
+    <nav class="pg-nav">
+      <div class="pg-nav-label">Operations</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-layout-dashboard"></i> Dashboard</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-map-pin"></i> Enforcement Map</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-building"></i> Location Profiles</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-alert-triangle"></i> Violations</div><span class="pg-badge">89</span></div>
+      <div class="pg-nav-label">Finance</div>
+      <div class="pg-nav-item active"><div class="pg-nav-left"><i class="ti ti-wallet"></i> Financial Wallets</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-chart-bar"></i> Analytics</div><span class="pg-badge blue">New</span></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-file-invoice"></i> Reports</div></div>
+      <div class="pg-nav-label">System</div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-users"></i> Users</div></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-settings"></i> Settings</div></div>
+    </nav>
+    <div class="pg-sidebar-footer">
+      <div class="pg-avatar">RA</div>
+      <div><div class="pg-avatar-name">Rico A.</div><div class="pg-avatar-role">System Admin</div></div>
+    </div>
+  </aside>
+
+  <div class="pg-main">
+    <header class="pg-topbar">
+      <div>
+        <div class="pg-page-title" id="topbarTitle">Financial Wallets</div>
+        <div class="pg-page-sub">18 JUN 2026 // 09:13 · NODE: METRO_MANILA · STATUS: ACTIVE</div>
+      </div>
+      <div class="pg-topbar-right">
+        <div class="pg-search"><i class="ti ti-search"></i> Search wallet, user…</div>
+        <div class="pg-icon-btn"><i class="ti ti-bell"></i><div class="pg-notif-dot"></div></div>
+        <div class="pg-icon-btn"><i class="ti ti-help"></i></div>
+      </div>
+    </header>
+
+    <div class="pg-content">
+
+      <!-- LIST VIEW -->
+      <div class="pg-view active" id="view-list">
+        <div class="pg-kpi-grid">
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Total Float</div><div class="pg-kpi-icon green"><i class="ti ti-cash"></i></div></div>
+            <div class="pg-kpi-value">₱4,590</div>
+            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> Across all active wallets</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Active Wallets</div><div class="pg-kpi-icon blue"><i class="ti ti-wallet"></i></div></div>
+            <div class="pg-kpi-value">3</div>
+            <div class="pg-kpi-delta warn"><i class="ti ti-alert-circle" style="font-size:11px"></i> 1 zero-balance flagged</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Today's Topups</div><div class="pg-kpi-icon green"><i class="ti ti-arrow-bar-to-up"></i></div></div>
+            <div class="pg-kpi-value">₱1,500</div>
+            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> 2 topups processed</div>
+          </div>
+          <div class="pg-kpi">
+            <div class="pg-kpi-top"><div class="pg-kpi-label">Today's Transactions</div><div class="pg-kpi-icon blue"><i class="ti ti-arrows-exchange"></i></div></div>
+            <div class="pg-kpi-value">7</div>
+            <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> Across all wallets</div>
+          </div>
+        </div>
+
+        <div class="pg-panel">
+          <div class="pg-panel-header">
+            <div><div class="pg-panel-title">All Wallets</div><div class="pg-panel-sub">Sorted by balance · click to view full ledger</div></div>
+            <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
+          </div>
+          <table class="pg-table">
+            <thead>
+              <tr><th>User</th><th>Balance</th><th>Last Topup</th><th>Last Transaction</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="walletTableBody"></tbody>
+          </table>
+          <div class="pg-table-footer">
+            <span id="walletCount">—</span>
+            <div class="pg-pagination">
+              <div class="pg-page-btn"><i class="ti ti-chevron-left" style="font-size:11px"></i></div>
+              <div class="pg-page-btn active">1</div>
+              <div class="pg-page-btn"><i class="ti ti-chevron-right" style="font-size:11px"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEDGER VIEW -->
+      <div class="pg-view" id="view-ledger">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="pg-back-btn" onclick="walletNav.back()"><i class="ti ti-arrow-left" style="font-size:13px"></i> All Wallets</div>
+          <div class="pg-breadcrumb">
+            <span class="pg-breadcrumb-link" onclick="walletNav.back()">Financial Wallets</span>
+            <i class="ti ti-chevron-right" style="font-size:12px"></i>
+            <span style="color:#374151;font-weight:600;" id="ledgerBreadcrumb">—</span>
+          </div>
+        </div>
+
+        <div class="pg-wallet-profile" id="walletProfileCard"></div>
+
+        <div class="pg-detail-grid">
+          <div class="pg-panel">
+            <div class="pg-panel-header"><div><div class="pg-panel-title">Wallet Info</div><div class="pg-panel-sub">Linked account details</div></div></div>
+            <div id="walletInfoRows"></div>
+          </div>
+          <div>
+            <div class="pg-panel">
+              <div class="pg-panel-header">
+                <div><div class="pg-panel-title">Transaction Ledger</div><div class="pg-panel-sub" id="ledgerSub">—</div></div>
+                <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
+              </div>
+              <table class="pg-table">
+                <thead><tr><th>Tx No.</th><th>Type</th><th>Reference</th><th>Method</th><th>Amount</th><th>Status</th><th>Date & Time</th></tr></thead>
+                <tbody id="ledgerTableBody"></tbody>
+              </table>
+              <div class="pg-table-footer"><span id="ledgerCount">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Maps to: wallets (id, user_id, balance), wallet_topups, transactions
+  const wallets = [
+    {
+      id: 1, user: 'Juan Dela Peña', email: 'juan.delapena@gmail.com', phone: '+63 917 890 1234',
+      balance: 2350, lastTopup: 'Jun 18, 2026', lastTx: 'Jun 18, 2026 · 08:15 AM',
+      transactions: [
+        { no:'TXN-20260618-001', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:1000, status:'success', date:'Jun 18, 2026 · 07:00 AM' },
+        { no:'TXN-20260618-002', type:'Parking Payment', dir:'debit', ref:'Session #PS-4412 · Mabuhay St', refType:'parking_session', method:'Wallet', amount:80, status:'success', date:'Jun 18, 2026 · 08:15 AM' },
+        { no:'TXN-20260617-008', type:'Parking Payment', dir:'debit', ref:'Session #PS-4388 · Rizal Ave', refType:'parking_session', method:'Wallet', amount:125, status:'success', date:'Jun 17, 2026 · 04:00 PM' },
+        { no:'TXN-20260617-003', type:'Topup', dir:'credit', ref:'Topup via Maya', refType:'wallet_topup', method:'Maya', amount:500, status:'success', date:'Jun 17, 2026 · 09:00 AM' },
+        { no:'TXN-20260615-011', type:'Fine Payment', dir:'debit', ref:'Violation #v_98217 · Loading Zone', refType:'traffic_violation', method:'Wallet', amount:3000, status:'success', date:'Jun 15, 2026 · 02:30 PM' },
+        { no:'TXN-20260614-007', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:5000, status:'success', date:'Jun 14, 2026 · 10:00 AM' },
+      ]
+    },
+    {
+      id: 2, user: 'Maria Lopez', email: 'maria.lopez@gmail.com', phone: '+63 918 901 2345',
+      balance: 1900, lastTopup: 'Jun 17, 2026', lastTx: 'Jun 18, 2026 · 07:22 AM',
+      transactions: [
+        { no:'TXN-20260618-003', type:'Parking Payment', dir:'debit', ref:'Session #PS-4415 · Mabuhay St', refType:'parking_session', method:'Wallet', amount:40, status:'success', date:'Jun 18, 2026 · 07:22 AM' },
+        { no:'TXN-20260617-005', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:500, status:'success', date:'Jun 17, 2026 · 08:00 AM' },
+        { no:'TXN-20260616-009', type:'Parking Payment', dir:'debit', ref:'Session #PS-4377 · Matulungin St', refType:'parking_session', method:'Wallet', amount:30, status:'success', date:'Jun 16, 2026 · 11:00 AM' },
+        { no:'TXN-20260614-002', type:'Topup', dir:'credit', ref:'Topup via Maya', refType:'wallet_topup', method:'Maya', amount:2000, status:'success', date:'Jun 14, 2026 · 09:00 AM' },
+      ]
+    },
+    {
+      id: 3, user: 'Pedro Ramos', email: 'pedro.ramos@gmail.com', phone: '+63 919 012 3456',
+      balance: 340, lastTopup: 'Jun 10, 2026', lastTx: 'Jun 18, 2026 · 03:05 AM',
+      transactions: [
+        { no:'TXN-20260618-004', type:'Parking Payment', dir:'debit', ref:'Session #PS-4410 · Mabuhay St', refType:'parking_session', method:'Wallet', amount:120, status:'success', date:'Jun 18, 2026 · 03:05 AM' },
+        { no:'TXN-20260615-006', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:300, status:'success', date:'Jun 15, 2026 · 06:00 PM' },
+        { no:'TXN-20260612-001', type:'Parking Payment', dir:'debit', ref:'Session #PS-4360 · Rizal Ave', refType:'parking_session', method:'Wallet', amount:200, status:'success', date:'Jun 12, 2026 · 02:00 PM' },
+        { no:'TXN-20260610-003', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:1000, status:'pending', date:'Jun 10, 2026 · 10:00 AM' },
+      ]
+    },
+    {
+      id: 4, user: 'Ana Santos', email: 'ana.santos@gmail.com', phone: '+63 920 123 4567',
+      balance: 0, lastTopup: 'May 30, 2026', lastTx: 'Jun 06, 2026 · 02:10 PM',
+      transactions: [
+        { no:'TXN-20260606-007', type:'Parking Payment', dir:'debit', ref:'Session #PS-4290 · Rizal Ave', refType:'parking_session', method:'Wallet', amount:75, status:'success', date:'Jun 06, 2026 · 02:10 PM' },
+        { no:'TXN-20260530-002', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:200, status:'success', date:'May 30, 2026 · 09:30 AM' },
+        { no:'TXN-20260528-005', type:'Parking Payment', dir:'debit', ref:'Session #PS-4210 · Abad Santos', refType:'parking_session', method:'Wallet', amount:180, status:'success', date:'May 28, 2026 · 11:00 AM' },
+      ]
+    },
+  ];
+
+  const refTypeLabel = { parking_session:'Parking Session', traffic_violation:'Violation Fine', wallet_topup:'Wallet Topup' };
+
+  function initials(name) { return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+
+  // Render wallet list
+  const tbody = document.getElementById('walletTableBody');
+  wallets.forEach(w => {
+    const isZero = w.balance === 0;
+    const tr = document.createElement('tr');
+    tr.style.cursor = 'pointer';
+    tr.onclick = () => walletNav.drill(w);
+    tr.innerHTML = `
+      <td>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:#EFF4FF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1A56DB;flex-shrink:0;">${initials(w.user)}</div>
+          <div>
+            <div style="font-weight:600;color:#111827;">${w.user}</div>
+            <div style="font-size:10.5px;color:#9CA3AF;">${w.email}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:${isZero?'#F05252':'#111827'};">₱${w.balance.toLocaleString()}.00</span>
+          ${isZero ? '<span class="pg-flag"><i class="ti ti-alert-triangle" style="font-size:11px"></i> Zero Balance</span>' : ''}
+        </div>
+      </td>
+      <td class="mono">${w.lastTopup}</td>
+      <td class="mono">${w.lastTx}</td>
+      <td><span class="pg-status ${isZero?'zero':'active'}"><span class="pg-status-dot"></span>${isZero?'Flagged':'Active'}</span></td>
+      <td><span class="pg-action">View Ledger →</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('walletCount').textContent = `Showing ${wallets.length} wallets`;
+
+  const walletNav = {
+    drill(w) {
+      const isZero = w.balance === 0;
+      document.getElementById('topbarTitle').textContent = 'Financial Wallets › ' + w.user;
+      document.getElementById('ledgerBreadcrumb').textContent = w.user;
+
+      // Profile card
+      document.getElementById('walletProfileCard').innerHTML = `
+        <div class="pg-wallet-profile-label">Wallet Balance</div>
+        <div class="pg-wallet-profile-balance">₱${w.balance.toLocaleString()}.00</div>
+        <div class="pg-wallet-profile-meta">
+          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">User</div><div class="pg-wallet-profile-item-value">${w.user}</div></div>
+          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">Last Topup</div><div class="pg-wallet-profile-item-value">${w.lastTopup}</div></div>
+          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">Last Transaction</div><div class="pg-wallet-profile-item-value">${w.lastTx}</div></div>
+          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">Status</div><div class="pg-wallet-profile-item-value">${isZero ? '⚠ Zero Balance — Flagged' : '● Active'}</div></div>
+        </div>
+      `;
+
+      // Info rows
+      document.getElementById('walletInfoRows').innerHTML = `
+        <div class="pg-detail-row"><div class="pg-detail-label">Full Name</div><div class="pg-detail-value">${w.user}</div></div>
+        <div class="pg-detail-row"><div class="pg-detail-label">Email</div><div class="pg-detail-value">${w.email}</div></div>
+        <div class="pg-detail-row"><div class="pg-detail-label">Phone</div><div class="pg-detail-value">${w.phone}</div></div>
+        <div class="pg-detail-row"><div class="pg-detail-label">Total Transactions</div><div class="pg-detail-value">${w.transactions.length}</div></div>
+        <div class="pg-detail-row"><div class="pg-detail-label">Current Balance</div><div class="pg-detail-value" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${isZero?'#F05252':'#059669'};">₱${w.balance.toLocaleString()}.00</div></div>
+      `;
+
+      // Ledger
+      const ltbody = document.getElementById('ledgerTableBody');
+      ltbody.innerHTML = '';
+      w.transactions.forEach(tx => {
+        const isCredit = tx.dir === 'credit';
+        ltbody.innerHTML += `
+          <tr>
+            <td class="mono">${tx.no}</td>
+            <td>
+              <div class="pg-tx-type">
+                <div class="pg-tx-icon ${tx.dir}"><i class="ti ti-${isCredit?'arrow-bar-to-up':'arrow-bar-to-down'}"></i></div>
+                <div>
+                  <div style="font-weight:600;color:#111827;font-size:12px;">${tx.type}</div>
+                  <div style="font-size:10px;color:#9CA3AF;">${refTypeLabel[tx.refType]||tx.refType}</div>
+                </div>
+              </div>
+            </td>
+            <td style="font-size:11px;color:#6B7280;max-width:160px;">${tx.ref}</td>
+            <td class="mono">${tx.method}</td>
+            <td class="${isCredit?'pg-tx-amount-credit':'pg-tx-amount-debit'}">${isCredit?'+':'-'}₱${tx.amount.toLocaleString()}.00</td>
+            <td><span class="pg-status ${tx.status}"><span class="pg-status-dot"></span>${tx.status.charAt(0).toUpperCase()+tx.status.slice(1)}</span></td>
+            <td class="mono">${tx.date}</td>
+          </tr>`;
+      });
+      document.getElementById('ledgerSub').textContent = w.transactions.length + ' transactions';
+      document.getElementById('ledgerCount').textContent = `Showing ${w.transactions.length} transactions`;
+
+      document.getElementById('view-list').classList.remove('active');
+      document.getElementById('view-ledger').classList.add('active');
+      document.querySelector('.pg-content').scrollTop = 0;
+    },
+    back() {
+      document.getElementById('topbarTitle').textContent = 'Financial Wallets';
+      document.getElementById('view-ledger').classList.remove('active');
+      document.getElementById('view-list').classList.add('active');
+    }
+  };
+</script>

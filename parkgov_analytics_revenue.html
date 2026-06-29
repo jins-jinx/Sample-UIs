@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParkGov — Revenue & Financials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #0F172A;
+  --ink-mid:   #475569;
+  --ink-soft:  #94A3B8;
+  --ink-faint: #CBD5E1;
+  --canvas:    #F1F5F9;
+  --surface:   #FFFFFF;
+  --blue:      #1E40AF;
+  --blue-lt:   #EFF6FF;
+  --blue-mid:  #3B82F6;
+  --green:     #059669;
+  --green-lt:  #ECFDF5;
+  --amber:     #D97706;
+  --amber-lt:  #FFFBEB;
+  --red:       #DC2626;
+  --red-lt:    #FEF2F2;
+  --border:    #E2E8F0;
+  --mono:      'JetBrains Mono', monospace;
+  --sans:      'Inter', sans-serif;
+  --serif:     'DM Serif Display', serif;
+  --radius:    10px;
+  --radius-sm: 6px;
+}
+
+body { font-family: var(--sans); background: var(--canvas); color: var(--ink); font-size: 13px; line-height: 1.5; }
+
+/* ─── SHELL ─── */
+.shell { display: flex; height: 100vh; min-height: 700px; overflow: hidden; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 216px; min-width: 216px; background: var(--ink); display: flex; flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-brand {
+  padding: 20px 18px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-mark {
+  width: 32px; height: 32px; background: var(--blue); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; flex-shrink: 0;
+}
+.brand-name { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+.brand-sub  { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 1px; }
+
+.nav { flex: 1; padding: 14px 10px; display: flex; flex-direction: column; gap: 1px; overflow-y: auto; }
+.nav-section { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase;
+  letter-spacing: 0.09em; padding: 10px 8px 4px; }
+.nav-item {
+  display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px;
+  color: rgba(255,255,255,0.5); font-size: 12.5px; cursor: pointer; transition: all 0.1s;
+  text-decoration: none; justify-content: space-between;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
+.nav-item.active { background: rgba(59,130,246,0.2); color: #fff; font-weight: 600; }
+.nav-item.sub { padding-left: 30px; font-size: 12px; }
+.nav-item.sub.active { background: rgba(59,130,246,0.25); color: #93C5FD; }
+.nav-left { display: flex; align-items: center; gap: 9px; }
+.nav-badge {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 20px;
+  background: rgba(220,38,38,0.25); color: #FCA5A5;
+}
+
+.sidebar-footer {
+  padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center; gap: 10px;
+}
+.avatar {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--blue);
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700;
+}
+.avatar-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.avatar-role { font-size: 10px; color: rgba(255,255,255,0.35); }
+
+/* ─── MAIN ─── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  height: 56px; background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0;
+}
+.page-title { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.page-crumb { font-size: 11px; color: var(--ink-soft); margin-top: 1px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.date-range-picker {
+  display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--canvas);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; transition: border 0.1s;
+}
+.date-range-picker:hover { border-color: var(--blue-mid); }
+.date-range-picker i { color: var(--ink-soft); font-size: 14px; }
+
+.icon-btn {
+  width: 34px; height: 34px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center; color: var(--ink-mid);
+  cursor: pointer; background: var(--surface); position: relative; font-size: 16px; transition: border 0.1s;
+}
+.icon-btn:hover { border-color: var(--blue-mid); color: var(--blue); }
+.notif-dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; border: 1.5px solid #fff; position: absolute; top: 5px; right: 5px; }
+
+.export-btn {
+  display: flex; align-items: center; gap: 6px; padding: 7px 14px;
+  background: var(--blue); color: #fff; border: none; border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--sans);
+  transition: background 0.1s;
+}
+.export-btn:hover { background: #1D4ED8; }
+
+/* ─── CONTENT ─── */
+.content { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ─── FILTER BAR ─── */
+.filter-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; justify-content: space-between;
+}
+.filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filter-label { font-size: 11px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.07em; margin-right: 2px; }
+.filter-select {
+  padding: 6px 10px; font-size: 12px; font-family: var(--sans); font-weight: 500;
+  color: var(--ink); background: var(--canvas); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer; outline: none; transition: border 0.1s;
+}
+.filter-select:focus { border-color: var(--blue-mid); }
+.refresh-tag { font-size: 11px; font-family: var(--mono); color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+.pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* ─── HERO STRIP ─── */
+.hero-strip {
+  background: var(--ink);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  gap: 0 32px;
+  align-items: center;
+}
+.hero-main { }
+.hero-eyebrow { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+.hero-value { font-family: var(--serif); font-size: 52px; color: #fff; line-height: 1; letter-spacing: -0.01em; }
+.hero-period { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+.hero-delta { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 4px 10px; border-radius: 20px; background: rgba(16,185,129,0.15); color: #34D399; font-size: 12px; font-weight: 600; }
+
+.hero-divider { width: 1px; height: 64px; background: rgba(255,255,255,0.08); }
+
+.hero-stat { }
+.hero-stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+.hero-stat-value { font-family: var(--mono); font-size: 22px; font-weight: 700; color: #fff; }
+.hero-stat-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 3px; }
+
+.hero-sparkline-wrap { padding-left: 8px; }
+#heroSparkline { display: block; }
+
+/* ─── KPI ROW ─── */
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow 0.15s;
+}
+.kpi:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.kpi-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-soft); }
+.kpi-icon { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.kpi-icon.blue  { background: var(--blue-lt);  color: var(--blue); }
+.kpi-icon.green { background: var(--green-lt); color: var(--green); }
+.kpi-icon.amber { background: var(--amber-lt); color: var(--amber); }
+.kpi-icon.red   { background: var(--red-lt);   color: var(--red); }
+.kpi-value { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.03em; }
+.kpi-footer { display: flex; align-items: center; justify-content: space-between; }
+.kpi-delta { font-size: 11px; display: flex; align-items: center; gap: 4px; font-weight: 600; }
+.kpi-delta.up      { color: var(--green); }
+.kpi-delta.down    { color: var(--red); }
+.kpi-delta.neutral { color: var(--ink-soft); }
+.kpi-spark canvas  { display: block; }
+
+/* ─── INSIGHT BANNER ─── */
+.insight-banner {
+  background: var(--amber-lt); border: 1px solid #FDE68A; border-radius: var(--radius);
+  padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.insight-left { display: flex; align-items: flex-start; gap: 10px; }
+.insight-icon { font-size: 18px; color: var(--amber); flex-shrink: 0; margin-top: 1px; }
+.insight-text { font-size: 12.5px; color: #78350F; line-height: 1.5; }
+.insight-text strong { font-weight: 700; color: #92400E; }
+.insight-cta {
+  flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 6px 14px;
+  border: 1.5px solid #D97706; border-radius: var(--radius-sm);
+  color: var(--amber); background: transparent; cursor: pointer; white-space: nowrap;
+  transition: all 0.1s; font-family: var(--sans);
+}
+.insight-cta:hover { background: #D97706; color: #fff; }
+
+/* ─── MID GRID (3 Columns Setup) ─── */
+.mid-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+
+/* ─── PANEL ─── */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.panel-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.panel-sub   { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+.toggle-group { display: flex; background: var(--canvas); border-radius: var(--radius-sm); padding: 2px; gap: 1px; }
+.toggle { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 5px; cursor: pointer; color: var(--ink-soft); border: none; background: transparent; font-family: var(--sans); }
+.toggle.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+
+/* ─── CHART ─── */
+.chart-area { padding: 18px 18px 10px; }
+.legend-row { display: flex; gap: 14px; padding: 0 18px 14px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-soft); }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ─── TABLE ─── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--canvas); text-align: left; }
+.data-table td { padding: 11px 16px; border-bottom: 1px solid #F8FAFC; font-size: 12px; color: var(--ink-mid); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--canvas); }
+.data-table .mono { font-family: var(--mono); font-size: 11.5px; }
+.data-table .strong { font-weight: 700; color: var(--ink); }
+.bar-cell { display: flex; align-items: center; gap: 8px; }
+.bar-track { flex: 1; height: 5px; background: var(--canvas); border-radius: 3px; overflow: hidden; min-width: 60px; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--blue); }
+.bar-pct { font-size: 10px; font-family: var(--mono); color: var(--ink-soft); width: 26px; text-align: right; }
+.change-up   { color: var(--green); font-size: 11.5px; font-weight: 700; }
+.change-down { color: var(--red);   font-size: 11.5px; font-weight: 700; }
+
+/* ─── PANEL COLUMNS ─── */
+.right-col { display: flex; flex-direction: column; gap: 14px; }
+
+/* Tabs */
+.tab-header { display: flex; border-bottom: 1px solid var(--border); }
+.tab-btn {
+  padding: 11px 16px; font-size: 12px; font-weight: 600; cursor: pointer;
+  color: var(--ink-soft); border: none; background: none; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; font-family: var(--sans); transition: all 0.1s;
+}
+.tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Composition bars */
+.comp-section { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.comp-item { }
+.comp-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.comp-label { font-size: 12px; font-weight: 600; color: var(--ink); }
+.comp-val { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); }
+.comp-bar-bg { height: 8px; background: var(--canvas); border-radius: 4px; overflow: hidden; }
+.comp-bar-fill { height: 100%; border-radius: 4px; }
+.comp-sub { font-size: 10.5px; color: var(--ink-soft); margin-top: 4px; }
+
+.comp-divider { height: 1px; background: var(--border); }
+
+/* Gateway split */
+.gateway-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F8FAFC; }
+.gateway-item:last-child { border-bottom: none; }
+.gateway-left { display: flex; align-items: center; gap: 10px; }
+.gateway-dot { width: 8px; height: 8px; border-radius: 50%; }
+.gateway-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+.gateway-pct  { font-size: 10.5px; color: var(--ink-soft); }
+.gateway-val  { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+
+/* Leakage stats */
+.leakage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 18px; }
+.leakage-cell { background: var(--canvas); border-radius: 7px; padding: 12px; }
+.leakage-val   { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+.leakage-label { font-size: 10.5px; color: var(--ink-soft); margin-top: 3px; }
+
+/* Liquidation */
+.liq-section { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.liq-row { }
+.liq-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.liq-label { font-size: 12px; color: var(--ink-mid); }
+.liq-val   { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+
+/* Transaction stream */
+.tx-stream { padding: 0; }
+.tx-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; border-bottom: 1px solid #F8FAFC; }
+.tx-row:last-child { border-bottom: none; }
+.tx-left { display: flex; flex-direction: column; gap: 2px; }
+.tx-title { font-size: 12px; font-weight: 600; color: var(--ink); }
+.tx-sub   { font-size: 10.5px; color: var(--ink-soft); font-family: var(--mono); }
+.tx-amount { font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+.tx-amount.session { color: var(--blue); }
+.tx-amount.fine    { color: var(--green); }
+
+.stream-footer { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.stream-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-soft); }
+.view-all-link { font-size: 11px; font-weight: 600; color: var(--blue); cursor: pointer; }
+.view-all-link:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark"><i class="ti ti-parking"></i></div>
+      <div>
+        <div class="brand-name">ParkGov</div>
+        <div class="brand-sub">Control Terminal</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Operations</div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-layout-dashboard"></i> Dashboard</div></div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-map-pin"></i> Enforcement Map</div></div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-building"></i> Location Profiles</div></div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-alert-triangle"></i> Violations</div><span class="nav-badge">89</span></div>
+
+      <div class="nav-section">Finance</div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-wallet"></i> Financial Wallets</div></div>
+      <div class="nav-item active"><div class="nav-left"><i class="ti ti-chart-bar"></i> Analytics</div><i class="ti ti-chevron-down" style="font-size:13px;"></i></div>
+      <div class="nav-item sub active"><div class="nav-left"><i class="ti ti-currency-peso" style="font-size:13px;"></i> Revenue & Financials</div></div>
+      <div class="nav-item sub"><div class="nav-left"><i class="ti ti-activity" style="font-size:13px;"></i> Operational Trends</div></div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-file-invoice"></i> Reports</div></div>
+
+      <div class="nav-section">System</div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-users"></i> Users</div></div>
+      <div class="nav-item"><div class="nav-left"><i class="ti ti-settings"></i> Settings</div></div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">RA</div>
+      <div>
+        <div class="avatar-name">Rico A.</div>
+        <div class="avatar-role">System Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─── -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <div class="page-title">Revenue &amp; Financials</div>
+        <div class="page-crumb">Analytics · Metro Manila</div>
+      </div>
+      <div class="topbar-right">
+        <button class="date-range-picker">
+          <i class="ti ti-calendar"></i>
+          May 19 – Jun 18, 2026
+          <i class="ti ti-chevron-down" style="font-size:12px;"></i>
+        </button>
+        <div class="icon-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
+        <button class="export-btn"><i class="ti ti-download" style="font-size:14px;"></i> Export Report</button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Filters:</span>
+          <select class="filter-select">
+            <option>All Locations (Metro Manila)</option>
+            <option>North Cluster</option>
+            <option>South Cluster</option>
+          </select>
+          <select class="filter-select">
+            <option>All Shifts</option>
+            <option>Day (06:00–14:00)</option>
+            <option>Mid (14:00–22:00)</option>
+            <option>Night (22:00–06:00)</option>
+          </select>
+          <select class="filter-select">
+            <option>All Payment Methods</option>
+            <option>GCash</option>
+            <option>Maya</option>
+            <option>Internal Wallet</option>
+          </select>
+        </div>
+        <div class="refresh-tag">
+          <span class="pulse-dot"></span>
+          Updated 3 min ago
+        </div>
+      </div>
+
+      <!-- HERO STRIP -->
+      <div class="hero-strip">
+        <div class="hero-main">
+          <div class="hero-eyebrow">Total Revenue — Last 30 Days</div>
+          <div class="hero-value">₱824,000</div>
+          <div style="margin-top:10px;">
+            <span class="hero-delta"><i class="ti ti-trending-up" style="font-size:13px;"></i> +14% vs prior 30 days</span>
+          </div>
+          <div class="hero-period">May 19 – Jun 18, 2026 · All locations</div>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="hero-stat">
+          <div class="hero-stat-label">Avg. Daily Revenue</div>
+          <div class="hero-stat-value">₱27,467</div>
+          <div class="hero-stat-sub">↑ 8% vs last month</div>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="hero-stat">
+          <div class="hero-stat-label">Collection Rate</div>
+          <div class="hero-stat-value">87.4%</div>
+          <div class="hero-stat-sub" style="color:#34D399;">↑ 2.1pp vs last month</div>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="hero-stat">
+          <div class="hero-stat-label">Unpaid Fines</div>
+          <div class="hero-stat-value" style="color:#FCA5A5;">₱9,000</div>
+          <div class="hero-stat-sub">3 outstanding violations</div>
+        </div>
+      </div>
+
+      <!-- INSIGHT BANNER -->
+      <div class="insight-banner">
+        <div class="insight-left">
+          <i class="ti ti-info-circle insight-icon"></i>
+          <div class="insight-text">
+            <strong>Revenue dip detected:</strong> Abad Santos cluster yield fell 3% this week — validation scan volume dropped during 22:00–02:00 windows. Reassigning one patrol unit could recover an estimated ₱4,200/week.
+          </div>
+        </div>
+        <button class="insight-cta">Review Patrol Routes →</button>
+      </div>
+
+      <!-- MID GRID: 3 Columns Layout -->
+      <div class="mid-grid">
+
+        <!-- ─── COLUMN 1: RECENT TRANSACTIONS ─── -->
+        <div class="right-col">
+          <div class="panel">
+            <div class="panel-header">
+              <div><div class="panel-title">Recent Transactions</div><div class="panel-sub">Live feed from all gateways</div></div>
+              <span class="pulse-dot"></span>
+            </div>
+            <div class="tx-stream">
+              <div class="tx-row">
+                <div class="tx-left">
+                  <span class="tx-title">Session — ABC 1234</span>
+                  <span class="tx-sub">Mabuhay St · GCash · 09:11</span>
+                </div>
+                <span class="tx-amount session">+₱80.00</span>
+              </div>
+              <div class="tx-row">
+                <div class="tx-left">
+                  <span class="tx-title">Fine settled — XYZ 7890</span>
+                  <span class="tx-sub">Rizal Ave · Maya · 09:08</span>
+                </div>
+                <span class="tx-amount fine">+₱1,500.00</span>
+              </div>
+              <div class="tx-row">
+                <div class="tx-left">
+                  <span class="tx-title">Session — CAX 3200</span>
+                  <span class="tx-sub">Matulungin St · Wallet · 09:04</span>
+                </div>
+                <span class="tx-amount session">+₱40.00</span>
+              </div>
+              <div class="tx-row">
+                <div class="tx-left">
+                  <span class="tx-title">Session — LMN 5541</span>
+                  <span class="tx-sub">Rizal Ave · GCash · 09:01</span>
+                </div>
+                <span class="tx-amount session">+₱125.00</span>
+              </div>
+            </div>
+            <div class="stream-footer">
+              <div class="stream-status"><span class="pulse-dot"></span> Live · updating every 30s</div>
+              <span class="view-all-link">View all transactions →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── COLUMN 2: DAILY REVENUE COLUMN (as is) ─── -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+
+          <!-- DAILY REVENUE CHART -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Daily Revenue</div>
+                <div class="panel-sub">Parking sessions and fine collections combined</div>
+              </div>
+              <div class="toggle-group">
+                <button class="toggle" onclick="revChart.set(7,this)">7D</button>
+                <button class="toggle active" onclick="revChart.set(30,this)">30D</button>
+                <button class="toggle" onclick="revChart.set(90,this)">90D</button>
+              </div>
+            </div>
+            <div class="chart-area">
+              <canvas id="revenueCanvas" height="178" style="width:100%;display:block;"></canvas>
+            </div>
+            <div class="legend-row">
+              <div class="legend-item"><div class="legend-swatch" style="background:var(--blue);"></div> Parking Sessions</div>
+              <div class="legend-item"><div class="legend-swatch" style="background:#F59E0B;"></div> Fine Collections</div>
+            </div>
+          </div>
+
+          <!-- LOCATION BREAKDOWN TABLE -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Revenue by Location</div>
+                <div class="panel-sub">30-day totals, share of portfolio, and month-over-month change</div>
+              </div>
+              <button class="export-btn" style="background:var(--canvas);color:var(--ink);border:1px solid var(--border);font-size:11px;padding:5px 10px;">
+                <i class="ti ti-download" style="font-size:13px;"></i> CSV
+              </button>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Location</th>
+                  <th>Parking</th>
+                  <th>Fines</th>
+                  <th>Total</th>
+                  <th>Share</th>
+                  <th>vs Last Month</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="strong">Rizal Ave</td>
+                  <td class="mono">₱294,000</td>
+                  <td class="mono">₱52,000</td>
+                  <td class="mono strong">₱346,000</td>
+                  <td>
+                    <div class="bar-cell">
+                      <div class="bar-track"><div class="bar-fill" style="width:42%;"></div></div>
+                      <span class="bar-pct">42%</span>
+                    </div>
+                  </td>
+                  <td class="change-up">+18%</td>
+                </tr>
+                <tr>
+                  <td class="strong">Mabuhay St</td>
+                  <td class="mono">₱220,000</td>
+                  <td class="mono">₱48,000</td>
+                  <td class="mono strong">₱268,000</td>
+                  <td>
+                    <div class="bar-cell">
+                      <div class="bar-track"><div class="bar-fill" style="width:32%;"></div></div>
+                      <span class="bar-pct">32%</span>
+                    </div>
+                  </td>
+                  <td class="change-up">+11%</td>
+                </tr>
+                <tr>
+                  <td class="strong">Abad Santos</td>
+                  <td class="mono">₱128,000</td>
+                  <td class="mono">₱22,000</td>
+                  <td class="mono strong">₱150,000</td>
+                  <td>
+                    <div class="bar-cell">
+                      <div class="bar-track"><div class="bar-fill" style="width:18%;background:#94A3B8;"></div></div>
+                      <span class="bar-pct">18%</span>
+                    </div>
+                  </td>
+                  <td class="change-down">–3%</td>
+                </tr>
+                <tr>
+                  <td class="strong">Matulungin St</td>
+                  <td class="mono">₱52,000</td>
+                  <td class="mono">₱8,000</td>
+                  <td class="mono strong">₱60,000</td>
+                  <td>
+                    <div class="bar-cell">
+                      <div class="bar-track"><div class="bar-fill" style="width:7%;"></div></div>
+                      <span class="bar-pct">7%</span>
+                    </div>
+                  </td>
+                  <td class="change-up">+5%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ─── COLUMN 3: REVENUE BREAKDOWN & PAYMENT CHANNELS (as is) ─── -->
+        <div class="right-col">
+
+          <!-- TABBED PANEL: Composition / Gateways -->
+          <div class="panel">
+            <div class="tab-header">
+              <button class="tab-btn active" onclick="switchTab('comp','gw',this)">Revenue Breakdown</button>
+              <button class="tab-btn" onclick="switchTab('gw','comp',this)">Payment Channels</button>
+            </div>
+
+            <div id="tab-comp" class="tab-content active">
+              <div class="comp-section">
+                <div class="comp-item">
+                  <div class="comp-meta">
+                    <span class="comp-label">Parking Sessions</span>
+                    <span class="comp-val">₱684K</span>
+                  </div>
+                  <div class="comp-bar-bg"><div class="comp-bar-fill" style="width:83%;background:var(--blue);"></div></div>
+                  <div class="comp-sub">83% of total · 15,200 sessions</div>
+                </div>
+                <div class="comp-divider"></div>
+                <div class="comp-item">
+                  <div class="comp-meta">
+                    <span class="comp-label">Fine Collections</span>
+                    <span class="comp-val">₱140K</span>
+                  </div>
+                  <div class="comp-bar-bg"><div class="comp-bar-fill" style="width:17%;background:#F59E0B;"></div></div>
+                  <div class="comp-sub">17% of total · 312 citations cleared</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-gw" class="tab-content">
+              <div style="padding:14px 18px;display:flex;flex-direction:column;gap:0;">
+                <div class="gateway-item">
+                  <div class="gateway-left">
+                    <div class="gateway-dot" style="background:#00C2E0;"></div>
+                    <div><div class="gateway-name">GCash</div><div class="gateway-pct">54% of transactions</div></div>
+                  </div>
+                  <span class="gateway-val">₱445K</span>
+                </div>
+                <div class="gateway-item">
+                  <div class="gateway-left">
+                    <div class="gateway-dot" style="background:#6C3DE0;"></div>
+                    <div><div class="gateway-name">Maya</div><div class="gateway-pct">31% of transactions</div></div>
+                  </div>
+                  <span class="gateway-val">₱255K</span>
+                </div>
+                <div class="gateway-item">
+                  <div class="gateway-left">
+                    <div class="gateway-dot" style="background:var(--ink-soft);"></div>
+                    <div><div class="gateway-name">Internal Wallet</div><div class="gateway-pct">15% of transactions</div></div>
+                  </div>
+                  <span class="gateway-val">₱124K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLLECTION HEALTH -->
+          <div class="panel">
+            <div class="panel-header">
+              <div><div class="panel-title">Collection Health</div><div class="panel-sub">Leakage, disputes, and recovery</div></div>
+            </div>
+            <div class="leakage-grid">
+              <div class="leakage-cell">
+                <div class="leakage-val" style="color:var(--amber);">14.2%</div>
+                <div class="leakage-label">Grace-period overstays</div>
+              </div>
+              <div class="leakage-cell">
+                <div class="leakage-val" style="color:var(--blue);">94.6%</div>
+                <div class="leakage-label">Citation match rate</div>
+              </div>
+              <div class="leakage-cell">
+                <div class="leakage-val">42 min</div>
+                <div class="leakage-label">Avg. dispute resolution</div>
+              </div>
+              <div class="leakage-cell">
+                <div class="leakage-val" style="color:var(--green);">₱1,250</div>
+                <div class="leakage-label">Recovered leakage / day</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIQUIDATION STATUS -->
+          <div class="panel">
+            <div class="panel-header">
+              <div><div class="panel-title">Liquidation Status</div><div class="panel-sub">Funds cleared to bank accounts</div></div>
+            </div>
+            <div class="liq-section">
+              <div class="liq-row">
+                <div class="liq-meta">
+                  <span class="liq-label">Settled to main account</span>
+                  <span class="liq-val" style="color:var(--green);">₱792,400</span>
+                </div>
+                <div class="comp-bar-bg"><div class="comp-bar-fill" style="width:96.1%;background:var(--green);"></div></div>
+                <div class="comp-sub" style="margin-top:4px;font-size:10.5px;color:var(--ink-soft);">96.1% of total</div>
+              </div>
+              <div class="comp-divider"></div>
+              <div class="liq-row">
+                <div class="liq-meta">
+                  <span class="liq-label">Clearing in-transit</span>
+                  <span class="liq-val" style="color:var(--blue);">₱31,600</span>
+                </div>
+                <div class="comp-bar-bg"><div class="comp-bar-fill" style="width:3.9%;background:var(--blue-mid);"></div></div>
+                <div class="comp-sub" style="margin-top:4px;font-size:10.5px;color:var(--ink-soft);">3.9% · expected within 24h</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── TABS ─── */
+function switchTab(showId, hideId, btn) {
+  document.getElementById('tab-' + showId).classList.add('active');
+  document.getElementById('tab-' + hideId).classList.remove('active');
+  btn.closest('.tab-header').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ─── CHART ENGINE ─── */
+function generateData(days) {
+  const parking = [], fines = [], labels = [];
+  const base = new Date('2026-06-18');
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(base);
+    d.setDate(d.getDate() - i);
+    labels.push(days <= 7
+      ? d.toLocaleDateString('en-US', { weekday: 'short' })
+      : (d.getMonth()+1) + '/' + d.getDate());
+    parking.push(Math.round(15000 + Math.random() * 20000));
+    fines.push(Math.round(1200 + Math.random() * 5500));
+  }
+  return { labels, parking, fines };
+}
+
+function drawChart(canvas, data) {
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth;
+  const H = parseInt(canvas.getAttribute('height'));
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const pad = { t: 12, r: 12, b: 28, l: 56 };
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+  const n = data.labels.length;
+  const maxVal = Math.max(...data.parking.map((p,i) => p + data.fines[i]));
+  const yStep = Math.ceil(maxVal / 4 / 5000) * 5000;
+  const yMax = yStep * 4;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid lines
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + cH - (i / 4) * cH;
+    ctx.beginPath();
+    ctx.strokeStyle = i === 0 ? '#E2E8F0' : '#F1F5F9';
+    ctx.lineWidth = 1;
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(pad.l + cW, y);
+    ctx.stroke();
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '10px JetBrains Mono, monospace';
+    ctx.textAlign = 'right';
+    const val = (i / 4) * yMax;
+    ctx.fillText(val >= 1000 ? '₱' + (val/1000).toFixed(0) + 'K' : '₱' + val, pad.l - 8, y + 3.5);
+  }
+
+  const grpW = cW / n;
+  const barW = Math.max(4, Math.min(grpW * 0.55, 20));
+
+  data.parking.forEach((p, i) => {
+    const f = data.fines[i];
+    const x = pad.l + i * grpW + grpW / 2;
+    const totalH = ((p + f) / yMax) * cH;
+    const parkH  = (p / yMax) * cH;
+    const fineH  = (f / yMax) * cH;
+    const baseY  = pad.t + cH;
+
+    // Fine bar (amber, rounded top)
+    ctx.fillStyle = '#F59E0B';
+    ctx.beginPath();
+    ctx.roundRect(x - barW/2, baseY - totalH, barW, fineH, [3, 3, 0, 0]);
+    ctx.fill();
+
+    // Parking bar (blue)
+    ctx.fillStyle = '#1E40AF';
+    ctx.fillRect(x - barW/2, baseY - parkH, barW, parkH);
+
+    // Hover hit-area context — store positions for tooltip
+    if (!canvas._bars) canvas._bars = [];
+    canvas._bars[i] = { x, parkH, fineH, totalH, parking: p, fines: f, label: data.labels[i] };
+
+    // X labels
+    const skip = n <= 14 ? 1 : Math.ceil(n / 10);
+    if (i % skip === 0) {
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '10px JetBrains Mono, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(data.labels[i], x, pad.t + cH + 18);
+    }
+  });
+
+  canvas._pad = pad;
+  canvas._cH  = cH;
+  canvas._yMax = yMax;
+  canvas._grpW = grpW;
+}
+
+/* Tooltip */
+function addTooltip(canvas) {
+  const tip = document.createElement('div');
+  tip.style.cssText = `position:absolute;background:#0F172A;color:#fff;font-family:JetBrains Mono,monospace;font-size:11px;padding:8px 12px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity 0.12s;white-space:nowrap;z-index:10;line-height:1.7;`;
+  canvas.parentElement.style.position = 'relative';
+  canvas.parentElement.appendChild(tip);
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const bars = canvas._bars;
+    if (!bars) return;
+    const grpW = canvas._grpW;
+    const idx = Math.floor((mx - canvas._pad.l) / grpW);
+    if (idx < 0 || idx >= bars.length) { tip.style.opacity = '0'; return; }
+    const b = bars[idx];
+    const total = b.parking + b.fines;
+    tip.innerHTML = `<b>${b.label}</b><br>Parking: ₱${b.parking.toLocaleString()}<br>Fines: ₱${b.fines.toLocaleString()}<br>Total: ₱${total.toLocaleString()}`;
+    const tx = b.x / canvas.offsetWidth * rect.width + rect.left - canvas.parentElement.getBoundingClientRect().left;
+    tip.style.left = (tx + 10) + 'px';
+    tip.style.top  = '8px';
+    tip.style.opacity = '1';
+  });
+  canvas.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+}
+
+const revChart = {
+  days: 30,
+  data: null,
+  set(d, btn) {
+    this.days = d;
+    document.querySelectorAll('.toggle').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    this.draw();
+  },
+  draw() {
+    const c = document.getElementById('revenueCanvas');
+    this.data = generateData(this.days);
+    drawChart(c, this.data);
+  }
+};
+
+window.addEventListener('load', () => {
+  revChart.draw();
+  addTooltip(document.getElementById('revenueCanvas'));
+});
+window.addEventListener('resize', () => revChart.draw());
+</script>
+</body>
+</html>

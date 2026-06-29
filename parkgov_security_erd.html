@@ -1,0 +1,249 @@
+
+<div id="erd" style="padding: 1rem 0"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor:  '#73726c',
+    textColor: '#3d3d3a',
+  },
+});
+
+const diagram = `erDiagram
+  users {
+    bigint id PK
+    varchar email
+    varchar password_hash
+    tinyint role
+    boolean is_active
+    timestamp created_at
+    timestamp updated_at
+  }
+  guard_profiles {
+    bigint id PK
+    bigint user_id FK
+    bigint agency_id FK
+    varchar employee_no
+    varchar full_name
+    varchar contact_no
+    varchar photo_url
+    timestamp created_at
+  }
+  agency_profiles {
+    bigint id PK
+    bigint user_id FK
+    bigint agency_id FK
+    varchar full_name
+    varchar contact_no
+    varchar position
+    timestamp created_at
+  }
+  store_profiles {
+    bigint id PK
+    bigint user_id FK
+    bigint store_id FK
+    varchar full_name
+    varchar contact_no
+    varchar position
+    timestamp created_at
+  }
+  management_profiles {
+    bigint id PK
+    bigint user_id FK
+    varchar full_name
+    varchar contact_no
+    varchar department
+    timestamp created_at
+  }
+  agencies {
+    bigint id PK
+    varchar name
+    varchar address
+    varchar contact_no
+    varchar email
+    boolean is_active
+    timestamp created_at
+  }
+  stores {
+    bigint id PK
+    varchar name
+    varchar address
+    varchar region
+    varchar city
+    boolean is_active
+    timestamp created_at
+  }
+  checkpoints {
+    bigint id PK
+    bigint store_id FK
+    varchar name
+    varchar qr_code_value
+    boolean is_active
+    timestamp created_at
+  }
+  deployments {
+    bigint id PK
+    bigint guard_id FK
+    bigint store_id FK
+    date assigned_date
+    tinyint status
+    boolean guard_absent
+    timestamp created_at
+  }
+  patrol_logs {
+    bigint id PK
+    bigint guard_id FK
+    bigint checkpoint_id FK
+    timestamp scanned_at
+  }
+  incidents {
+    bigint id PK
+    bigint store_id FK
+    bigint reported_by FK
+    tinyint status
+    varchar title
+    text description
+    timestamp occurred_at
+    timestamp created_at
+  }
+  incident_alerts {
+    bigint id PK
+    bigint incident_id FK
+    bigint submitted_by FK
+    text message
+    timestamp created_at
+  }
+  incident_investigations {
+    bigint id PK
+    bigint incident_id FK
+    bigint handled_by FK
+    text notes
+    timestamp created_at
+  }
+  incident_closures {
+    bigint id PK
+    bigint incident_id FK
+    bigint closed_by FK
+    text resolution
+    boolean email_sent
+    timestamp closed_at
+  }
+  visitor_logs {
+    bigint id PK
+    bigint store_id FK
+    bigint logged_by FK
+    varchar full_name
+    varchar contact_no
+    varchar purpose
+    varchar host_name
+    varchar id_snapshot_url
+    timestamp time_in
+    timestamp time_out
+  }
+  delivery_logs {
+    bigint id PK
+    bigint store_id FK
+    bigint logged_by FK
+    varchar supplier_name
+    varchar tracking_no
+    varchar doc_photo_url
+    text notes
+    timestamp delivered_at
+    timestamp created_at
+  }
+  media_attachments {
+    bigint id PK
+    varchar entity_type
+    bigint entity_id
+    varchar s3_url
+    varchar file_type
+    timestamp created_at
+  }
+  payslips {
+    bigint id PK
+    bigint guard_id FK
+    bigint agency_id FK
+    varchar quarter
+    int year
+    varchar file_url
+    timestamp uploaded_at
+  }
+  guard_contributions {
+    bigint id PK
+    bigint guard_id FK
+    int year
+    int month
+    decimal sss_amount
+    decimal pagibig_amount
+    decimal philhealth_amount
+    timestamp created_at
+  }
+  reports {
+    bigint id PK
+    bigint generated_by FK
+    tinyint report_type
+    tinyint period_type
+    date period_start
+    date period_end
+    varchar file_url
+    jsonb snapshot_data
+    timestamp created_at
+  }
+
+  users ||--o| guard_profiles : "has"
+  users ||--o| agency_profiles : "has"
+  users ||--o| store_profiles : "has"
+  users ||--o| management_profiles : "has"
+  agencies ||--o{ guard_profiles : "employs"
+  agencies ||--o{ agency_profiles : "has staff"
+  agencies ||--o{ payslips : "uploads"
+  stores ||--o{ checkpoints : "has"
+  stores ||--o{ deployments : "hosts"
+  stores ||--o{ incidents : "reports"
+  stores ||--o{ visitor_logs : "logs"
+  stores ||--o{ delivery_logs : "logs"
+  stores ||--o{ store_profiles : "has staff"
+  guard_profiles ||--o{ deployments : "assigned via"
+  guard_profiles ||--o{ patrol_logs : "scans"
+  guard_profiles ||--o{ payslips : "receives"
+  guard_profiles ||--o{ guard_contributions : "tracked in"
+  checkpoints ||--o{ patrol_logs : "scanned at"
+  incidents ||--o| incident_alerts : "has"
+  incidents ||--o| incident_investigations : "has"
+  incidents ||--o| incident_closures : "has"
+  users ||--o{ reports : "generates"
+`;
+
+const { svg } = await mermaid.render('erd-svg', diagram);
+document.getElementById('erd').innerHTML = svg;
+
+document.querySelectorAll('#erd svg .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+
+document.querySelectorAll('#erd svg .row-rect-odd path, #erd svg .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+</script>
