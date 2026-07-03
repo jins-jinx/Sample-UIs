@@ -141,7 +141,6 @@ const diagram = `erDiagram
     varchar full_name
     varchar contact_no
     varchar purpose
-    varchar host_name
     varchar id_snapshot_url
     timestamp time_in
     timestamp time_out
@@ -157,14 +156,7 @@ const diagram = `erDiagram
     timestamp delivered_at
     timestamp created_at
   }
-  media_attachments {
-    bigint id PK
-    varchar entity_type
-    bigint entity_id
-    varchar s3_url
-    varchar file_type
-    timestamp created_at
-  }
+
   payslips {
     bigint id PK
     bigint guard_id FK
@@ -200,19 +192,23 @@ const diagram = `erDiagram
   users ||--o| agency_profiles : "has"
   users ||--o| store_profiles : "has"
   users ||--o| management_profiles : "has"
+
   agencies ||--o{ guard_profiles : "employs"
   agencies ||--o{ agency_profiles : "has staff"
   agencies ||--o{ payslips : "uploads"
+   
   stores ||--o{ checkpoints : "has"
   stores ||--o{ deployments : "hosts"
   stores ||--o{ incidents : "reports"
   stores ||--o{ visitor_logs : "logs"
   stores ||--o{ delivery_logs : "logs"
   stores ||--o{ store_profiles : "has staff"
+
   guard_profiles ||--o{ deployments : "assigned via"
   guard_profiles ||--o{ patrol_logs : "scans"
   guard_profiles ||--o{ payslips : "receives"
   guard_profiles ||--o{ guard_contributions : "tracked in"
+  
   checkpoints ||--o{ patrol_logs : "scanned at"
   incidents ||--o| incident_alerts : "has"
   incidents ||--o| incident_investigations : "has"

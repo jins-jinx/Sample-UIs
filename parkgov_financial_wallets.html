@@ -1,9 +1,27 @@
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  .pg-shell { display:flex; height:100vh; min-height:720px; font-family:'Inter',sans-serif; background:#F3F4F6; color:#111827; font-size:13px; }
 
-  /* SIDEBAR */
+  :root {
+    --ink:          #0A0F1E;
+    --float-bg:     #0F172A;
+    --float-edge:   #1E2D4A;
+    --accent:       #3B82F6;
+    --accent-glow:  rgba(59,130,246,0.18);
+    --credit:       #10B981;
+    --debit:        #F87171;
+    --warn:         #F59E0B;
+    --surface:      #F1F5F9;
+    --panel:        #FFFFFF;
+    --border:       #E2E8F0;
+    --muted:        #64748B;
+    --text:         #0F172A;
+    --text-soft:    #374151;
+  }
+
+  .pg-shell { display:flex; height:100vh; min-height:720px; font-family:'Inter',sans-serif; background:var(--surface); color:var(--text); font-size:13px; }
+
+  /* ── SIDEBAR (unchanged tokens) ── */
   .pg-sidebar { width:220px; min-width:220px; background:#fff; border-right:0.5px solid #E5E7EB; display:flex; flex-direction:column; overflow:hidden; }
   .pg-brand { padding:20px 18px 18px; border-bottom:0.5px solid #E5E7EB; display:flex; align-items:center; gap:10px; }
   .pg-brand-icon { width:30px; height:30px; background:#1A56DB; border-radius:7px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; }
@@ -16,14 +34,14 @@
   .pg-nav-item.active { background:#EFF4FF; color:#1A56DB; font-weight:600; }
   .pg-nav-left { display:flex; align-items:center; gap:9px; font-size:13px; }
   .pg-nav-left i { font-size:16px; }
-  .pg-badge { font-size:10px; font-weight:700; padding:2px 6px; border-radius:20px; background:#FEE2E2; color:#B91C1C; }
-  .pg-badge.blue { background:#DBEAFE; color:#1D4ED8; }
+  .pg-nbadge { font-size:10px; font-weight:700; padding:2px 6px; border-radius:20px; background:#FEE2E2; color:#B91C1C; }
+  .pg-nbadge.blue { background:#DBEAFE; color:#1D4ED8; }
   .pg-sidebar-footer { padding:12px 14px; border-top:0.5px solid #E5E7EB; display:flex; align-items:center; gap:9px; }
-  .pg-avatar { width:30px; height:30px; border-radius:50%; background:#1A56DB; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:700; flex-shrink:0; }
-  .pg-avatar-name { font-size:12px; font-weight:600; color:#111827; }
-  .pg-avatar-role { font-size:10px; color:#9CA3AF; }
+  .pg-sidebar-avatar { width:30px; height:30px; border-radius:50%; background:#1A56DB; display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:700; flex-shrink:0; }
+  .pg-sidebar-name { font-size:12px; font-weight:600; color:#111827; }
+  .pg-sidebar-role { font-size:10px; color:#9CA3AF; }
 
-  /* MAIN */
+  /* ── MAIN ── */
   .pg-main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
   .pg-topbar { background:#fff; border-bottom:0.5px solid #E5E7EB; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
   .pg-page-title { font-size:15px; font-weight:700; color:#111827; letter-spacing:-0.02em; }
@@ -33,105 +51,278 @@
   .pg-search i { font-size:15px; }
   .pg-icon-btn { width:34px; height:34px; border:0.5px solid #E5E7EB; border-radius:7px; background:#fff; display:flex; align-items:center; justify-content:center; color:#6B7280; cursor:pointer; position:relative; font-size:16px; }
   .pg-notif-dot { width:7px; height:7px; background:#F05252; border-radius:50%; border:1.5px solid #fff; position:absolute; top:5px; right:5px; }
-  .pg-content { flex:1; overflow-y:auto; padding:20px 24px; display:flex; flex-direction:column; gap:18px; }
+  .pg-content { flex:1; overflow-y:auto; display:flex; flex-direction:column; }
 
-  /* VIEWS */
-  .pg-view { display:none; flex-direction:column; gap:18px; }
+  /* ── VIEWS ── */
+  .pg-view { display:none; flex-direction:column; }
   .pg-view.active { display:flex; }
 
-  /* KPI */
-  .pg-kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .pg-kpi { background:#fff; border:0.5px solid #E5E7EB; border-radius:10px; padding:16px 18px; position:relative; overflow:hidden; }
-  .pg-kpi-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
-  .pg-kpi-label { font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9CA3AF; }
-  .pg-kpi-icon { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; }
-  .pg-kpi-icon.blue { background:#EFF4FF; color:#1A56DB; }
-  .pg-kpi-icon.green { background:#ECFDF5; color:#059669; }
-  .pg-kpi-icon.amber { background:#FFFBEB; color:#D97706; }
-  .pg-kpi-icon.red { background:#FEF2F2; color:#F05252; }
-  .pg-kpi-value { font-size:26px; font-weight:700; color:#111827; letter-spacing:-0.04em; line-height:1; margin-bottom:6px; }
-  .pg-kpi-delta { font-size:11px; display:flex; align-items:center; gap:3px; }
-  .pg-kpi-delta.up { color:#059669; }
-  .pg-kpi-delta.down { color:#F05252; }
-  .pg-kpi-delta.warn { color:#D97706; }
-  .pg-kpi-delta.neutral { color:#9CA3AF; }
+  /* ══════════════════════════════════
+     SIGNATURE: DARK FLOAT COMMAND PANEL
+  ══════════════════════════════════ */
+  .fw-command {
+    background: var(--float-bg);
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  /* subtle grid texture */
+  .fw-command::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  /* top-right accent glow */
+  .fw-command::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .fw-command-inner { position: relative; z-index: 1; }
+  .fw-command-eyebrow {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: rgba(148,163,184,0.8);
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .fw-command-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--credit);
+    animation: livePulse 2s infinite;
+  }
+  @keyframes livePulse {
+    0%  { box-shadow: 0 0 0 0 rgba(16,185,129,.6); }
+    70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+  .fw-command-balance {
+    font-size: 52px; font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -0.05em; color: #fff; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .fw-command-delta {
+    font-size: 12px; color: var(--credit); font-weight: 600;
+    display: flex; align-items: center; gap: 5px; margin-bottom: 22px;
+  }
+  .fw-command-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 10px;
+  }
+  .fw-kpi-chip {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 9px; padding: 13px 16px;
+    backdrop-filter: blur(4px);
+    transition: background 0.15s;
+  }
+  .fw-kpi-chip:hover { background: rgba(255,255,255,0.10); }
+  .fw-kpi-chip-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: rgba(148,163,184,0.8); margin-bottom: 6px;
+  }
+  .fw-kpi-chip-value {
+    font-size: 20px; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -0.03em; color: #fff; line-height: 1; margin-bottom: 4px;
+  }
+  .fw-kpi-chip-delta { font-size: 10.5px; display:flex; align-items:center; gap:3px; }
+  .fw-kpi-chip-delta.up   { color: var(--credit); }
+  .fw-kpi-chip-delta.warn { color: var(--warn); }
+  .fw-kpi-chip-delta.neutral { color: rgba(148,163,184,0.7); }
 
-  /* PANEL */
-  .pg-panel { background:#fff; border:0.5px solid #E5E7EB; border-radius:10px; overflow:hidden; }
-  .pg-panel-header { padding:14px 18px; border-bottom:0.5px solid #E5E7EB; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  .pg-panel-title { font-size:13px; font-weight:700; color:#111827; }
-  .pg-panel-sub { font-size:11px; color:#9CA3AF; margin-top:1px; }
+  /* ── SCROLLABLE BODY ── */
+  .fw-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
 
-  /* TABLE */
-  .pg-table { width:100%; border-collapse:collapse; }
-  .pg-table th { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#9CA3AF; padding:10px 16px; border-bottom:0.5px solid #E5E7EB; background:#F9FAFB; text-align:left; }
-  .pg-table td { padding:12px 16px; border-bottom:0.5px solid #F3F4F6; font-size:12px; color:#374151; vertical-align:middle; }
-  .pg-table tr:last-child td { border-bottom:none; }
-  .pg-table tr:hover td { background:#F9FAFB; }
-  .pg-table .mono { font-family:'JetBrains Mono',monospace; font-size:11px; color:#6B7280; }
-  .pg-table-footer { padding:10px 16px; border-top:0.5px solid #E5E7EB; display:flex; align-items:center; justify-content:space-between; font-size:11px; color:#9CA3AF; }
-  .pg-pagination { display:flex; gap:4px; }
-  .pg-page-btn { width:26px; height:26px; border-radius:5px; border:0.5px solid #E5E7EB; background:#fff; font-size:11px; font-weight:500; color:#374151; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-  .pg-page-btn.active { background:#1A56DB; color:#fff; border-color:#1A56DB; }
+  /* ── PANEL ── */
+  .fw-panel { background: var(--panel); border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .fw-panel-header { padding: 15px 20px; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .fw-panel-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .fw-panel-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
-  .pg-action { font-size:11px; font-weight:600; color:#1A56DB; cursor:pointer; }
-  .pg-action:hover { color:#1E429F; }
-  .pg-export-btn { font-size:11px; font-weight:600; padding:6px 12px; border:0.5px solid #E5E7EB; border-radius:7px; background:#fff; color:#374151; cursor:pointer; display:flex; align-items:center; gap:5px; }
+  .fw-toggle-group { display:flex; background:#F1F5F9; border-radius:6px; padding:2px; gap:1px; }
+  .fw-toggle { font-size:11px; font-weight:500; padding:4px 10px; border-radius:5px; cursor:pointer; color:var(--muted); border:none; background:transparent; }
+  .fw-toggle.active { background:#fff; color:var(--text); font-weight:700; box-shadow:0 0 0 0.5px var(--border); }
 
-  /* STATUS */
-  .pg-status { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; padding:4px 9px; border-radius:4px; }
-  .pg-status.active { background:#ECFDF5; color:#065F46; }
-  .pg-status.zero { background:#FEF2F2; color:#B91C1C; }
-  .pg-status.success { background:#ECFDF5; color:#065F46; }
-  .pg-status.pending { background:#FFFBEB; color:#B45309; }
-  .pg-status.failed { background:#FEF2F2; color:#B91C1C; }
-  .pg-status-dot { width:5px; height:5px; border-radius:50%; }
-  .active .pg-status-dot { background:#10B981; }
-  .zero .pg-status-dot { background:#F05252; }
-  .success .pg-status-dot { background:#10B981; }
-  .pending .pg-status-dot { background:#F59E0B; }
-  .failed .pg-status-dot { background:#F05252; }
+  .fw-mid-grid { display:grid; grid-template-columns: minmax(0,1.3fr) 320px; gap:14px; align-items:start; }
 
-  /* ANOMALY FLAG */
-  .pg-flag { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 7px; border-radius:4px; background:#FEF2F2; color:#B91C1C; }
+  /* ── LEADERBOARD ── */
+  .fw-leader-list { display:flex; flex-direction:column; }
+  .fw-leader-row {
+    display:flex; align-items:center; gap:12px;
+    padding:14px 20px; border-bottom:0.5px solid #F8FAFC;
+    cursor:pointer; transition:background 0.1s;
+  }
+  .fw-leader-row:last-child { border-bottom:none; }
+  .fw-leader-row:hover { background:#F8FAFC; }
 
-  /* BREADCRUMB */
-  .pg-breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:#9CA3AF; }
-  .pg-breadcrumb-link { color:#1A56DB; cursor:pointer; font-weight:500; }
-  .pg-breadcrumb-link:hover { text-decoration:underline; }
-  .pg-back-btn { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#6B7280; cursor:pointer; background:#fff; border:0.5px solid #E5E7EB; border-radius:7px; padding:6px 12px; }
-  .pg-back-btn:hover { background:#F9FAFB; color:#111827; }
+  .fw-rank-badge {
+    width:26px; height:26px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:800; flex-shrink:0;
+  }
+  .fw-rank-badge.r1 { background:linear-gradient(135deg,#F59E0B,#D97706); color:#fff; }
+  .fw-rank-badge.r2 { background:linear-gradient(135deg,#9CA3AF,#6B7280); color:#fff; }
+  .fw-rank-badge.r3 { background:linear-gradient(135deg,#CD7F32,#92400E); color:#fff; }
+  .fw-rank-badge.r4 { background:#F1F5F9; color:#64748B; }
+  .fw-rank-badge.r5 { background:#F1F5F9; color:#64748B; }
 
-  /* WALLET PROFILE */
-  .pg-wallet-profile { background:linear-gradient(135deg,#1A56DB 0%,#1E429F 100%); border-radius:10px; padding:22px 24px; color:#fff; position:relative; overflow:hidden; }
-  .pg-wallet-profile::before { content:''; position:absolute; top:-30px; right:-30px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,0.06); pointer-events:none; }
-  .pg-wallet-profile::after { content:''; position:absolute; bottom:-40px; right:60px; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.04); pointer-events:none; }
-  .pg-wallet-profile-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; opacity:0.65; margin-bottom:8px; }
-  .pg-wallet-profile-balance { font-size:38px; font-weight:800; font-family:'JetBrains Mono',monospace; letter-spacing:-0.04em; line-height:1; margin-bottom:16px; }
-  .pg-wallet-profile-meta { display:flex; gap:24px; flex-wrap:wrap; }
-  .pg-wallet-profile-item { }
-  .pg-wallet-profile-item-label { font-size:10px; font-weight:600; opacity:0.6; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
-  .pg-wallet-profile-item-value { font-size:13px; font-weight:600; }
+  .fw-user-avatar {
+    width:36px; height:36px; border-radius:50%;
+    background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:#fff; flex-shrink:0;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+  }
 
-  /* LEDGER TRANSACTION ROWS */
-  .pg-tx-type { display:inline-flex; align-items:center; gap:7px; }
-  .pg-tx-icon { width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
-  .pg-tx-icon.credit { background:#ECFDF5; color:#059669; }
-  .pg-tx-icon.debit  { background:#FEF2F2; color:#F05252; }
-  .pg-tx-amount-credit { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#059669; }
-  .pg-tx-amount-debit  { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#F05252; }
+  .fw-leader-body { flex:1; min-width:0; }
+  .fw-leader-name { font-size:12px; font-weight:600; color:var(--text); }
+  .fw-leader-meta { font-size:10.5px; color:var(--muted); margin-top:2px; }
 
-  /* DETAIL GRID */
-  .pg-detail-grid { display:grid; grid-template-columns:280px 1fr; gap:16px; align-items:start; }
-  .pg-detail-row { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:11px 18px; border-bottom:0.5px solid #F3F4F6; font-size:12px; }
-  .pg-detail-row:last-child { border-bottom:none; }
-  .pg-detail-label { font-weight:600; color:#6B7280; }
-  .pg-detail-value { color:#111827; font-weight:500; }
+  .fw-bar-track { height:4px; background:#F1F5F9; border-radius:2px; overflow:hidden; margin-top:6px; }
+  .fw-bar-fill { height:100%; border-radius:2px; background:var(--accent); transition:width 0.4s ease; }
+
+  .fw-leader-right { text-align:right; flex-shrink:0; }
+  .fw-leader-amount { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--text); }
+  .fw-leader-sub { font-size:10px; color:var(--muted); margin-top:2px; }
+
+  /* ── SIDE PANELS ── */
+  .fw-method-row { padding:0 20px; display:flex; flex-direction:column; gap:14px; padding-top:16px; padding-bottom:16px; }
+  .fw-method-item { }
+  .fw-method-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+  .fw-method-label { font-size:12px; font-weight:500; color:var(--text); display:flex; align-items:center; gap:7px; }
+  .fw-method-dot { width:8px; height:8px; border-radius:50%; }
+  .fw-method-value { font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:var(--text); }
+  .fw-method-track { height:6px; background:#F1F5F9; border-radius:3px; overflow:hidden; }
+  .fw-method-fill { height:100%; border-radius:3px; }
+  .fw-method-pct { font-size:10px; color:var(--muted); margin-top:3px; }
+
+  .fw-health-chips { padding:16px 20px; display:flex; flex-direction:column; gap:8px; }
+  .fw-health-chip { padding:10px 14px; border-radius:8px; display:flex; align-items:center; justify-content:space-between; }
+  .fw-health-chip.green { background:#ECFDF5; border:0.5px solid #A7F3D0; }
+  .fw-health-chip.amber { background:#FFFBEB; border:0.5px solid #FCD34D; }
+  .fw-health-chip.red   { background:#FEF2F2; border:0.5px solid #FCA5A5; }
+  .fw-health-chip-label { font-size:11.5px; font-weight:500; }
+  .fw-health-chip.green .fw-health-chip-label { color:#065F46; }
+  .fw-health-chip.amber .fw-health-chip-label { color:#92400E; }
+  .fw-health-chip.red   .fw-health-chip-label { color:#B91C1C; }
+  .fw-health-chip-count { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:800; }
+  .fw-health-chip.green .fw-health-chip-count { color:#059669; }
+  .fw-health-chip.amber .fw-health-chip-count { color:#D97706; }
+  .fw-health-chip.red   .fw-health-chip-count { color:#F05252; }
+
+  /* ── WALLET TABLE ── */
+  .fw-table { width:100%; border-collapse:collapse; }
+  .fw-table th { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); padding:10px 20px; border-bottom:0.5px solid var(--border); background:#F8FAFC; text-align:left; }
+  .fw-table td { padding:13px 20px; border-bottom:0.5px solid #F8FAFC; font-size:12px; color:var(--text-soft); vertical-align:middle; }
+  .fw-table tr:last-child td { border-bottom:none; }
+  .fw-table tr { cursor:pointer; transition:background 0.1s; }
+  .fw-table tr:hover td { background:#F8FAFC; }
+  .fw-table .mono { font-family:'JetBrains Mono',monospace; font-size:11px; }
+  .fw-table-footer { padding:10px 20px; border-top:0.5px solid var(--border); display:flex; align-items:center; justify-content:space-between; font-size:11px; color:var(--muted); }
+  .fw-pagination { display:flex; gap:4px; }
+  .fw-page-btn { width:26px; height:26px; border-radius:5px; border:0.5px solid var(--border); background:#fff; font-size:11px; font-weight:500; color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .fw-page-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  .fw-export-btn { font-size:11px; font-weight:600; padding:6px 12px; border:0.5px solid var(--border); border-radius:7px; background:#fff; color:var(--text); cursor:pointer; display:flex; align-items:center; gap:5px; }
+  .fw-action { font-size:11px; font-weight:600; color:var(--accent); cursor:pointer; display:flex; align-items:center; gap:3px; }
+  .fw-action:hover { color:#1D4ED8; }
+
+  /* status + flags */
+  .fw-status { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:4px 9px; border-radius:5px; }
+  .fw-status.active  { background:#ECFDF5; color:#065F46; }
+  .fw-status.dormant { background:#FEF3C7; color:#92400E; }
+  .fw-status.zero    { background:#FEF2F2; color:#B91C1C; }
+  .fw-sdot { width:5px; height:5px; border-radius:50%; }
+  .active  .fw-sdot { background:#10B981; }
+  .dormant .fw-sdot { background:#F59E0B; }
+  .zero    .fw-sdot { background:#F05252; }
+
+  .fw-flag { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 7px; border-radius:4px; margin-left:5px; }
+  .fw-flag.dormant { background:#FEF3C7; color:#92400E; }
+  .fw-flag.zero    { background:#FEF2F2; color:#B91C1C; }
+
+  /* spend rate */
+  .fw-spend-wrap { display:flex; align-items:center; gap:8px; }
+  .fw-spend-track { width:56px; height:5px; background:#F1F5F9; border-radius:3px; overflow:hidden; flex-shrink:0; }
+  .fw-spend-fill { height:100%; border-radius:3px; }
+  .fw-spend-pct { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; }
+
+  /* ── LEDGER VIEW ── */
+  .fw-ledger-content { padding:20px 24px; display:flex; flex-direction:column; gap:18px; }
+
+  .fw-back-btn { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; background:#fff; border:0.5px solid var(--border); border-radius:7px; padding:6px 12px; }
+  .fw-back-btn:hover { background:#F8FAFC; color:var(--text); }
+  .fw-breadcrumb { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .fw-breadcrumb-link { color:var(--accent); cursor:pointer; font-weight:500; }
+  .fw-breadcrumb-link:hover { text-decoration:underline; }
+
+  /* hero wallet profile — dark, same command panel treatment */
+  .fw-wallet-hero {
+    background: var(--float-bg);
+    border-radius: 12px;
+    padding: 24px 26px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .fw-wallet-hero::before {
+    content:''; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+    background-size:36px 36px; pointer-events:none;
+  }
+  .fw-wallet-hero::after {
+    content:''; position:absolute; top:-40px; right:-40px;
+    width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .fw-wallet-hero-left { position:relative; z-index:1; }
+  .fw-wallet-hero-eyebrow { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:rgba(148,163,184,0.8); margin-bottom:8px; }
+  .fw-wallet-hero-balance { font-size:40px; font-weight:800; font-family:'JetBrains Mono',monospace; letter-spacing:-0.04em; color:#fff; line-height:1; margin-bottom:6px; }
+  .fw-wallet-hero-name { font-size:14px; font-weight:600; color:rgba(255,255,255,0.7); }
+  .fw-wallet-hero-right { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; justify-content:flex-end; }
+  .fw-hero-chip { background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.12); border-radius:8px; padding:10px 14px; min-width:110px; }
+  .fw-hero-chip-label { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:rgba(148,163,184,0.75); margin-bottom:4px; }
+  .fw-hero-chip-value { font-size:14px; font-weight:700; font-family:'JetBrains Mono',monospace; color:#fff; }
+
+  .fw-detail-grid { display:grid; grid-template-columns:260px 1fr; gap:16px; align-items:start; }
+  .fw-drow { display:grid; grid-template-columns:130px 1fr; gap:12px; padding:11px 20px; border-bottom:0.5px solid #F8FAFC; font-size:12px; }
+  .fw-drow:last-child { border-bottom:none; }
+  .fw-drow-label { font-weight:600; color:var(--muted); }
+  .fw-drow-value { color:var(--text); font-weight:500; }
+
+  .fw-tx-icon { width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .fw-tx-icon.credit { background:#ECFDF5; color:#059669; }
+  .fw-tx-icon.debit  { background:#FEF2F2; color:#F87171; }
+  .fw-tx-credit { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#059669; }
+  .fw-tx-debit  { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#F87171; }
+
+  .fw-tx-status { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:3px 8px; border-radius:4px; }
+  .fw-tx-status.success { background:#ECFDF5; color:#065F46; }
+  .fw-tx-status.pending { background:#FFFBEB; color:#B45309; }
+  .fw-tx-status.failed  { background:#FEF2F2; color:#B91C1C; }
+  .fw-tx-sdot { width:4px; height:4px; border-radius:50%; }
+  .success .fw-tx-sdot { background:#10B981; }
+  .pending .fw-tx-sdot { background:#F59E0B; }
+  .failed  .fw-tx-sdot { background:#F05252; }
 </style>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
 <div class="pg-shell">
+
+  <!-- SIDEBAR -->
   <aside class="pg-sidebar">
     <div class="pg-brand">
       <div class="pg-brand-icon"><i class="ti ti-parking"></i></div>
@@ -142,21 +333,22 @@
       <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-layout-dashboard"></i> Dashboard</div></div>
       <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-map-pin"></i> Enforcement Map</div></div>
       <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-building"></i> Location Profiles</div></div>
-      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-alert-triangle"></i> Violations</div><span class="pg-badge">89</span></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-alert-triangle"></i> Violations</div><span class="pg-nbadge">89</span></div>
       <div class="pg-nav-label">Finance</div>
       <div class="pg-nav-item active"><div class="pg-nav-left"><i class="ti ti-wallet"></i> Financial Wallets</div></div>
-      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-chart-bar"></i> Analytics</div><span class="pg-badge blue">New</span></div>
+      <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-chart-bar"></i> Analytics</div><span class="pg-nbadge blue">New</span></div>
       <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-file-invoice"></i> Reports</div></div>
       <div class="pg-nav-label">System</div>
       <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-users"></i> Users</div></div>
       <div class="pg-nav-item"><div class="pg-nav-left"><i class="ti ti-settings"></i> Settings</div></div>
     </nav>
     <div class="pg-sidebar-footer">
-      <div class="pg-avatar">RA</div>
-      <div><div class="pg-avatar-name">Rico A.</div><div class="pg-avatar-role">System Admin</div></div>
+      <div class="pg-sidebar-avatar">RA</div>
+      <div><div class="pg-sidebar-name">Rico A.</div><div class="pg-sidebar-role">System Admin</div></div>
     </div>
   </aside>
 
+  <!-- MAIN -->
   <div class="pg-main">
     <header class="pg-topbar">
       <div>
@@ -164,7 +356,7 @@
         <div class="pg-page-sub">18 JUN 2026 // 09:13 · NODE: METRO_MANILA · STATUS: ACTIVE</div>
       </div>
       <div class="pg-topbar-right">
-        <div class="pg-search"><i class="ti ti-search"></i> Search wallet, user…</div>
+        <div class="pg-search"><i class="ti ti-search"></i> Search user, wallet…</div>
         <div class="pg-icon-btn"><i class="ti ti-bell"></i><div class="pg-notif-dot"></div></div>
         <div class="pg-icon-btn"><i class="ti ti-help"></i></div>
       </div>
@@ -172,235 +364,400 @@
 
     <div class="pg-content">
 
-      <!-- LIST VIEW -->
+      <!-- ══════════ LIST VIEW ══════════ -->
       <div class="pg-view active" id="view-list">
-        <div class="pg-kpi-grid">
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Total Float</div><div class="pg-kpi-icon green"><i class="ti ti-cash"></i></div></div>
-            <div class="pg-kpi-value">₱4,590</div>
-            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> Across all active wallets</div>
-          </div>
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Active Wallets</div><div class="pg-kpi-icon blue"><i class="ti ti-wallet"></i></div></div>
-            <div class="pg-kpi-value">3</div>
-            <div class="pg-kpi-delta warn"><i class="ti ti-alert-circle" style="font-size:11px"></i> 1 zero-balance flagged</div>
-          </div>
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Today's Topups</div><div class="pg-kpi-icon green"><i class="ti ti-arrow-bar-to-up"></i></div></div>
-            <div class="pg-kpi-value">₱1,500</div>
-            <div class="pg-kpi-delta up"><i class="ti ti-trending-up" style="font-size:11px"></i> 2 topups processed</div>
-          </div>
-          <div class="pg-kpi">
-            <div class="pg-kpi-top"><div class="pg-kpi-label">Today's Transactions</div><div class="pg-kpi-icon blue"><i class="ti ti-arrows-exchange"></i></div></div>
-            <div class="pg-kpi-value">7</div>
-            <div class="pg-kpi-delta neutral"><i class="ti ti-minus" style="font-size:11px"></i> Across all wallets</div>
-          </div>
-        </div>
 
-        <div class="pg-panel">
-          <div class="pg-panel-header">
-            <div><div class="pg-panel-title">All Wallets</div><div class="pg-panel-sub">Sorted by balance · click to view full ledger</div></div>
-            <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
-          </div>
-          <table class="pg-table">
-            <thead>
-              <tr><th>User</th><th>Balance</th><th>Last Topup</th><th>Last Transaction</th><th>Status</th><th>Action</th></tr>
-            </thead>
-            <tbody id="walletTableBody"></tbody>
-          </table>
-          <div class="pg-table-footer">
-            <span id="walletCount">—</span>
-            <div class="pg-pagination">
-              <div class="pg-page-btn"><i class="ti ti-chevron-left" style="font-size:11px"></i></div>
-              <div class="pg-page-btn active">1</div>
-              <div class="pg-page-btn"><i class="ti ti-chevron-right" style="font-size:11px"></i></div>
+        <!-- SIGNATURE: DARK FLOAT COMMAND PANEL -->
+        <div class="fw-command">
+          <div class="fw-command-inner">
+            <div class="fw-command-eyebrow"><div class="fw-command-eyebrow-dot"></div> Live Float Monitor · Updated just now</div>
+            <div class="fw-command-balance">₱4,590.00</div>
+            <div class="fw-command-delta"><i class="ti ti-trending-up" style="font-size:14px;"></i> +₱1,500 from today's topups · float up 49% since yesterday</div>
+            <div class="fw-command-kpis">
+              <div class="fw-kpi-chip">
+                <div class="fw-kpi-chip-label">Avg Balance / Wallet</div>
+                <div class="fw-kpi-chip-value">₱1,148</div>
+                <div class="fw-kpi-chip-delta neutral"><i class="ti ti-minus" style="font-size:10px;"></i> Across 4 wallets</div>
+              </div>
+              <div class="fw-kpi-chip">
+                <div class="fw-kpi-chip-label">Avg Topup Amount</div>
+                <div class="fw-kpi-chip-value">₱1,025</div>
+                <div class="fw-kpi-chip-delta up"><i class="ti ti-trending-up" style="font-size:10px;"></i> ATV +8% vs last month</div>
+              </div>
+              <div class="fw-kpi-chip">
+                <div class="fw-kpi-chip-label">Dormant Wallets</div>
+                <div class="fw-kpi-chip-value">1</div>
+                <div class="fw-kpi-chip-delta warn"><i class="ti ti-alert-circle" style="font-size:10px;"></i> No activity 14+ days</div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- LEDGER VIEW -->
-      <div class="pg-view" id="view-ledger">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="pg-back-btn" onclick="walletNav.back()"><i class="ti ti-arrow-left" style="font-size:13px"></i> All Wallets</div>
-          <div class="pg-breadcrumb">
-            <span class="pg-breadcrumb-link" onclick="walletNav.back()">Financial Wallets</span>
-            <i class="ti ti-chevron-right" style="font-size:12px"></i>
-            <span style="color:#374151;font-weight:600;" id="ledgerBreadcrumb">—</span>
-          </div>
-        </div>
+        <!-- MID CONTENT -->
+        <div class="fw-body">
+          <div class="fw-mid-grid">
 
-        <div class="pg-wallet-profile" id="walletProfileCard"></div>
-
-        <div class="pg-detail-grid">
-          <div class="pg-panel">
-            <div class="pg-panel-header"><div><div class="pg-panel-title">Wallet Info</div><div class="pg-panel-sub">Linked account details</div></div></div>
-            <div id="walletInfoRows"></div>
-          </div>
-          <div>
-            <div class="pg-panel">
-              <div class="pg-panel-header">
-                <div><div class="pg-panel-title">Transaction Ledger</div><div class="pg-panel-sub" id="ledgerSub">—</div></div>
-                <button class="pg-export-btn"><i class="ti ti-download" style="font-size:13px"></i> Export</button>
+            <!-- LEADERBOARD -->
+            <div class="fw-panel">
+              <div class="fw-panel-header">
+                <div>
+                  <div class="fw-panel-title">Top Topup Users</div>
+                  <div class="fw-panel-sub" id="leaderSub">Ranked by total topped up · 30 days</div>
+                </div>
+                <div class="fw-toggle-group">
+                  <button class="fw-toggle" onclick="leaderboard.set(7,this)">7D</button>
+                  <button class="fw-toggle active" onclick="leaderboard.set(30,this)">30D</button>
+                </div>
               </div>
-              <table class="pg-table">
-                <thead><tr><th>Tx No.</th><th>Type</th><th>Reference</th><th>Method</th><th>Amount</th><th>Status</th><th>Date & Time</th></tr></thead>
+              <div class="fw-leader-list" id="leaderList"></div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div style="display:flex;flex-direction:column;gap:14px;">
+
+              <!-- TOPUP METHOD -->
+              <div class="fw-panel">
+                <div class="fw-panel-header"><div><div class="fw-panel-title">Topup Method Split</div><div class="fw-panel-sub">By payment channel · 30 days</div></div></div>
+                <div class="fw-method-row">
+                  <div class="fw-method-item">
+                    <div class="fw-method-meta">
+                      <span class="fw-method-label"><span class="fw-method-dot" style="background:#3B82F6;"></span>GCash</span>
+                      <span class="fw-method-value">₱5,800</span>
+                    </div>
+                    <div class="fw-method-track"><div class="fw-method-fill" style="width:58%;background:#3B82F6;"></div></div>
+                    <div class="fw-method-pct">58% of channel volume</div>
+                  </div>
+                  <div class="fw-method-item">
+                    <div class="fw-method-meta">
+                      <span class="fw-method-label"><span class="fw-method-dot" style="background:#10B981;"></span>Maya</span>
+                      <span class="fw-method-value">₱2,500</span>
+                    </div>
+                    <div class="fw-method-track"><div class="fw-method-fill" style="width:25%;background:#10B981;"></div></div>
+                    <div class="fw-method-pct">25% of channel volume</div>
+                  </div>
+                  <div class="fw-method-item">
+                    <div class="fw-method-meta">
+                      <span class="fw-method-label"><span class="fw-method-dot" style="background:#F59E0B;"></span>Bank Transfer</span>
+                      <span class="fw-method-value">₱1,700</span>
+                    </div>
+                    <div class="fw-method-track"><div class="fw-method-fill" style="width:17%;background:#F59E0B;"></div></div>
+                    <div class="fw-method-pct">17% of channel volume</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FLOAT HEALTH -->
+              <div class="fw-panel">
+                <div class="fw-panel-header"><div><div class="fw-panel-title">Float Health</div><div class="fw-panel-sub">Balance distribution across wallets</div></div></div>
+                <div class="fw-health-chips">
+                  <div class="fw-health-chip green">
+                    <span class="fw-health-chip-label">High balance (≥ ₱1,000)</span>
+                    <span class="fw-health-chip-count">2</span>
+                  </div>
+                  <div class="fw-health-chip amber">
+                    <span class="fw-health-chip-label">Low balance (₱1 – ₱999)</span>
+                    <span class="fw-health-chip-count">1</span>
+                  </div>
+                  <div class="fw-health-chip red">
+                    <span class="fw-health-chip-label">Zero balance</span>
+                    <span class="fw-health-chip-count">1</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- WALLET HEALTH TABLE -->
+          <div class="fw-panel">
+            <div class="fw-panel-header">
+              <div><div class="fw-panel-title">Wallet Health</div><div class="fw-panel-sub">All wallets · sorted by balance · click any row to view ledger</div></div>
+              <button class="fw-export-btn"><i class="ti ti-download" style="font-size:13px;"></i> Export</button>
+            </div>
+            <table class="fw-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Balance</th>
+                  <th>Topped Up (30d)</th>
+                  <th>Topups (30d)</th>
+                  <th>Spend Rate</th>
+                  <th>Last Activity</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="walletTableBody"></tbody>
+            </table>
+            <div class="fw-table-footer">
+              <span id="walletCount">—</span>
+              <div class="fw-pagination">
+                <div class="fw-page-btn"><i class="ti ti-chevron-left" style="font-size:11px;"></i></div>
+                <div class="fw-page-btn active">1</div>
+                <div class="fw-page-btn"><i class="ti ti-chevron-right" style="font-size:11px;"></i></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /view-list -->
+
+      <!-- ══════════ LEDGER VIEW ══════════ -->
+      <div class="pg-view" id="view-ledger">
+        <div class="fw-ledger-content">
+
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="fw-back-btn" onclick="walletNav.back()"><i class="ti ti-arrow-left" style="font-size:13px;"></i> All Wallets</div>
+            <div class="fw-breadcrumb">
+              <span class="fw-breadcrumb-link" onclick="walletNav.back()">Financial Wallets</span>
+              <i class="ti ti-chevron-right" style="font-size:12px;"></i>
+              <span style="color:var(--text);font-weight:600;" id="ledgerBreadcrumb">—</span>
+            </div>
+          </div>
+
+          <!-- Dark wallet hero -->
+          <div class="fw-wallet-hero" id="walletHero"></div>
+
+          <div class="fw-detail-grid">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="fw-panel">
+                <div class="fw-panel-header"><div><div class="fw-panel-title">Account Info</div></div></div>
+                <div id="walletInfoRows"></div>
+              </div>
+              <div class="fw-panel">
+                <div class="fw-panel-header"><div><div class="fw-panel-title">30-Day Summary</div></div></div>
+                <div id="walletSummaryRows"></div>
+              </div>
+            </div>
+
+            <div class="fw-panel">
+              <div class="fw-panel-header">
+                <div><div class="fw-panel-title">Transaction Ledger</div><div class="fw-panel-sub" id="ledgerSub">—</div></div>
+                <button class="fw-export-btn"><i class="ti ti-download" style="font-size:13px;"></i> Export</button>
+              </div>
+              <table class="fw-table">
+                <thead><tr><th>Tx No.</th><th>Type</th><th>Reference</th><th>Method</th><th>Amount</th><th>Status</th><th>Date &amp; Time</th></tr></thead>
                 <tbody id="ledgerTableBody"></tbody>
               </table>
-              <div class="pg-table-footer"><span id="ledgerCount">—</span></div>
+              <div class="fw-table-footer"><span id="ledgerCount">—</span></div>
             </div>
           </div>
+
         </div>
-      </div>
+      </div><!-- /view-ledger -->
 
     </div>
   </div>
 </div>
 
 <script>
-  // Maps to: wallets (id, user_id, balance), wallet_topups, transactions
   const wallets = [
-    {
-      id: 1, user: 'Juan Dela Peña', email: 'juan.delapena@gmail.com', phone: '+63 917 890 1234',
-      balance: 2350, lastTopup: 'Jun 18, 2026', lastTx: 'Jun 18, 2026 · 08:15 AM',
-      transactions: [
-        { no:'TXN-20260618-001', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:1000, status:'success', date:'Jun 18, 2026 · 07:00 AM' },
-        { no:'TXN-20260618-002', type:'Parking Payment', dir:'debit', ref:'Session #PS-4412 · Mabuhay St', refType:'parking_session', method:'Wallet', amount:80, status:'success', date:'Jun 18, 2026 · 08:15 AM' },
-        { no:'TXN-20260617-008', type:'Parking Payment', dir:'debit', ref:'Session #PS-4388 · Rizal Ave', refType:'parking_session', method:'Wallet', amount:125, status:'success', date:'Jun 17, 2026 · 04:00 PM' },
-        { no:'TXN-20260617-003', type:'Topup', dir:'credit', ref:'Topup via Maya', refType:'wallet_topup', method:'Maya', amount:500, status:'success', date:'Jun 17, 2026 · 09:00 AM' },
-        { no:'TXN-20260615-011', type:'Fine Payment', dir:'debit', ref:'Violation #v_98217 · Loading Zone', refType:'traffic_violation', method:'Wallet', amount:3000, status:'success', date:'Jun 15, 2026 · 02:30 PM' },
-        { no:'TXN-20260614-007', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:5000, status:'success', date:'Jun 14, 2026 · 10:00 AM' },
-      ]
-    },
-    {
-      id: 2, user: 'Maria Lopez', email: 'maria.lopez@gmail.com', phone: '+63 918 901 2345',
-      balance: 1900, lastTopup: 'Jun 17, 2026', lastTx: 'Jun 18, 2026 · 07:22 AM',
-      transactions: [
-        { no:'TXN-20260618-003', type:'Parking Payment', dir:'debit', ref:'Session #PS-4415 · Mabuhay St', refType:'parking_session', method:'Wallet', amount:40, status:'success', date:'Jun 18, 2026 · 07:22 AM' },
-        { no:'TXN-20260617-005', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:500, status:'success', date:'Jun 17, 2026 · 08:00 AM' },
-        { no:'TXN-20260616-009', type:'Parking Payment', dir:'debit', ref:'Session #PS-4377 · Matulungin St', refType:'parking_session', method:'Wallet', amount:30, status:'success', date:'Jun 16, 2026 · 11:00 AM' },
-        { no:'TXN-20260614-002', type:'Topup', dir:'credit', ref:'Topup via Maya', refType:'wallet_topup', method:'Maya', amount:2000, status:'success', date:'Jun 14, 2026 · 09:00 AM' },
-      ]
-    },
-    {
-      id: 3, user: 'Pedro Ramos', email: 'pedro.ramos@gmail.com', phone: '+63 919 012 3456',
-      balance: 340, lastTopup: 'Jun 10, 2026', lastTx: 'Jun 18, 2026 · 03:05 AM',
-      transactions: [
-        { no:'TXN-20260618-004', type:'Parking Payment', dir:'debit', ref:'Session #PS-4410 · Mabuhay St', refType:'parking_session', method:'Wallet', amount:120, status:'success', date:'Jun 18, 2026 · 03:05 AM' },
-        { no:'TXN-20260615-006', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:300, status:'success', date:'Jun 15, 2026 · 06:00 PM' },
-        { no:'TXN-20260612-001', type:'Parking Payment', dir:'debit', ref:'Session #PS-4360 · Rizal Ave', refType:'parking_session', method:'Wallet', amount:200, status:'success', date:'Jun 12, 2026 · 02:00 PM' },
-        { no:'TXN-20260610-003', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:1000, status:'pending', date:'Jun 10, 2026 · 10:00 AM' },
-      ]
-    },
-    {
-      id: 4, user: 'Ana Santos', email: 'ana.santos@gmail.com', phone: '+63 920 123 4567',
-      balance: 0, lastTopup: 'May 30, 2026', lastTx: 'Jun 06, 2026 · 02:10 PM',
-      transactions: [
-        { no:'TXN-20260606-007', type:'Parking Payment', dir:'debit', ref:'Session #PS-4290 · Rizal Ave', refType:'parking_session', method:'Wallet', amount:75, status:'success', date:'Jun 06, 2026 · 02:10 PM' },
-        { no:'TXN-20260530-002', type:'Topup', dir:'credit', ref:'Topup via GCash', refType:'wallet_topup', method:'GCash', amount:200, status:'success', date:'May 30, 2026 · 09:30 AM' },
-        { no:'TXN-20260528-005', type:'Parking Payment', dir:'debit', ref:'Session #PS-4210 · Abad Santos', refType:'parking_session', method:'Wallet', amount:180, status:'success', date:'May 28, 2026 · 11:00 AM' },
-      ]
-    },
+    { id:1, user:'Juan Dela Peña', email:'juan.delapena@gmail.com', phone:'+63 917 890 1234',
+      balance:2350, lastActivity:'Jun 18, 2026', daysSinceActivity:0,
+      topup30d:6500, topupCount30d:4, topup7d:1000, topupCount7d:1,
+      totalSpent30d:4150, spendRate:64,
+      transactions:[
+        {no:'TXN-20260618-001',type:'Topup',dir:'credit',ref:'Topup via GCash',refType:'wallet_topup',method:'GCash',amount:1000,status:'success',date:'Jun 18, 2026 · 07:00 AM'},
+        {no:'TXN-20260618-002',type:'Parking Payment',dir:'debit',ref:'Session #PS-4412 · Mabuhay St',refType:'parking_session',method:'Wallet',amount:80,status:'success',date:'Jun 18, 2026 · 08:15 AM'},
+        {no:'TXN-20260617-008',type:'Parking Payment',dir:'debit',ref:'Session #PS-4388 · Rizal Ave',refType:'parking_session',method:'Wallet',amount:125,status:'success',date:'Jun 17, 2026 · 04:00 PM'},
+        {no:'TXN-20260617-003',type:'Topup',dir:'credit',ref:'Topup via Maya',refType:'wallet_topup',method:'Maya',amount:500,status:'success',date:'Jun 17, 2026 · 09:00 AM'},
+        {no:'TXN-20260615-011',type:'Fine Payment',dir:'debit',ref:'Violation #v_98217 · Loading Zone',refType:'traffic_violation',method:'Wallet',amount:3000,status:'success',date:'Jun 15, 2026 · 02:30 PM'},
+        {no:'TXN-20260614-007',type:'Topup',dir:'credit',ref:'Topup via GCash',refType:'wallet_topup',method:'GCash',amount:5000,status:'success',date:'Jun 14, 2026 · 10:00 AM'},
+      ]},
+    { id:2, user:'Maria Lopez', email:'maria.lopez@gmail.com', phone:'+63 918 901 2345',
+      balance:1900, lastActivity:'Jun 18, 2026', daysSinceActivity:0,
+      topup30d:2500, topupCount30d:2, topup7d:500, topupCount7d:1,
+      totalSpent30d:600, spendRate:24,
+      transactions:[
+        {no:'TXN-20260618-003',type:'Parking Payment',dir:'debit',ref:'Session #PS-4415 · Mabuhay St',refType:'parking_session',method:'Wallet',amount:40,status:'success',date:'Jun 18, 2026 · 07:22 AM'},
+        {no:'TXN-20260617-005',type:'Topup',dir:'credit',ref:'Topup via GCash',refType:'wallet_topup',method:'GCash',amount:500,status:'success',date:'Jun 17, 2026 · 08:00 AM'},
+        {no:'TXN-20260616-009',type:'Parking Payment',dir:'debit',ref:'Session #PS-4377 · Matulungin St',refType:'parking_session',method:'Wallet',amount:30,status:'success',date:'Jun 16, 2026 · 11:00 AM'},
+        {no:'TXN-20260614-002',type:'Topup',dir:'credit',ref:'Topup via Maya',refType:'wallet_topup',method:'Maya',amount:2000,status:'success',date:'Jun 14, 2026 · 09:00 AM'},
+      ]},
+    { id:3, user:'Pedro Ramos', email:'pedro.ramos@gmail.com', phone:'+63 919 012 3456',
+      balance:340, lastActivity:'Jun 18, 2026', daysSinceActivity:0,
+      topup30d:1300, topupCount30d:2, topup7d:300, topupCount7d:1,
+      totalSpent30d:960, spendRate:74,
+      transactions:[
+        {no:'TXN-20260618-004',type:'Parking Payment',dir:'debit',ref:'Session #PS-4410 · Mabuhay St',refType:'parking_session',method:'Wallet',amount:120,status:'success',date:'Jun 18, 2026 · 03:05 AM'},
+        {no:'TXN-20260615-006',type:'Topup',dir:'credit',ref:'Topup via GCash',refType:'wallet_topup',method:'GCash',amount:300,status:'success',date:'Jun 15, 2026 · 06:00 PM'},
+        {no:'TXN-20260612-001',type:'Parking Payment',dir:'debit',ref:'Session #PS-4360 · Rizal Ave',refType:'parking_session',method:'Wallet',amount:200,status:'success',date:'Jun 12, 2026 · 02:00 PM'},
+        {no:'TXN-20260610-003',type:'Topup',dir:'credit',ref:'Topup via GCash',refType:'wallet_topup',method:'GCash',amount:1000,status:'pending',date:'Jun 10, 2026 · 10:00 AM'},
+      ]},
+    { id:4, user:'Ana Santos', email:'ana.santos@gmail.com', phone:'+63 920 123 4567',
+      balance:0, lastActivity:'Jun 01, 2026', daysSinceActivity:17,
+      topup30d:200, topupCount30d:1, topup7d:0, topupCount7d:0,
+      totalSpent30d:255, spendRate:100,
+      transactions:[
+        {no:'TXN-20260606-007',type:'Parking Payment',dir:'debit',ref:'Session #PS-4290 · Rizal Ave',refType:'parking_session',method:'Wallet',amount:75,status:'success',date:'Jun 06, 2026 · 02:10 PM'},
+        {no:'TXN-20260530-002',type:'Topup',dir:'credit',ref:'Topup via GCash',refType:'wallet_topup',method:'GCash',amount:200,status:'success',date:'May 30, 2026 · 09:30 AM'},
+        {no:'TXN-20260528-005',type:'Parking Payment',dir:'debit',ref:'Session #PS-4210 · Abad Santos',refType:'parking_session',method:'Wallet',amount:180,status:'success',date:'May 28, 2026 · 11:00 AM'},
+      ]},
   ];
 
-  const refTypeLabel = { parking_session:'Parking Session', traffic_violation:'Violation Fine', wallet_topup:'Wallet Topup' };
+  const refTypeLabel={parking_session:'Parking Session',traffic_violation:'Violation Fine',wallet_topup:'Wallet Topup'};
+  function initials(n){return n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();}
+  function walletStatus(w){return w.balance===0?'zero':w.daysSinceActivity>=14?'dormant':'active';}
+  function statusLabel(s){return{active:'Active',dormant:'Dormant',zero:'Zero Bal'}[s]||s;}
+  function spendColor(r){return r>=70?'#F87171':r>=40?'#F59E0B':'#3B82F6';}
 
-  function initials(name) { return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
-
-  // Render wallet list
-  const tbody = document.getElementById('walletTableBody');
-  wallets.forEach(w => {
-    const isZero = w.balance === 0;
-    const tr = document.createElement('tr');
-    tr.style.cursor = 'pointer';
-    tr.onclick = () => walletNav.drill(w);
-    tr.innerHTML = `
-      <td>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:#EFF4FF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1A56DB;flex-shrink:0;">${initials(w.user)}</div>
-          <div>
-            <div style="font-weight:600;color:#111827;">${w.user}</div>
-            <div style="font-size:10.5px;color:#9CA3AF;">${w.email}</div>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:${isZero?'#F05252':'#111827'};">₱${w.balance.toLocaleString()}.00</span>
-          ${isZero ? '<span class="pg-flag"><i class="ti ti-alert-triangle" style="font-size:11px"></i> Zero Balance</span>' : ''}
-        </div>
-      </td>
-      <td class="mono">${w.lastTopup}</td>
-      <td class="mono">${w.lastTx}</td>
-      <td><span class="pg-status ${isZero?'zero':'active'}"><span class="pg-status-dot"></span>${isZero?'Flagged':'Active'}</span></td>
-      <td><span class="pg-action">View Ledger →</span></td>
-    `;
-    tbody.appendChild(tr);
-  });
-  document.getElementById('walletCount').textContent = `Showing ${wallets.length} wallets`;
-
-  const walletNav = {
-    drill(w) {
-      const isZero = w.balance === 0;
-      document.getElementById('topbarTitle').textContent = 'Financial Wallets › ' + w.user;
-      document.getElementById('ledgerBreadcrumb').textContent = w.user;
-
-      // Profile card
-      document.getElementById('walletProfileCard').innerHTML = `
-        <div class="pg-wallet-profile-label">Wallet Balance</div>
-        <div class="pg-wallet-profile-balance">₱${w.balance.toLocaleString()}.00</div>
-        <div class="pg-wallet-profile-meta">
-          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">User</div><div class="pg-wallet-profile-item-value">${w.user}</div></div>
-          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">Last Topup</div><div class="pg-wallet-profile-item-value">${w.lastTopup}</div></div>
-          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">Last Transaction</div><div class="pg-wallet-profile-item-value">${w.lastTx}</div></div>
-          <div class="pg-wallet-profile-item"><div class="pg-wallet-profile-item-label">Status</div><div class="pg-wallet-profile-item-value">${isZero ? '⚠ Zero Balance — Flagged' : '● Active'}</div></div>
-        </div>
-      `;
-
-      // Info rows
-      document.getElementById('walletInfoRows').innerHTML = `
-        <div class="pg-detail-row"><div class="pg-detail-label">Full Name</div><div class="pg-detail-value">${w.user}</div></div>
-        <div class="pg-detail-row"><div class="pg-detail-label">Email</div><div class="pg-detail-value">${w.email}</div></div>
-        <div class="pg-detail-row"><div class="pg-detail-label">Phone</div><div class="pg-detail-value">${w.phone}</div></div>
-        <div class="pg-detail-row"><div class="pg-detail-label">Total Transactions</div><div class="pg-detail-value">${w.transactions.length}</div></div>
-        <div class="pg-detail-row"><div class="pg-detail-label">Current Balance</div><div class="pg-detail-value" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${isZero?'#F05252':'#059669'};">₱${w.balance.toLocaleString()}.00</div></div>
-      `;
-
-      // Ledger
-      const ltbody = document.getElementById('ledgerTableBody');
-      ltbody.innerHTML = '';
-      w.transactions.forEach(tx => {
-        const isCredit = tx.dir === 'credit';
-        ltbody.innerHTML += `
-          <tr>
-            <td class="mono">${tx.no}</td>
-            <td>
-              <div class="pg-tx-type">
-                <div class="pg-tx-icon ${tx.dir}"><i class="ti ti-${isCredit?'arrow-bar-to-up':'arrow-bar-to-down'}"></i></div>
-                <div>
-                  <div style="font-weight:600;color:#111827;font-size:12px;">${tx.type}</div>
-                  <div style="font-size:10px;color:#9CA3AF;">${refTypeLabel[tx.refType]||tx.refType}</div>
-                </div>
-              </div>
-            </td>
-            <td style="font-size:11px;color:#6B7280;max-width:160px;">${tx.ref}</td>
-            <td class="mono">${tx.method}</td>
-            <td class="${isCredit?'pg-tx-amount-credit':'pg-tx-amount-debit'}">${isCredit?'+':'-'}₱${tx.amount.toLocaleString()}.00</td>
-            <td><span class="pg-status ${tx.status}"><span class="pg-status-dot"></span>${tx.status.charAt(0).toUpperCase()+tx.status.slice(1)}</span></td>
-            <td class="mono">${tx.date}</td>
-          </tr>`;
+  // ── LEADERBOARD ──
+  const leaderboard={
+    days:30,
+    set(d,btn){
+      this.days=d;
+      document.querySelectorAll('.fw-toggle').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('leaderSub').textContent=`Ranked by total topped up · ${d} days`;
+      this.render();
+    },
+    render(){
+      const key=this.days===7?'topup7d':'topup30d';
+      const cntKey=this.days===7?'topupCount7d':'topupCount30d';
+      const sorted=[...wallets].sort((a,b)=>b[key]-a[key]).slice(0,5);
+      const maxVal=sorted[0]?.[key]||1;
+      const list=document.getElementById('leaderList');
+      list.innerHTML='';
+      sorted.forEach((w,i)=>{
+        const pct=Math.round((w[key]/maxVal)*100);
+        const avg=w[cntKey]?Math.round(w[key]/w[cntKey]).toLocaleString():'—';
+        list.innerHTML+=`
+          <div class="fw-leader-row" onclick="walletNav.drill(wallets.find(x=>x.id===${w.id}))">
+            <div class="fw-rank-badge r${i+1}">${i+1}</div>
+            <div class="fw-user-avatar">${initials(w.user)}</div>
+            <div class="fw-leader-body">
+              <div class="fw-leader-name">${w.user}</div>
+              <div class="fw-leader-meta">${w[cntKey]} topup${w[cntKey]!==1?'s':''} · ₱${avg} avg each</div>
+              <div class="fw-bar-track"><div class="fw-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="fw-leader-right">
+              <div class="fw-leader-amount">₱${w[key].toLocaleString()}</div>
+              <div class="fw-leader-sub">total topped</div>
+            </div>
+          </div>`;
       });
-      document.getElementById('ledgerSub').textContent = w.transactions.length + ' transactions';
-      document.getElementById('ledgerCount').textContent = `Showing ${w.transactions.length} transactions`;
+    }
+  };
+
+  // ── WALLET TABLE ──
+  function renderWalletTable(){
+    const sorted=[...wallets].sort((a,b)=>b.balance-a.balance);
+    const tbody=document.getElementById('walletTableBody');
+    tbody.innerHTML='';
+    sorted.forEach(w=>{
+      const st=walletStatus(w);
+      const sr=w.spendRate;
+      const src=spendColor(sr);
+      const tr=document.createElement('tr');
+      tr.onclick=()=>walletNav.drill(w);
+      tr.innerHTML=`
+        <td>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#1D4ED8);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 2px 6px rgba(59,130,246,0.25);">${initials(w.user)}</div>
+            <div>
+              <div style="font-weight:600;color:var(--text);">${w.user}</div>
+              <div style="font-size:10.5px;color:var(--muted);">${w.email}</div>
+            </div>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:800;color:${w.balance===0?'#F87171':'var(--text)'};">₱${w.balance.toLocaleString()}.00</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text);">₱${w.topup30d.toLocaleString()}</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text);">${w.topupCount30d}×</td>
+        <td>
+          <div class="fw-spend-wrap">
+            <div class="fw-spend-track"><div class="fw-spend-fill" style="width:${sr}%;background:${src};"></div></div>
+            <span class="fw-spend-pct" style="color:${src};">${sr}%</span>
+          </div>
+        </td>
+        <td class="mono">${w.lastActivity}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="fw-status ${st}"><span class="fw-sdot"></span>${statusLabel(st)}</span>
+            ${st==='dormant'?`<span class="fw-flag dormant"><i class="ti ti-moon" style="font-size:10px;"></i> ${w.daysSinceActivity}d</span>`:''}
+            ${st==='zero'?`<span class="fw-flag zero"><i class="ti ti-alert-triangle" style="font-size:10px;"></i> Zero</span>`:''}
+          </div>
+        </td>
+        <td><span class="fw-action">Ledger <i class="ti ti-arrow-right" style="font-size:11px;"></i></span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+    document.getElementById('walletCount').textContent=`${sorted.length} wallets`;
+  }
+
+  // ── DRILL-DOWN ──
+  const walletNav={
+    drill(w){
+      const st=walletStatus(w);
+      const src=spendColor(w.spendRate);
+      document.getElementById('topbarTitle').textContent='Financial Wallets › '+w.user;
+      document.getElementById('ledgerBreadcrumb').textContent=w.user;
+
+      document.getElementById('walletHero').innerHTML=`
+        <div class="fw-wallet-hero-left">
+          <div class="fw-wallet-hero-eyebrow">Wallet Balance</div>
+          <div class="fw-wallet-hero-balance">₱${w.balance.toLocaleString()}.00</div>
+          <div class="fw-wallet-hero-name">${w.user} · ${w.email}</div>
+        </div>
+        <div class="fw-wallet-hero-right">
+          <div class="fw-hero-chip"><div class="fw-hero-chip-label">Topped (30d)</div><div class="fw-hero-chip-value">₱${w.topup30d.toLocaleString()}</div></div>
+          <div class="fw-hero-chip"><div class="fw-hero-chip-label">Spend Rate</div><div class="fw-hero-chip-value">${w.spendRate}%</div></div>
+          <div class="fw-hero-chip"><div class="fw-hero-chip-label">Last Activity</div><div class="fw-hero-chip-value">${w.lastActivity}</div></div>
+          <div class="fw-hero-chip"><div class="fw-hero-chip-label">Status</div><div class="fw-hero-chip-value">${st==='dormant'?'⚠ Dormant':st==='zero'?'⚠ Zero Bal':'● Active'}</div></div>
+        </div>
+      `;
+
+      document.getElementById('walletInfoRows').innerHTML=`
+        <div class="fw-drow"><div class="fw-drow-label">Full Name</div><div class="fw-drow-value">${w.user}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Email</div><div class="fw-drow-value">${w.email}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Phone</div><div class="fw-drow-value">${w.phone}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Balance</div><div class="fw-drow-value" style="font-family:'JetBrains Mono',monospace;font-weight:800;font-size:15px;color:${w.balance===0?'#F87171':'#059669'};">₱${w.balance.toLocaleString()}.00</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Status</div><div class="fw-drow-value"><span class="fw-status ${st}"><span class="fw-sdot"></span>${statusLabel(st)}</span></div></div>
+      `;
+
+      document.getElementById('walletSummaryRows').innerHTML=`
+        <div class="fw-drow"><div class="fw-drow-label">Total Topped (30d)</div><div class="fw-drow-value" style="font-family:'JetBrains Mono',monospace;font-weight:700;">₱${w.topup30d.toLocaleString()}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Topup Count (30d)</div><div class="fw-drow-value">${w.topupCount30d} topup${w.topupCount30d!==1?'s':''}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Avg Topup (30d)</div><div class="fw-drow-value" style="font-family:'JetBrains Mono',monospace;font-weight:700;">₱${w.topupCount30d?Math.round(w.topup30d/w.topupCount30d).toLocaleString():'—'}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Total Spent (30d)</div><div class="fw-drow-value" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#F87171;">₱${w.totalSpent30d.toLocaleString()}</div></div>
+        <div class="fw-drow"><div class="fw-drow-label">Spend Rate</div><div class="fw-drow-value" style="font-weight:700;color:${src};">${w.spendRate}%</div></div>
+      `;
+
+      const tbody=document.getElementById('ledgerTableBody');
+      tbody.innerHTML='';
+      w.transactions.forEach(tx=>{
+        const isCr=tx.dir==='credit';
+        tbody.innerHTML+=`<tr>
+          <td class="mono">${tx.no}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:9px;">
+              <div class="fw-tx-icon ${tx.dir}"><i class="ti ti-${isCr?'arrow-bar-to-up':'arrow-bar-to-down'}"></i></div>
+              <div>
+                <div style="font-weight:600;color:var(--text);font-size:12px;">${tx.type}</div>
+                <div style="font-size:10px;color:var(--muted);">${refTypeLabel[tx.refType]||tx.refType}</div>
+              </div>
+            </div>
+          </td>
+          <td style="font-size:11px;color:var(--muted);max-width:150px;">${tx.ref}</td>
+          <td class="mono">${tx.method}</td>
+          <td class="${isCr?'fw-tx-credit':'fw-tx-debit'}">${isCr?'+':'-'}₱${tx.amount.toLocaleString()}.00</td>
+          <td><span class="fw-tx-status ${tx.status}"><span class="fw-tx-sdot"></span>${tx.status.charAt(0).toUpperCase()+tx.status.slice(1)}</span></td>
+          <td class="mono">${tx.date}</td>
+        </tr>`;
+      });
+      document.getElementById('ledgerSub').textContent=w.transactions.length+' transactions';
+      document.getElementById('ledgerCount').textContent=`${w.transactions.length} transactions`;
 
       document.getElementById('view-list').classList.remove('active');
       document.getElementById('view-ledger').classList.add('active');
-      document.querySelector('.pg-content').scrollTop = 0;
+      document.querySelector('.pg-content').scrollTop=0;
     },
-    back() {
-      document.getElementById('topbarTitle').textContent = 'Financial Wallets';
+    back(){
+      document.getElementById('topbarTitle').textContent='Financial Wallets';
       document.getElementById('view-ledger').classList.remove('active');
       document.getElementById('view-list').classList.add('active');
     }
   };
+
+  leaderboard.render();
+  renderWalletTable();
 </script>
